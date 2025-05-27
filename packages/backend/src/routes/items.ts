@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { Item, ItemsResponse, ItemResponse } from '@base-project/shared';
+import { Item, ItemsResponse, ItemResponse } from '@mekimix/shared';
 import { databaseService } from '../services/database';
 
 const router = Router();

@@ -1,5 +1,5 @@
 {
-  "name": "@base-project/shared",
+  "name": "@mekimix/shared",
   "version": "1.0.0",
   "description": "Shared types and utilities",
   "main": "dist/index.js",
