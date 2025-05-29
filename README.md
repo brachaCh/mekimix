@@ -18,11 +18,16 @@ cd mekimix
 npm run install:all
 
 # Build shared types package
-cd packages/shared && npm run build && cd ../..
+cd packages/shared
+npm run build
+cd ../..
 
 # Set up environment files
-cd packages/backend && cp .env.example .env
-cd ../frontend && cp .env.example .env && cd ../..
+cd packages/backend
+cp .env.example .env
+cd ../frontend
+cp .env.example .env
+cd ../..
 
 # Start both frontend and backend
 npm run dev
