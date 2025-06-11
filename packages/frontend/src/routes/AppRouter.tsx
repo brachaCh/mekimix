@@ -3,7 +3,7 @@ import Hompage from "..//pages/homepage"
 
 export const router = createBrowserRouter([
      {
-     path: '/',
+    path: '/',
     element: <Hompage />
      },
      
