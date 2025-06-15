@@ -29,7 +29,7 @@ const mockItems: Item[] = [
     name: 'Notebook',
     type: 'Stationery',
     amount: 15
-  }
+  },
 ];
 
 // Determine if we should use database or mock data
