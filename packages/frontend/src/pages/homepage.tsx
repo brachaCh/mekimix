@@ -7,7 +7,8 @@ import '../App.css';
 import { Link } from 'react-router';
 
 
-const homepage: React.FC = () =>
+
+const Homepage: React.FC = () =>
      {
  const [items, setItems] = useState<Item[]>([]);
   const [selectedItem, setSelectedItem] = useState<Item | null>(null);
@@ -159,4 +160,4 @@ return(
      }
 
 
-     export default homepage
+     export default Homepage
