@@ -8,7 +8,7 @@ import '../App.css';
 
 
 
-const Homepage: React.FC = () =>
+const Homepage2: React.FC = () =>
      {
  const [items, setItems] = useState<Item[]>([]);
   const [selectedItem, setSelectedItem] = useState<Item | null>(null);
@@ -160,4 +160,4 @@ return(
      }
 
 
-     export default Homepage
+     export default Homepage2
