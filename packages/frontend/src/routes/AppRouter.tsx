@@ -1,11 +1,10 @@
 import { createBrowserRouter } from 'react-router-dom';
-import Hompage from "../pages/Homepage2"
-import Homepage2 from '../pages/Homepage2';
+import Homepage from '../pages/Homepage';
 
 export const router = createBrowserRouter([
      {
     path: '/',
-    element: <Homepage2 />
+    element: <Homepage />
      },
      
    ] )
