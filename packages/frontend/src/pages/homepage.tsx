@@ -4,7 +4,7 @@ import { Item } from '@mekimix/shared';
 import { apiService } from "../common/services/api"
 import ItemCard from "../components/ItemCard"
 import '../App.css';
-import { Link } from 'react-router';
+
 
 
 
