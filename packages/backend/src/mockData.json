@@ -1,0 +1,82 @@
+{
+  "families": [
+    {
+      "family": "Levi",
+      "nameA": "David",
+      "nameB": "Miriam",
+      "residenceLocation": "456 Pine St, Tel Aviv",
+      "mentorId": "60c72b2f9b1e8a001f8e4b1a",
+      "previousMentorIds": [],
+      "startDate": "2023-01-01T00:00:00Z",
+      "initialDebtAmount": 7000,
+      "monthlyDebtRepayment": 700,
+      "phone": "+9721234567890",
+      "email": "david.levi@example.com",
+      "status": "active",
+      "notes": "Family is in need of financial guidance.",
+      "budgetSheetUrl": "http://example.com/budget/levi",
+      "createdAt": "2023-01-01T00:00:00Z",
+      "updatedAt": "2023-01-01T00:00:00Z"
+    }
+  ],
+  "meetings": [
+    {
+      "familyId": "60c72b2f9b1e8a001f8e4b1a",
+      "mentorId": "60c72b2f9b1e8a001f8e4b2b",
+      "meetingNumber": 1,
+      "date": "2023-02-15T10:00:00Z",
+      "location": "Zoom",
+      "attendees": ["David Levi", "Miriam Levi"],
+      "financialData": {
+        "totalIncome": 4000,
+        "totalExpenses": 3500,
+        "currentDebtAmount": 6500,
+        "incomeExpenseDifference": 500,
+        "oneTimeDebtRepayment": 1500,
+        "monthlyDebtRepayment": 700,
+        "differenceAfterRepayment": -200,
+        "shortTermSavings": 300,
+        "longTermSavings": 1200
+      },
+      "recommendations": "Focus on increasing income.",
+      "nextMeetingDate": "2023-03-15T10:00:00Z",
+      "pdfGenerated": false,
+      "emailSent": false
+    }
+  ],
+  "tasks": [
+    {
+      "meetingId": "60c72b2f9b1e8a001f8e4b3c",
+      "familyId": "60c72b2f9b1e8a001f8e4b1a",
+      "description": "Gather financial documents for next meeting.",
+      "status": "pending",
+      "comments": "Ensure all receipts are collected.",
+      "originalMeetingId": "60c72b2f9b1e8a001f8e4b3c",
+      "completedAt": null
+    }
+  ],
+  "meetingReminders": [
+    {
+      "meetingId": "60c72b2f9b1e8a001f8e4b3c",
+      "userId": "60c72b2f9b1e8a001f8e4b2b",
+      "content": "Reminder for meeting with Levi family.",
+      "isPrivate": false,
+      "createdAt": "2023-01-20T00:00:00Z",
+      "updatedAt": "2023-01-20T00:00:00Z"
+    }
+  ],
+  "notifications": [
+    {
+      "userId": "60c72b2f9b1e8a001f8e4b2b",
+      "type": "meeting_reminder",
+      "content": "You have a meeting scheduled with the Levi family.",
+      "dateTime": "2023-02-14T09:00:00Z",
+      "status": "unread",
+      "relatedEntityId": "60c72b2f9b1e8a001f8e4b3c",
+      "relatedEntityType": "meeting",
+      "createdAt": "2023-02-14T09:00:00Z",
+      "updatedAt": "2023-02-14T09:00:00Z"
+    }
+  ]
+}
+
