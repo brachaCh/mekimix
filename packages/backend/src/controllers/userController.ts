@@ -41,8 +41,6 @@ export const updateSettings = async (req: AuthenticatedRequest, res: Response) =
 
     if (Object.prototype.hasOwnProperty.call(req.body, 'phone')) {
       updateData.phone = phone === '' ? undefined : phone; 
-    } else if (currentUser.phone) {
-  
     }
 
     const updatedUser = await User.findOneAndUpdate(
