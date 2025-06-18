@@ -17,7 +17,6 @@ export const createAuthSlice = <T>(name: string): Slice<AuthState<T>> => {
     name,
     initialState,
     reducers: {
-      // כאן תוכל להוסיף רדוסר לפי הצורך
     },
   });
 };
