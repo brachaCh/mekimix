@@ -1,14 +1,13 @@
 import { Request, Response } from 'express';
-import { User } from '../models/userModel'; 
+import { supabase } from '../services/database';
 
 interface AuthenticatedRequest extends Request {
-  user?: any; 
+  user?: any;
 }
 
 export const updateSettings = async (req: AuthenticatedRequest, res: Response) => {
   try {
     const userId = req.user?.id;
-
     const { name, email, phone } = req.body;
 
     if (!name || !email) {
@@ -18,44 +17,51 @@ export const updateSettings = async (req: AuthenticatedRequest, res: Response) =
     if (phone !== undefined && phone !== null && phone !== '') {
       const phoneRegex = /^\d{10}$/;
       if (!phoneRegex.test(phone)) {
-        return res.status(400).json({ message: 'Invalid phone number format.' });
+        return res.status(400).json({ message: 'Phone number must be 10 digits.' });
       }
     }
 
-    const updateData: Record<string, any> = {}; 
+    const { data: currentUser, error } = await supabase
+      .from('users')
+      .select('*')
+      .eq('id', userId)
+      .single();
 
-    if (name) updateData.name = name; 
-
-    const currentUser = await User.findById(userId);
-    if (!currentUser) {
+    if (error || !currentUser) {
       return res.status(404).json({ message: 'User not found.' });
     }
 
-    if (currentUser.email !== email) { 
-      const emailExists = await User.findOne({ email });
+    if (currentUser.email !== email) {
+      const { data: emailExists } = await supabase
+        .from('users')
+        .select('id')
+        .eq('email', email)
+        .single();
       if (emailExists) {
         return res.status(409).json({ message: 'Email already in use.' });
       }
-      updateData.email = email; 
     }
+
+    const updateData: Record<string, any> = { name, email };
 
     if (Object.prototype.hasOwnProperty.call(req.body, 'phone')) {
-      updateData.phone = phone === '' ? undefined : phone; 
+      updateData.phone = phone === '' ? null : phone;
     }
 
-    const updatedUser = await User.findOneAndUpdate(
-      { _id: userId }, 
-      { $set: updateData }, 
-      { new: true, runValidators: true } 
-    );
+    const { data: updatedUser, error: updateError } = await supabase
+      .from('users')
+      .update(updateData)
+      .eq('id', userId)
+      .select()
+      .single();
 
-    if (!updatedUser) {
-      return res.status(404).json({ message: 'User not found.' });
+    if (updateError || !updatedUser) {
+      return res.status(500).json({ message: 'Failed to update user.' });
     }
 
     res.status(200).json({ message: 'User settings updated successfully.', user: updatedUser });
   } catch (error) {
-    console.error('Update settings error:', error);
-    res.status(500).json({ message: 'Server error.' });
+    console.error('Error updating user settings:', error);
+    res.status(500).json({ message: 'Internal server error.' });
   }
 };
