@@ -14,10 +14,17 @@
     "install:all": "npm install && npm install --workspace=packages/backend && npm install --workspace=packages/frontend && npm install --workspace=packages/shared"
   },
   "devDependencies": {
-    "concurrently": "^8.2.2"
+    "@types/react": "^19.1.8",
+    "@types/react-dom": "^19.1.6",
+    "concurrently": "^8.2.2",
+    "typescript": "^5.8.3"
   },
   "dependencies": {
+    "@hookform/resolvers": "^5.1.1",
+    "@reduxjs/toolkit": "^2.8.2",
     "@tanstack/react-query": "^5.80.7",
-    "react-redux": "^9.2.0"
+    "react-hook-form": "^7.58.1",
+    "react-redux": "^9.2.0",
+    "zod": "^3.25.67"
   }
 }
