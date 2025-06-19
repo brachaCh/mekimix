@@ -1,6 +1,5 @@
 import { Request, Response } from 'express';
-import { supabase } from '../services/database';
-
+import  supabase  from '../supabase/supabaseClient';
 interface AuthenticatedRequest extends Request {
   user?: any;
 }
