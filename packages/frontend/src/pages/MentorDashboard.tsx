@@ -1,7 +1,7 @@
 
 import React from 'react';
-// import ChartCard from './components/ChartCard';
-// import StatusList from './components/StatusList';
+import ChartCard from './components/ChartCard';
+import StatusList from './components/StatusList';
 const MentorDashboard = () => {
   return (
     <div className="p-6">
@@ -11,8 +11,8 @@ const MentorDashboard = () => {
       <section className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
    <div className="bg-gray-100 p-4 rounded shadow-sm">
     כאן תוצג אזור הגרפים של המנחה.
-     {/* <ChartCard />
-    <ChartCard /> */}
+   <ChartCard />
+    <ChartCard /> 
   </div>
       </section>
 
@@ -20,7 +20,7 @@ const MentorDashboard = () => {
         <h2 className="text-xl font-semibold mb-2">סטטוסים</h2>
           <div className="bg-gray-100 p-4 rounded shadow-sm">
     כאן תוצג סטטוסים של המנחה.
-    {/* <StatusList/> */}
+     <StatusList/> 
   </div>
       </section>
 
