@@ -16,6 +16,4 @@ export interface Item {
     data?: T;
     error?: string;
   }
-  
   export type ItemsResponse = ApiResponse<Item[]>;
-  
