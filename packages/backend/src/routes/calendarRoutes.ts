@@ -1,9 +1,9 @@
 import express, { Request, Response } from "express";
-import { getEventByDay, getEventByMonth } from "../controllers/CalendarController";
+import { getMeetingsByDay, getMeetingsByMonth } from "../controllers/CalendarController";
 const router = express.Router();
 
 
-router.get('/day', getEventByDay);
-router.get('/month', getEventByMonth);
+router.get('/day', getMeetingsByDay);
+router.get('/month', getMeetingsByMonth);
 
 export default router;
