@@ -27,7 +27,6 @@ app.use('/api/items', itemsRoutes);
 app.use('/api/dashboard',dashboardRoutes);
 app.use('/api/calendar', calendarRoutes);
 
-
 app.listen(PORT, async () => {
   console.log(`🚀 Server running on port ${PORT}`);
   console.log(`📝 Environment: ${process.env.NODE_ENV || 'development'}`);
