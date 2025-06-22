@@ -1,4 +1,3 @@
-// Enums for commonly used values
 export enum UserRole {
   MENTOR = 'mentor',
   ADMIN = 'admin'
@@ -32,14 +31,12 @@ export enum RelatedEntityType {
   FAMILY = 'family'
 }
 
-// Base interface for all entities
 interface BaseEntity {
   _id: string;
   createdAt: Date;
   updatedAt: Date;
 }
 
-// Notification interface 
 export interface Notification extends BaseEntity {
   userId: string;
   type: NotificationType;
