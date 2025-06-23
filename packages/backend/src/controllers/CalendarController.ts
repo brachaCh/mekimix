@@ -1,17 +1,23 @@
 import { Request, Response } from 'express';
 import { supabase } from '../services/supabaseClient';
 
-export const getMeetingsByDay= async (req: Request, res: Response) => {
+export const getMeetingsByDay = async (req: Request, res: Response) => {
   const { mentorId, date } = req.query;
+
+  const targetDate = new Date(date as string);
+  const startOfDay = new Date(targetDate);
+  startOfDay.setUTCHours(0, 0, 0, 0);
+
+  const endOfDay = new Date(targetDate);
+  endOfDay.setUTCHours(24, 0, 0, 0);
 
   const { data, error } = await supabase
     .from('meetings')
     .select('*')
-    .eq('date', date)
     .eq('mentor_id', mentorId)
-    .order('date', { ascending: true }); 
-
-    
+    .gte('date', startOfDay.toISOString())
+    .lt('date', endOfDay.toISOString())
+    .order('date', { ascending: true });
 
   if (error) {
     return res.status(500).json({ error: 'Failed to fetch events' });
@@ -19,6 +25,7 @@ export const getMeetingsByDay= async (req: Request, res: Response) => {
 
   res.json(data);
 };
+
 
 export const getMeetingsByMonth = async (req: Request, res: Response) => {
   const { mentorId, month } = req.query; 
