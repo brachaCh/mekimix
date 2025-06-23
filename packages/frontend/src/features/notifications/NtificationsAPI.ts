@@ -1,7 +1,7 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import { Notification } from '../../../../shared/src/types/Notification';
 
-export const notificationApi = createApi({
+export const NotificationApi = createApi({
   reducerPath: 'notificationApi',
   baseQuery: fetchBaseQuery({
     baseUrl: 'http://localhost:3001/api/notifications',
@@ -47,4 +47,4 @@ export const {
   useAddNotificationMutation,
   useUpdateNotificationMutation,
   useDeleteNotificationMutation,
-} = notificationApi;
+} = NotificationApi;

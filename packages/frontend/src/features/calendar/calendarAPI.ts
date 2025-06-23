@@ -2,7 +2,7 @@ import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import { Meeting } from '../../../../shared/src/types/Meeting'
 
 
-export const apiSlice = createApi({
+export const CalendarApi = createApi({
     reducerPath: 'CalendarApi',
     baseQuery: fetchBaseQuery({
         baseUrl: 'http://localhost:3001/api/calendar'
@@ -27,4 +27,4 @@ export const apiSlice = createApi({
 export const {
     useGetMeetingsByDayQuery,
     useGetMeetingsByMonthQuery,
-} = apiSlice;
+} = CalendarApi;
