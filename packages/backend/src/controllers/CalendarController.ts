@@ -5,11 +5,12 @@ export const getMeetingsByDay = async (req: Request, res: Response) => {
   const { mentorId, date } = req.query;
 
   const targetDate = new Date(date as string);
-  const startOfDay = new Date(targetDate);
-  startOfDay.setUTCHours(0, 0, 0, 0);
+ const startOfDay = new Date(targetDate);
+startOfDay.setUTCHours(0, 0, 0, 0);
 
-  const endOfDay = new Date(targetDate);
-  endOfDay.setUTCHours(24, 0, 0, 0);
+const endOfDay = new Date(startOfDay);
+endOfDay.setUTCDate(endOfDay.getUTCDate() + 1);
+
 
   const { data, error } = await supabase
     .from('meetings')
