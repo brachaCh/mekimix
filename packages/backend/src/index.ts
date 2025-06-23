@@ -8,6 +8,7 @@ import healthRoutes from './routes/health';
 import itemsRoutes from './routes/items';
 import { databaseService } from './services/database';
 import dashboardRoutes from './routes/dashboardRoutes'
+import calendarRoutes from './routes/calendarRoutes';
 
 const app = express();
 const PORT = process.env.PORT;
@@ -24,6 +25,7 @@ app.use(express.json());
 app.use('/api/health', healthRoutes);
 app.use('/api/items', itemsRoutes);
 app.use('/api/dashboard',dashboardRoutes);
+app.use('/api/calendar', calendarRoutes);
 
 app.listen(PORT, async () => {
   console.log(`🚀 Server running on port ${PORT}`);
