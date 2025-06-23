@@ -1,7 +1,7 @@
 
 import React from 'react';
-import ChartCard from './components/ChartCard';
-import StatusList from './components/StatusList';
+import ChartCard from '../components/ChartCard';
+import StatusList from '../components/StatusList';
 const MentorDashboard = () => {
   return (
     <div className="p-6">
