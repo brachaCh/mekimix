@@ -3,7 +3,7 @@ import { baseApi } from '../app/baseApi';
 import dashboardSliceReducer from "./slices/dashboardSlice"
 const rootReducer = () => {
   return combineReducers({
-  [baseApi.reducerPath]: baseApi.reducer, // חשוב מאוד! 
+  [baseApi.reducerPath]: baseApi.reducer, 
   dashboard: dashboardSliceReducer,
   });
 };
