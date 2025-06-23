@@ -1,33 +1,5 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
-
-// Type for the meeting's financial data
-export interface FinancialData {
-  totalIncome: number;
-  totalExpenses: number;
-  currentDebtAmount: number;
-  incomeExpenseDifference: number;
-  oneTimeDebtRepayment: number;
-  monthlyDebtRepayment: number;
-  differenceAfterRepayment: number;
-  shortTermSavings: number;
-  longTermSavings: number;
-}
-
-// Type for the session object
-export interface Meeting {
-  _id?: string;
-  familyId: string;
-  mentorId: string;
-  meetingNumber: number;
-  date: string;
-  location: string;
-  attendees: string[];
-  financialData: FinancialData;
-  recommendations?: string;
-  nextMeetingDate?: string;
-  pdfGenerated?: boolean;
-  emailSent?: boolean;
-}
+import type { Meeting } from "../../../../shared/src/types/Meeting"; 
 
 // Climb to the slice's state
 export interface CurrentMeetingState {
