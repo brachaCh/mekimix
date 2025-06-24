@@ -1,70 +1,30 @@
-import { createSlice, PayloadAction, Slice } from "@reduxjs/toolkit";
+import { createSlice } from "@reduxjs/toolkit";
+import type { Meeting } from "../../../../shared/src/types/Meeting"; 
 
-export interface Meeting {
-  _id: string;
-  familyId: string;
-  mentorId: string;
-  meetingNumber: number;
-  date: string;
-}
-
-export interface MeetingsState<T> {
-  items: T[];
-  selectedItem?: T;
+export interface CurrentMeetingState {
+  currentMeeting: Meeting | null;
   loading: boolean;
-  error?: string;
-
-  newDate: string;
-  newFamilyId: string;
-  newMentorId: string;
-  newMeetingNumber: number;
+  error: string | null;
 }
 
-export const createMeetingsSlice = <T>(name: string): Slice<MeetingsState<T>> => {
-  const initialState: MeetingsState<T> = {
-    items: [],
-    loading: false,
-    newDate: '',
-    newFamilyId: '',
-    newMentorId: '',
-    newMeetingNumber: 0,
-  };
-
-  return createSlice({
-    name,
-    initialState,
-    reducers: {
-      setNewDate(state, action: PayloadAction<string>) {
-        state.newDate = action.payload;
-      },
-      setNewFamilyId(state, action: PayloadAction<string>) {
-        state.newFamilyId = action.payload;
-      },
-      setNewMentorId(state, action: PayloadAction<string>) {
-        state.newMentorId = action.payload;
-      },
-      setNewMeetingNumber(state, action: PayloadAction<number>) {
-        state.newMeetingNumber = action.payload;
-      },
-      resetForm(state) {
-        state.newDate = '';
-        state.newFamilyId = '';
-        state.newMentorId = '';
-        state.newMeetingNumber = 0;
-      },
-    },
-  });
+const initialState: CurrentMeetingState = {
+  currentMeeting: null,
+  loading: false,
+  error: null,
 };
 
-// יצירת הסלייס בפועל
-export const meetingsSlice = createMeetingsSlice<Meeting>('meetings');
+const currentMeetingSlice = createSlice({
+  name: "currentMeeting",
+  initialState,
+  reducers: {},
+});
 
-export const {
-  setNewDate,
-  setNewFamilyId,
-  setNewMentorId,
-  setNewMeetingNumber,
-  resetForm,
-} = meetingsSlice.actions;
+export default currentMeetingSlice.reducer;
 
-export default meetingsSlice.reducer;
+export const selectCurrentMeeting = (state: { currentMeeting: CurrentMeetingState }) =>
+  state.currentMeeting.currentMeeting;
+export const selectMeetingLoading = (state: { currentMeeting: CurrentMeetingState }) =>
+  state.currentMeeting.loading;
+export const selectMeetingError = (state: { currentMeeting: CurrentMeetingState }) =>
+  state.currentMeeting.error; 
+
