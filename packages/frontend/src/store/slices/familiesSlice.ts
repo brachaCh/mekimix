@@ -1,5 +1,13 @@
-import { createSlice, PayloadAction, Slice } from "@reduxjs/toolkit";
+import { createSlice, PayloadAction, Slice } from '@reduxjs/toolkit';
 
+// טיפוס של משפחה
+export type Family = {
+  id: number;
+  name: string;
+  status: 'ok' | 'alert';
+};
+
+// טיפוס של סטייט כללי עבור משפחות
 export interface FamiliesState<T> {
   items: T[];
   selectedItem?: T;
@@ -7,15 +15,22 @@ export interface FamiliesState<T> {
   error?: string;
 }
 
-export const createFamiliesSlice = <T>(name: string): Slice<FamiliesState<T>> => {
-  const initialState: FamiliesState<T> = {
-    items: [],
-    loading: false,
-  };
-
-  return createSlice({
-    name,
-    initialState,
-    reducers: {},
-  });
+// יצירת מצב התחלתי עם נתונים מדומים (mock data)
+const initialState: FamiliesState<Family> = {
+  items: [
+    { id: 1, name: 'משפחת כהן', status: 'ok' },
+    { id: 2, name: 'משפחת לוי', status: 'alert' },
+  ],
+  loading: false,
 };
+
+// יצירת הסלייס בפועל
+const familiesSlice: Slice<FamiliesState<Family>> = createSlice({
+  name: 'families',
+  initialState,
+  reducers: {
+    // ניתן להוסיף כאן פעולות (actions) בעתיד
+  },
+});
+
+export default familiesSlice.reducer;

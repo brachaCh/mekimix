@@ -1,10 +1,13 @@
 import { combineReducers } from '@reduxjs/toolkit';
-import currentMeetingReducer from "./slices/meetingsSlice";
 import { baseApi } from '../app/baseApi';
+import familiesReducer from '../store/slices/familiesSlice';
+import currentMeetingReducer from "./slices/meetingsSlice";
 
 const rootReducer = combineReducers({
-  [baseApi.reducerPath]: baseApi.reducer,
-   currentMeeting: currentMeetingReducer
+  families: familiesReducer,
+  currentMeeting: currentMeetingReducer,
+  [baseApi.reducerPath]: baseApi.reducer, // חשוב מאוד!
 });
 
 export default rootReducer;
+export type RootState = ReturnType<typeof rootReducer>;
