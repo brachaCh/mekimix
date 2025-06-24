@@ -30,8 +30,7 @@ const Login = () => {
       setMessage(res.message || "Logged in successfully")
       setError("")
       setTimeout(() => setMessage(""), 5000)
-
-      //here needs navigation to homepage??
+    
     } catch (err: any) {
       setMessage("")
       setError(err?.data?.message || "Login failed. Please try again.")
@@ -80,10 +79,10 @@ const Login = () => {
           {isLoading ? 'Logging in...' : 'Login'}
         </button>
 
-        {message.length&& (
+        {message&& (
           <p className="text-green-600 mt-4 text-center">{message}</p>
         )}
-        {error.length&& (
+        {error&& (
           <p className="text-red-600 mt-4 text-center">{error}</p>
         )}
       </form>
