@@ -1,21 +1,39 @@
-import { createSlice, PayloadAction, Slice } from "@reduxjs/toolkit";
+import { createSlice, PayloadAction } from '@reduxjs/toolkit';
+import { Meeting } from '../../../../shared/src/types/Meeting';
 
-export interface CalendarState<T> {
-  items: T[];
-  selectedItem?: T;
-  loading: boolean;
-  error?: string;
+interface MeetingState {
+    meetingsByDay: Meeting[];
+    meetingsByMonth: Meeting[];
 }
 
-export const createCalendarSlice = <T>(name: string): Slice<CalendarState<T>> => {
-  const initialState: CalendarState<T> = {
-    items: [],
-    loading: false,
-  };
-
-  return createSlice({
-    name,
-    initialState,
-    reducers: {},
-  });
+const initialState: MeetingState = {
+    meetingsByDay: [],
+    meetingsByMonth: [],
 };
+
+const calendarSlice = createSlice({
+    name: 'calendar',
+    initialState,
+    reducers: {
+        setMeetingsForToday(state, action: PayloadAction<Meeting[]>) {
+            state.meetingsByDay = action.payload;
+        },
+        setMeetingsForMonth(state, action: PayloadAction<Meeting[]>) {
+            state.meetingsByMonth = action.payload;
+        },
+    },
+});
+
+export const {
+    setMeetingsForToday,
+    setMeetingsForMonth,
+} = calendarSlice.actions;
+
+export const selectMeetingsForToday = (state: { calendar: MeetingState }): Meeting[] =>
+    state.calendar.meetingsByDay;
+
+
+export const selectMeetingsForMonth = (state: { calendar: MeetingState }): Meeting[] =>
+    state.calendar.meetingsByMonth;
+
+export default calendarSlice.reducer;
