@@ -1,21 +1,29 @@
-import { createSlice, PayloadAction, Slice } from "@reduxjs/toolkit";
+import { createSlice } from "@reduxjs/toolkit";
+import type { Family } from "../../../../shared/src/types/Family";
+import type {  Task} from "../../../../shared/src/types/Task";
+import type { Meeting } from "../../../../shared/src/types/Meeting";
 
-export interface DashboardState<T> {
-  items: T[];
-  selectedItem?: T;
+export interface DashboardState {
+  families: Family[];
+  tasks: Task[];
+  meetings: Meeting[];
   loading: boolean;
   error?: string;
 }
 
-export const createDashboardSlice = <T>(name: string): Slice<DashboardState<T>> => {
-  const initialState: DashboardState<T> = {
-    items: [],
-    loading: false,
-  };
-
-  return createSlice({
-    name,
-    initialState,
-    reducers: {},
-  });
+const initialState: DashboardState = {
+  families: [],
+  tasks: [],
+  meetings: [],
+  loading: false,
 };
+
+const dashboardSlice = createSlice({
+  name: "dashboard",
+  initialState,
+  reducers: {
+    
+  },
+});
+
+export default dashboardSlice.reducer;

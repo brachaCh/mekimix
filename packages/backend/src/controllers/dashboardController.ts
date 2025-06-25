@@ -12,6 +12,3 @@ export const getMentorDashboardData = (req: Request, res: Response) => {
         res.json(JSON.parse(data));
     });
 };
-
-
-
