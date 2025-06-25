@@ -30,6 +30,8 @@ const mockItems: Item[] = [
     type: 'Stationery',
     amount: 15
   }
+
+
 ];
 
 // Determine if we should use database or mock data
@@ -39,7 +41,7 @@ const useDatabase = !!(process.env.SUPABASE_URL && process.env.SUPABASE_ANON_KEY
 router.get('/', async (req, res) => {
   try {
     let items: Item[];
-    
+
     if (useDatabase) {
       items = await databaseService.getAllItems();
     } else {
@@ -54,7 +56,7 @@ router.get('/', async (req, res) => {
     res.json(response);
   } catch (error) {
     console.error('Error fetching items:', error);
-    
+
     // Fallback to mock data if database fails
     const response: ItemsResponse = {
       success: true,
@@ -69,14 +71,14 @@ router.get('/:id', async (req, res) => {
   try {
     const { id } = req.params;
     let item: Item | null = null;
-    
+
     if (useDatabase) {
       item = await databaseService.getItemById(id);
     } else {
       console.log('Using mock data - database not configured');
       item = mockItems.find(item => item.id === id) || null;
     }
-    
+
     if (!item) {
       const response: ItemResponse = {
         success: false,
@@ -84,7 +86,7 @@ router.get('/:id', async (req, res) => {
       };
       return res.status(404).json(response);
     }
-    
+
     const response: ItemResponse = {
       success: true,
       data: item
@@ -92,7 +94,7 @@ router.get('/:id', async (req, res) => {
     res.json(response);
   } catch (error) {
     console.error('Error fetching item:', error);
-    
+
     // Fallback to mock data if database fails
     const item = mockItems.find(item => item.id === req.params.id);
     if (!item) {
@@ -102,7 +104,7 @@ router.get('/:id', async (req, res) => {
       };
       return res.status(404).json(response);
     }
-    
+
     const response: ItemResponse = {
       success: true,
       data: item

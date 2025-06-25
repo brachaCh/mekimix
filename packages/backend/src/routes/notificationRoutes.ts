@@ -1,4 +1,3 @@
-
 import express from 'express';
 import { getNotifications, createNotification } from '../controllers/notificationController';
 
