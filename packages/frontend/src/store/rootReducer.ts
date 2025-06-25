@@ -3,10 +3,10 @@ import { combineReducers } from '@reduxjs/toolkit';
 import { baseApi } from '../app/baseApi';
 
 
-const rootReducer = combineReducers({
+ const rootReducer = combineReducers({
   [baseApi.reducerPath]: baseApi.reducer, // חשוב מאוד!
  
 
 });
 
-export default rootReducer;
+ export default rootReducer;
