@@ -1,21 +1,29 @@
-import { createSlice, PayloadAction, Slice } from "@reduxjs/toolkit";
+import { createSlice } from "@reduxjs/toolkit";
+import type { Meeting } from "../../../../shared/src/types/Meeting"; 
 
-export interface MeetingsState<T> {
-  items: T[];
-  selectedItem?: T;
+export interface CurrentMeetingState {
+  currentMeeting: Meeting | null;
   loading: boolean;
-  error?: string;
+  error: string | null;
 }
 
-export const createMeetingsSlice = <T>(name: string): Slice<MeetingsState<T>> => {
-  const initialState: MeetingsState<T> = {
-    items: [],
-    loading: false,
-  };
-
-  return createSlice({
-    name,
-    initialState,
-    reducers: {},
-  });
+const initialState: CurrentMeetingState = {
+  currentMeeting: null,
+  loading: false,
+  error: null,
 };
+
+const currentMeetingSlice = createSlice({
+  name: "currentMeeting",
+  initialState,
+  reducers: {},
+});
+
+export default currentMeetingSlice.reducer;
+
+export const selectCurrentMeeting = (state: { currentMeeting: CurrentMeetingState }) =>
+  state.currentMeeting.currentMeeting;
+export const selectMeetingLoading = (state: { currentMeeting: CurrentMeetingState }) =>
+  state.currentMeeting.loading;
+export const selectMeetingError = (state: { currentMeeting: CurrentMeetingState }) =>
+  state.currentMeeting.error; 
