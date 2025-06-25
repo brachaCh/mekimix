@@ -25,7 +25,6 @@ console.log("meetingId", meetingId);
   res.json(data);
 };
 
-// POST /api/tasks
 export const createTask = async (req: Request, res: Response) => {
     console.log("Creating task", req.body);
 
@@ -51,8 +50,7 @@ export const createTask = async (req: Request, res: Response) => {
       completed_at: completedAt ?? null
     }])
     .select()
-    .single(); // מחזיר רק אובייקט אחד במקום מערך
-
+    .single(); 
   if (error) {
     // return res.status(500).json({ error: 'Failed to create task' });
     console.error("❌ Supabase insert error object:", error);
@@ -63,7 +61,6 @@ export const createTask = async (req: Request, res: Response) => {
   res.status(201).json(data);
 };
 
-// PATCH /api/tasks/:id
 export const updateTask = async (req: Request, res: Response) => {
   const { id } = req.params;
   const {
