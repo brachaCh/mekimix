@@ -1,19 +1,20 @@
 import { Request, Response } from 'express';
-import Family from '../models/family'; // Import the Family model
+import Family from '../models/Family';
 
-// Controller לקבלת פרופיל משפחה לפי ID
+
+
 export const getFamilyProfile = async (req: Request, res: Response) => {
   try {
     const familyId = req.params.id;
 
-    // חיפוש המשפחה לפי ID
-    const family = await Family.findById(familyId);
+
+    const family = await Family.findById(familyId).lean();
 
     if (!family) {
       return res.status(404).json({ message: 'Family not found' });
     }
 
-    // החזרת מידע כללי על המשפחה
+    
     return res.json({
       id: family._id,
       name: family.name,

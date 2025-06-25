@@ -33,7 +33,7 @@ const FamilySchema: Schema = new Schema(
     budgetSheetUrl: { type: String },
   },
   {
-    timestamps: true,  // יוצר אוטומטית createdAt ו-updatedAt
+    timestamps: true, 
   }
 );
 
