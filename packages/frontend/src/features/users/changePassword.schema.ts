@@ -1,6 +1,5 @@
 
 import { z } from 'zod';
-
 export const changePasswordSchema = z.object({
   password: z.string().min(1, 'Current password is required'),
   newPassword: z.string()
