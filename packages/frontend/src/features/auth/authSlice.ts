@@ -1,12 +1,5 @@
-
 import { createSlice, PayloadAction } from "@reduxjs/toolkit"
-
-interface User {
-  id: string
-  name: string
-  role: string
-  email:string,
-}
+import { User } from '../../../../shared/src/types/User'
 
 interface AuthState {
   user: User | null
@@ -29,6 +22,10 @@ const authSlice = createSlice({
   },
 })
 
-export const { setUser} = authSlice.actions
-export default authSlice.reducer
+export const { setUser } = authSlice.actions
 
+export const selectCurrentUser = (state: { auth: AuthState }) => state.auth.user
+
+export const selectIsLoggedIn = (state: { auth: AuthState }) => state.auth.isLoggedIn
+
+export default authSlice.reducer
