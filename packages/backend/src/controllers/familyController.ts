@@ -1,35 +1,24 @@
 import { Request, Response } from 'express';
-import Family from '../models/Family';
+import { createClient } from '@supabase/supabase-js';
 
-
+const supabase = createClient(process.env.SUPABASE_URL!, process.env.SUPABASE_ANON_KEY!);
 
 export const getFamilyProfile = async (req: Request, res: Response) => {
   try {
     const familyId = req.params.id;
 
+    const { data, error } = await supabase
+      .from('families')
+      .select('*')
+      .eq('id', familyId)
+      .single();
 
-    const family = await Family.findById(familyId).lean();
-
-    if (!family) {
+    if (error) {
+      console.error(error);
       return res.status(404).json({ message: 'Family not found' });
     }
 
-    
-    return res.json({
-      id: family._id,
-      name: family.name,
-      residenceLocation: family.residenceLocation,
-      mentorId: family.mentorId,
-      previousMentorIds: family.previousMentorIds,
-      startDate: family.startDate,
-      initialDebtAmount: family.initialDebtAmount,
-      monthlyDebtRepayment: family.monthlyDebtRepayment,
-      status: family.status,
-      notes: family.notes,
-      budgetSheetUrl: family.budgetSheetUrl,
-      createdAt: family.createdAt,
-      updatedAt: family.updatedAt,
-    });
+    return res.json(data);
 
   } catch (error) {
     console.error(error);

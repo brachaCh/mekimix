@@ -1,42 +1,15 @@
-import mongoose, { Schema, Document, Types } from 'mongoose';
-
-export interface IFamily extends Document {
+export interface Family {
+  id: string;
   name: string;
   residenceLocation: string;
-  mentorId: Types.ObjectId;
-  previousMentorIds: Types.ObjectId[];
-  startDate: Date;
+  mentorId: string;
+  previousMentorIds: string[]; 
+  startDate: string; 
   initialDebtAmount: number;
   monthlyDebtRepayment: number;
   status: 'active' | 'inactive' | 'completed';
   notes?: string;
   budgetSheetUrl?: string;
-  createdAt: Date;
-  updatedAt: Date;
+  createdAt: string;
+  updatedAt: string;
 }
-
-const FamilySchema: Schema = new Schema(
-  {
-    name: { type: String, required: true },
-    residenceLocation: { type: String, required: true },
-    mentorId: { type: Schema.Types.ObjectId, required: true, ref: 'Mentor' },
-    previousMentorIds: [{ type: Schema.Types.ObjectId, ref: 'Mentor' }],
-    startDate: { type: Date, required: true },
-    initialDebtAmount: { type: Number, required: true },
-    monthlyDebtRepayment: { type: Number, required: true },
-    status: { 
-      type: String, 
-      enum: ['active', 'inactive', 'completed'], 
-      required: true 
-    },
-    notes: { type: String },
-    budgetSheetUrl: { type: String },
-  },
-  {
-    timestamps: true, 
-  }
-);
-
-const Family = mongoose.model<IFamily>('Family', FamilySchema);
-
-export default Family;
