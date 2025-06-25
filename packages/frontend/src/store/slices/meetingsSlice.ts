@@ -1,30 +1,45 @@
-import { createSlice } from "@reduxjs/toolkit";
-import type { Meeting } from "../../../../shared/src/types/Meeting"; 
+import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 
-export interface CurrentMeetingState {
-  currentMeeting: Meeting | null;
-  loading: boolean;
-  error: string | null;
+interface MeetingsState {
+  newDate: string;
+  newFamilyId: string;
+  newMentorId: string;
+  newMeetingNumber: number;
 }
 
-const initialState: CurrentMeetingState = {
-  currentMeeting: null,
-  loading: false,
-  error: null,
+const initialState: MeetingsState = {
+  newDate: '',
+  newFamilyId: '',
+  newMentorId: '',
+  newMeetingNumber: 0,
 };
 
-const currentMeetingSlice = createSlice({
-  name: "currentMeeting",
+const meetingsSlice = createSlice({
+  name: 'meetings',
   initialState,
-  reducers: {},
+  reducers: {
+    setNewDate: (state, action: PayloadAction<string>) => {
+      state.newDate = action.payload;
+    },
+    setNewFamilyId: (state, action: PayloadAction<string>) => {
+      state.newFamilyId = action.payload;
+    },
+    setNewMentorId: (state, action: PayloadAction<string>) => {
+      state.newMentorId = action.payload;
+    },
+    setNewMeetingNumber: (state, action: PayloadAction<number>) => {
+      state.newMeetingNumber = action.payload;
+    },
+    resetForm: () => initialState,
+  },
 });
 
-export default currentMeetingSlice.reducer;
+export const {
+  setNewDate,
+  setNewFamilyId,
+  setNewMentorId,
+  setNewMeetingNumber,
+  resetForm,
+} = meetingsSlice.actions;
 
-export const selectCurrentMeeting = (state: { currentMeeting: CurrentMeetingState }) =>
-  state.currentMeeting.currentMeeting;
-export const selectMeetingLoading = (state: { currentMeeting: CurrentMeetingState }) =>
-  state.currentMeeting.loading;
-export const selectMeetingError = (state: { currentMeeting: CurrentMeetingState }) =>
-  state.currentMeeting.error; 
-
+export default meetingsSlice.reducer;

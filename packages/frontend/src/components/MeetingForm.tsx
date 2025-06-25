@@ -8,6 +8,7 @@ import {
   setNewMeetingNumber,
   resetForm,
 } from '../store/slices/meetingsSlice';
+import { Meeting } from '../../../shared/src/types/Meeting';
 
 export default function MeetingForm() {
   const dispatch = useDispatch<AppDispatch>();
@@ -16,7 +17,8 @@ export default function MeetingForm() {
     newFamilyId,
     newMentorId,
     newMeetingNumber,
-  } = useSelector((state: RootState) => state.meetings);
+  } = useSelector((state: RootState) => state.currentMeeting);
+
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
