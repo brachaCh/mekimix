@@ -1,7 +1,5 @@
-
 import { Request, Response } from 'express';
 import { supabase } from '../services/supabaseClient';
-import { log } from 'console';
 
 //http://localhost:3001/api/tasks/getTasks?meetingId=123e4567-e89b-12d3-a456-426614174000
 export const getTasks = async (req: Request, res: Response) => {
@@ -94,45 +92,6 @@ export const createTask = async (req: Request, res: Response) => {
 
   res.status(201).json(data);
 };
-
-
-// export const updateTask = async (req: Request, res: Response) => {
-//   const { id } = req.params;
-//   const {
-//     meeting_id,
-//     familyId,
-//     description,
-//     status,
-//     comments,
-//     originalMeetingId,
-//     completedAt
-//   } = req.body;
-
-//   const { data, error } = await supabase
-//     .from('tasks')
-//     .update({
-//       meeting_id: meeting_id,
-//       family_id: familyId,
-//       description,
-//       status,
-//       comments,
-//       original_meeting_id: originalMeetingId,
-//       completed_at: completedAt ?? null
-//     })
-//     .eq('id', id)
-//     .select()
-//     .single();
-
-//   if (error) {
-//     // return res.status(500).json({ error: 'Failed to update task' });
-//       console.error("❌ Supabase insert error object:", error);
-//   return res.status(500).json({ error: 'Failed to update task' });
-//   }
-
-//   res.json(data);
-// };
-
-
 
 // http://localhost:3001/api/tasks/updateTask/550e8400-e29b-41d4-a716-446655440000
 
