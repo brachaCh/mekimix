@@ -35,7 +35,9 @@ export const useCalendar = () => {
       });
       day = addDays(day, 1);
     }
+
     return days;
+    
   }, [currentDate]);
 
   return {
