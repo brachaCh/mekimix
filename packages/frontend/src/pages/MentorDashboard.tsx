@@ -9,7 +9,6 @@ const MentorDashboard = () => {
       <h1 className="text-2xl font-bold mb-4">לוח בקרה למנחה</h1>
       <section className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
         <div className="bg-gray-100 p-4 rounded shadow-sm">
-          כאן תוצג אזור הגרפים של המנחה.
           <ChartCard title="חלוקת הוצאות משפחתיות">
             <FamilySpendingPie />
             <IncomeVsExpenses/>
