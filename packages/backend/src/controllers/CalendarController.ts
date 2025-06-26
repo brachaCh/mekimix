@@ -11,6 +11,7 @@ startOfDay.setUTCHours(0, 0, 0, 0);
 const endOfDay = new Date(startOfDay);
 endOfDay.setUTCDate(endOfDay.getUTCDate() + 1);
 
+
   const { data, error } = await supabase
     .from('meetings')
     .select('*')
