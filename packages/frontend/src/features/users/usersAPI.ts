@@ -1,17 +1,20 @@
-import { baseApi } from '../../app/baseApi';  // נתיב נכון לקובץ baseApi
-import { z } from 'zod';  // אם אתה משתמש ב-Zod לוולידציה, אתה יכול להגדיר סוגים כאן
+import { baseApi } from '../../app/baseApi'
 
-// הגדרת ה-endpoint
-export const usersApi = baseApi.injectEndpoints({
+export const authApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
-    updateUser: builder.mutation<void, { name: string; email: string; phone: string }>({
-      query: (user) => ({
-        url: '/update-user',  // הנתיב שלך ב-API
-        method: 'POST',  // אם זה עדכון, בדרך כלל נשתמש ב-POST
-        body: user,  // הגוף הוא הנתונים מהטופס
+    updateUser: builder.mutation<
+      { message: string; user: { id: string; name: string; roles: string; email: string } },
+      { name: string; email: string; phone: string }
+    >({
+      query: (userData) => ({
+        url: '/api/user',        // ודא שזה הנתיב הנכון לעדכון משתמש
+        method: 'PUT',
+        body: userData,
+        credentials: 'include',
       }),
     }),
   }),
-});
+  overrideExisting: false,
+})
 
-export const { useUpdateUserMutation } = usersApi;  // סינגל למוטציה הזו בקומפוננטות שלך
+export const { useUpdateUserMutation } = authApi

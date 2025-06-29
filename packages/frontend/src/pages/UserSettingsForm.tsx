@@ -20,7 +20,7 @@ export default function UserSettingsForm() {
 
   const onSubmit = async (data: FormData) => {
     try {
-      await updateUser(data).unwrap();  // מבצע את הקריאה ל-API
+      await updateUser(data).unwrap();  
       console.log('🟢 פרטי המשתמש עודכנו בהצלחה');
       alert('הפרטים עודכנו בהצלחה!');
     } catch (error) {
