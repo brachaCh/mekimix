@@ -1,5 +1,3 @@
-import { FinancialData } from './FinancialData';
-
 export interface Meeting {
   id?: string;
   familyId: string;
@@ -8,7 +6,7 @@ export interface Meeting {
   date: string;
   location: string;
   attendees: string[];
-  financialData: FinancialData;
+  financialData: string;
   recommendations?: string;
   nextMeetingDate?: string;
   pdfGenerated?: boolean;
