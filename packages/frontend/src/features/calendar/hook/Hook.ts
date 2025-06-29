@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { startOfMonth, endOfMonth, startOfWeek, endOfWeek, addDays, addMonths, subMonths, isSameMonth, } from 'date-fns';
+import { startOfMonth, endOfMonth, startOfWeek, endOfWeek, addDays, addMonths, subMonths, isSameMonth} from 'date-fns';
 
 export const useCalendar = () => {
     const [currentDate, setCurrentDate] = useState(new Date());
@@ -16,6 +16,7 @@ export const useCalendar = () => {
         const end = endOfWeek(endOfMonth(currentDate), { weekStartsOn: 0 });
         const days = [];
         let day = start;
+
         while (day <= end) {
             days.push({
                 date: day,
@@ -25,7 +26,7 @@ export const useCalendar = () => {
         }
         return days;
     }, [currentDate]);
-    
+
     return {
         currentDate,
         goToNextMonth,
