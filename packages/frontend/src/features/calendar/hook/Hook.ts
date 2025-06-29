@@ -2,9 +2,7 @@ import { useMemo, useState } from 'react';
 import { startOfMonth, endOfMonth, startOfWeek, endOfWeek, addDays, addMonths, subMonths, isSameMonth} from 'date-fns';
 
 export const useCalendar = () => {
-
     const [currentDate, setCurrentDate] = useState(new Date());
-
     const goToNextMonth = () => {
         setCurrentDate((prev) => addMonths(prev, 1));
     };
@@ -25,8 +23,7 @@ export const useCalendar = () => {
                 isCurrentMonth: isSameMonth(day, currentDate),
             });
             day = addDays(day, 1);
-        }
-        
+        }        
         return days;
     }, [currentDate]);
 
