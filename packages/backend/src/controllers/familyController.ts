@@ -1,7 +1,7 @@
 import { Request, Response } from 'express';
 import { createClient } from '@supabase/supabase-js';
+import { supabase } from '../services/supabaseClient';
 
-const supabase = createClient(process.env.SUPABASE_URL!, process.env.SUPABASE_ANON_KEY!);
 
 export const getFamilyProfile = async (req: Request, res: Response) => {
   try {
