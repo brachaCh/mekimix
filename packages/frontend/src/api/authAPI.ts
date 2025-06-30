@@ -6,7 +6,7 @@ export const authApi = baseApi.injectEndpoints({
     login: builder.mutation<{message: string ,user:UserToken},{ email: string; password: string }>
       ({
       query: (credentials) => ({
-        url: '/signIn',
+        url: 'auth/login',
         method: 'POST',
         body: credentials,
         credentials: 'include',
