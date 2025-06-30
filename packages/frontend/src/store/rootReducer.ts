@@ -4,11 +4,9 @@ import { baseApi } from '../app/baseApi';
 import calendarFiltersReducer from '../store/slices/calendarFiltersSlice';
 
 const rootReducer = combineReducers({
-  [baseApi.reducerPath]: baseApi.reducer, // חשוב מאוד!
-   calendarFilters: calendarFiltersReducer,
- dashboard: dashboardSliceReducer,
-
- 
+[baseApi.reducerPath]: baseApi.reducer,
+calendarFilters: calendarFiltersReducer,
+dashboard: dashboardSliceReducer,
 });
 
 export default rootReducer;
