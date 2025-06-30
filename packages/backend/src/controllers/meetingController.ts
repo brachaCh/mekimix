@@ -1,0 +1,32 @@
+import { Request, Response } from "express";
+import { getMeetingsForFamily,getAllMeetings} from "../services/meetingService";
+
+export const getPreviousMeetings = async (req: Request, res: Response) => {
+  const familyId = req.query.familyId as string;
+  const sort = req.query.sort as string;
+  if (!familyId) {
+    return res.status(400).json({ success: false, error: "Missing familyId parameter" });
+  }
+  const validSortOptions = ["dateDesc"];
+  if (sort && !validSortOptions.includes(sort)) {
+    return res.status(400).json({ success: false, error: "Invalid sort parameter" });
+  }
+  try {
+
+    const meetings = await getMeetingsForFamily(familyId, sort);
+    res.status(200).json({ success: true, data: meetings });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ success: false, error: "Failed to retrieve meetings" });
+  }
+};
+
+export const getAllMeetingsController = async (req: Request, res: Response) => {
+  try {
+    const meetings = await getAllMeetings();
+    res.json(meetings);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ error: "Failed to retrieve all meetings" });
+  }
+};
