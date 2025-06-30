@@ -52,7 +52,7 @@ export class DatabaseService {
 
       if (error) {
         if (error.code === 'PGRST116') {
-          return null; // Item not found
+          return null;
         }
         console.error('Database error fetching item:', error);
         throw new Error('Failed to fetch item from database');
@@ -85,32 +85,13 @@ export class DatabaseService {
     }
   }
 
-  // Initialize database with sample data if empty
-  async initializeSampleData(): Promise<void> {
-    try {
-      const items = await this.getAllItems();
-      
-      if (items.length === 0) {
-        console.log('Initializing database with sample data...');
-        
-        const sampleItems = [
-          { name: 'Laptop', type: 'Electronics', amount: 1200 },
-          { name: 'Coffee Beans', type: 'Food', amount: 25 },
-          { name: 'Office Chair', type: 'Furniture', amount: 350 },
-          { name: 'Notebook', type: 'Stationery', amount: 15 }
-        ];
-
-        for (const item of sampleItems) {
-          await this.createItem(item);
-        }
-        
-        console.log('Sample data initialized successfully');
-      }
-    } catch (error) {
-      console.error('Failed to initialize sample data:', error);
-      // Don't throw the error, just log it
-    }
+async initializeSampleData(): Promise<void> {
+  try {
+    console.log('Skipping items initialization – not needed in this environment.');
+  } catch (error) {
+    console.error('Failed to initialize sample data:', error);
   }
+}
 }
 
 export const databaseService = new DatabaseService();
