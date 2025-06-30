@@ -66,8 +66,7 @@ export const updateUser = async (req: AuthenticatedRequest, res: Response) => {
   }
 };
 
-// --- הפונקציה החדשה ---
-// מחזירה פרופיל משתמש לפי ID שנשלח בפרמטר ב-URL
+
 export const getUserById = async (req: Request, res: Response) => {
   try {
     const { id } = req.params;
