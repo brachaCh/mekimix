@@ -26,12 +26,13 @@ const { data, error } = await supabase
   res.json(data);
 };
 
+
 export const getMeetingsByMonth = async (req: Request, res: Response) => {
   const { mentorId, month } = req.query; 
-
   const startDate = new Date(`${month}-01`);
   const endDate = new Date(startDate);
   endDate.setMonth(endDate.getMonth() + 1);
+
   const { data, error } = await supabase
     .from('meetings')
     .select('*')
