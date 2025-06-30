@@ -4,7 +4,7 @@ interface AuthenticatedRequest extends Request {
   user?: any;
 }
 
-export const updateSettings = async (req: AuthenticatedRequest, res: Response) => {
+export const updateUser = async (req: AuthenticatedRequest, res: Response) => {
   try {
     const userId = req.user?.id;
     const { name, email, phone } = req.body;
