@@ -18,17 +18,15 @@
     "concurrently": "^8.2.2"
   },
   "dependencies": {
-    "@hookform/resolvers": "^5.1.1",
     "@nivo/core": "^0.99.0",
     "@nivo/line": "^0.99.0",
-=========
-    "@hookform/resolvers": "^5.1.1",
->>>>>>>>> Temporary merge branch 2
+    "@nivo/pie": "^0.99.0",
     "@reduxjs/toolkit": "^2.8.2",
     "@tanstack/react-query": "^5.80.7",
     "d3": "^7.9.0",
     "html-to-image": "^1.11.13",
     "mongoose": "^8.16.0",
+    "nodemailer": "^7.0.3",
     "react-redux": "^9.2.0"
   }
 }
