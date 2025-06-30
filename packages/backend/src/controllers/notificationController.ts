@@ -1,12 +1,12 @@
-import { Request, Response } from 'express';
-import { supabase } from '../services/supabaseClient';
+import { Request, Response } from "express";
+import { supabase } from "../services/supabaseClient";
 import {
   Notification,
   NotificationStatus,
   NotificationType,
   RelatedEntityType,
   CreateNotificationDTO,
-} from '../../../shared/src/types/Notification';
+} from "../../../shared/src/types/Notification";
 
 // פונקציה שממפה שורת DB לאובייקט Notification טיפוסי
 const mapDbToNotification = (dbRow: any): Notification => ({
@@ -25,22 +25,24 @@ const mapDbToNotification = (dbRow: any): Notification => ({
 export const getNotifications = async (req: Request, res: Response) => {
   const { userId } = req.query;
 
-  if (typeof userId !== 'string') {
-    return res.status(400).json({ error: 'Missing or invalid userId in query' });
+  if (typeof userId !== "string") {
+    return res
+      .status(400)
+      .json({ error: "Missing or invalid userId in query" });
   }
 
   const { data, error } = await supabase
-    .from('notifications')
-    .select('*')
-    .eq('user_id', userId)
-    .order('date_time', { ascending: false });
+    .from("notifications")
+    .select("*")
+    .eq("user_id", userId)
+    .order("date_time", { ascending: false });
 
   if (error) {
     return res.status(500).json({ error: error.message });
   }
 
   if (!data) {
-    return res.status(404).json({ error: 'No notifications found' });
+    return res.status(404).json({ error: "No notifications found" });
   }
 
   const notifications: Notification[] = data.map(mapDbToNotification);
@@ -60,16 +62,19 @@ export const createNotification = async (req: Request, res: Response) => {
 
   try {
     const { data, error } = await supabase
-      .from('notifications')
-      .insert([{
-        user_id: userId,
-        type,
-        content,
-        date_time: dateTime instanceof Date ? dateTime.toISOString() : dateTime,
-        status: status ?? NotificationStatus.UNREAD,
-        related_entity_id: relatedEntityId ?? null,
-        related_entity_type: relatedEntityType ?? null,
-      }])
+      .from("notifications")
+      .insert([
+        {
+          user_id: userId,
+          type,
+          content,
+          date_time:
+            dateTime instanceof Date ? dateTime.toISOString() : dateTime,
+          status: status ?? NotificationStatus.UNREAD,
+          related_entity_id: relatedEntityId ?? null,
+          related_entity_type: relatedEntityType ?? null,
+        },
+      ])
       .select();
 
     if (error) {
@@ -77,13 +82,15 @@ export const createNotification = async (req: Request, res: Response) => {
     }
 
     if (!data || data.length === 0) {
-      return res.status(500).json({ error: 'Insert failed or returned empty data' });
+      return res
+        .status(500)
+        .json({ error: "Insert failed or returned empty data" });
     }
 
     const newNotification = mapDbToNotification(data[0]);
     return res.status(201).json(newNotification);
   } catch (err: any) {
-    console.error('Unexpected error:', err);
-    return res.status(500).json({ error: 'Unexpected error' });
+    console.error("Unexpected error:", err);
+    return res.status(500).json({ error: "Unexpected error" });
   }
 };
