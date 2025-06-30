@@ -5,9 +5,10 @@ const Router = () => {
   return (
     <Routes>
       <Route path="/" element={<Navigate to="/login" />} />
-   
     </Routes>
   );
 };
 
 export default Router;
+
+
