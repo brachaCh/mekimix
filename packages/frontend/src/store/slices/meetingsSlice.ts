@@ -1,4 +1,6 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
+import type { Meeting } from "../../../../shared/src/types/Meeting"; 
+import type { Task } from "../../../../shared/src/types/Task";
 
 interface MeetingsState {
   newDate: string;
