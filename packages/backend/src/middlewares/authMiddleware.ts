@@ -1,14 +1,5 @@
 import { Request, Response, NextFunction } from 'express';
 import jwt from 'jsonwebtoken';
-import {User} from '../../../shared/src/types/User'
-
-declare global {
-  namespace Express {
-    interface Request {
-      user?: User
-    }
-  }
-}
 
 const JWT_SECRET = process.env.JWT_SECRET || 'your-secret-key';
 
