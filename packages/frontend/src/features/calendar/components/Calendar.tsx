@@ -11,9 +11,11 @@ const Calendar= () => {
     goToPrevMonth,
   } = useCalendar();
  
-  const hendelonDayClick=(date:Date)=>{
+  const hendelOnDayClick=(date:Date)=>{
     alert(date)
   }     
+
+  const WEEKDAYS_HEBREW = ['א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ש'];
 
   return (
     <div className="max-w-3xl mx-auto p-6 bg-white shadow rounded-xl">
@@ -28,7 +30,7 @@ const Calendar= () => {
       </div>
 
       <div className="grid grid-cols-7 border border-gray-300 rounded-t-md">
-        {['א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ש'].map((d:string, index) => (
+        {WEEKDAYS_HEBREW.map((d:string, index) => (
           <div
             key={index}
             className="text-center py-3 font-medium border-b border-gray-300 bg-gray-100 text-gray-600"
@@ -42,7 +44,7 @@ const Calendar= () => {
         {daysInCalendar.map(({ date, isCurrentMonth }, index) => (
           <div
             key={index}
-            onClick={() => hendelonDayClick?.(date)}
+            onClick={() => hendelOnDayClick?.(date)}
             className={`
               h-24 border-b border-r border-gray-300 p-2 text-center cursor-pointer transition
               ${isCurrentMonth ? '' : 'text-gray-400'}
