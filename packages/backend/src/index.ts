@@ -27,7 +27,7 @@ app.use('/api/health', healthRoutes);
 app.use('/api/items', itemsRoutes);
 app.use('/api/dashboard',dashboardRoutes);
 app.use('/api/calendar', calendarRoutes);
-app.use('/api', userRoutes);
+app.use('/api/user', userRoutes);
 
 
 app.listen(PORT, async () => {
