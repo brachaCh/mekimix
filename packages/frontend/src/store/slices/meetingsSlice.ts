@@ -1,6 +1,7 @@
 import { createSlice } from "@reduxjs/toolkit";
 import type { Meeting } from "../../../../shared/src/types/Meeting"; 
 import type { Task } from "../../../../shared/src/types/Task";
+
 export interface CurrentMeetingState {
   currentMeeting: Meeting | null;
   loading: boolean;
