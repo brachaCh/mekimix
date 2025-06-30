@@ -35,7 +35,7 @@ export default function UserSettingsForm() {
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
         {/* שם */}
         <div>
-          <label className="block text-sm font-medium text-gray-700">שם</label>
+          <label className="block text-sm font-medium text-gray-700 text-right">שם</label>
           <input
             {...register('name')}
             className="mt-1 w-full border rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
@@ -45,7 +45,7 @@ export default function UserSettingsForm() {
 
         {/* אימייל */}
         <div>
-          <label className="block text-sm font-medium text-gray-700">אימייל</label>
+          <label className="block text-sm font-medium text-gray-700 text-right">אימייל</label>
           <input
             {...register('email')}
             className="mt-1 w-full border rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
@@ -55,7 +55,7 @@ export default function UserSettingsForm() {
 
         {/* טלפון */}
         <div>
-          <label className="block text-sm font-medium text-gray-700">טלפון</label>
+          <label className="block text-sm font-medium text-gray-700 text-right">טלפון</label>
           <input
             {...register('phone')}
             className="mt-1 w-full border rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
