@@ -1,5 +1,6 @@
 import { supabase } from "./supabaseClient";
 import type { Meeting } from "../../../shared/src/types/Meeting";
+
 export const getMeetingsForFamily = async (
   familyId: string,
   sort?: string
@@ -18,6 +19,7 @@ export const getMeetingsForFamily = async (
   }
   return data as Meeting[];
 };
+
 export const getAllMeetings = async (): Promise<Meeting[]> => {
   const { data, error } = await supabase
     .from("meetings")
