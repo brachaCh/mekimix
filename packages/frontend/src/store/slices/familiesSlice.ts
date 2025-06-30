@@ -1,6 +1,6 @@
 import { createSlice, PayloadAction, Slice } from "@reduxjs/toolkit";
 
-export interface FamiliesState<T> {
+ export interface FamiliesState<T> {
   items: T[];
   selectedItem?: T;
   loading: boolean;
