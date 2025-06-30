@@ -1,10 +1,15 @@
 import { Router } from 'express';
-import { Item, ItemsResponse, ItemResponse } from '@mekimix/shared';
+import { Item, ItemsResponse } from '@mekimix/shared';
 import { databaseService } from '../services/database';
 
 const router = Router();
 
-// Fallback mock data (used if database is not available)
+type ItemResponse = {
+  success: boolean;
+  data?: Item;
+  error?: string;
+};
+
 const mockItems: Item[] = [
   {
     id: '1',
@@ -30,14 +35,10 @@ const mockItems: Item[] = [
     type: 'Stationery',
     amount: 15
   }
-
-
 ];
 
-// Determine if we should use database or mock data
-const useDatabase = !!(process.env.SUPABASE_URL && process.env.SUPABASE_ANON_KEY);
+const useDatabase = false;
 
-// GET /api/items - Get all items
 router.get('/', async (req, res) => {
   try {
     let items: Item[];
@@ -45,7 +46,7 @@ router.get('/', async (req, res) => {
     if (useDatabase) {
       items = await databaseService.getAllItems();
     } else {
-      console.log('Using mock data - database not configured');
+      console.log('Using mock data - database not configured for items');
       items = mockItems;
     }
 
@@ -57,7 +58,6 @@ router.get('/', async (req, res) => {
   } catch (error) {
     console.error('Error fetching items:', error);
 
-    // Fallback to mock data if database fails
     const response: ItemsResponse = {
       success: true,
       data: mockItems
@@ -66,7 +66,6 @@ router.get('/', async (req, res) => {
   }
 });
 
-// GET /api/items/:id - Get specific item
 router.get('/:id', async (req, res) => {
   try {
     const { id } = req.params;
@@ -75,7 +74,7 @@ router.get('/:id', async (req, res) => {
     if (useDatabase) {
       item = await databaseService.getItemById(id);
     } else {
-      console.log('Using mock data - database not configured');
+      console.log('Using mock data - database not configured for items');
       item = mockItems.find(item => item.id === id) || null;
     }
 
@@ -95,7 +94,6 @@ router.get('/:id', async (req, res) => {
   } catch (error) {
     console.error('Error fetching item:', error);
 
-    // Fallback to mock data if database fails
     const item = mockItems.find(item => item.id === req.params.id);
     if (!item) {
       const response: ItemResponse = {
