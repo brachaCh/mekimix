@@ -6,7 +6,7 @@ export interface Meeting {
   date: string;
   location: string;
   attendees: string[];
-  financialData: string;
+  financialDataId: string;
   recommendations?: string;
   nextMeetingDate?: string;
   pdfGenerated?: boolean;
