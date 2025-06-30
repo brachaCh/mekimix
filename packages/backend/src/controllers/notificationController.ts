@@ -8,7 +8,6 @@ import {
   CreateNotificationDTO,
 } from "../../../shared/src/types/Notification";
 
-// פונקציה שממפה שורת DB לאובייקט Notification טיפוסי
 const mapDbToNotification = (dbRow: any): Notification => ({
   _id: dbRow.id,
   createdAt: new Date(dbRow.created_at),
