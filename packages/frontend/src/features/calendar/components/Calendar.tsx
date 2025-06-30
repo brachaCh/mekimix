@@ -30,12 +30,12 @@ const Calendar= () => {
       </div>
 
       <div className="grid grid-cols-7 border border-gray-300 rounded-t-md">
-        {WEEKDAYS_HEBREW.map((d:string, index) => (
+        {WEEKDAYS_HEBREW.map((day:string, index) => (
           <div
             key={index}
             className="text-center py-3 font-medium border-b border-gray-300 bg-gray-100 text-gray-600"
           >
-            {d}
+            {day}
           </div>
         ))}
       </div>
