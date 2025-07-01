@@ -59,7 +59,7 @@ export const createMeeting = async (req: Request, res: Response) => {
 
   if (error) {
   console.error('❌ Supabase error:', error);
-  return res.status(500).json({ error: error.message || 'Failed to create a meeting' });
+  return res.status(500).json({ error: error.message || 'Failed to create meeting' });
 }
 
   if (data && data.length > 0) {

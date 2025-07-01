@@ -8,4 +8,4 @@ router.get('/month', getMeetingsByMonth);
 router.post('/meetings', createMeeting);
 
 
-export default router;;
+export default router;
