@@ -31,8 +31,7 @@
     "mongoose": "^8.16.0",
     "react-hook-form": "^7.58.1",
     "react-redux": "^9.2.0",
-    "zod": "^3.25.67"
-    "nodemailer": "^7.0.3",
-    "react-redux": "^9.2.0"
+    "zod": "^3.25.67",
+    "nodemailer": "^7.0.3"
   }
 }
