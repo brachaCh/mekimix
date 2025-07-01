@@ -46,3 +46,4 @@ export const useCalendar = () => {
     goToPrevMonth,
     daysInCalendar,
   };
+}
