@@ -1,5 +1,5 @@
 import { useSelector } from "react-redux";
-import { RootState } from "../../app/store";
+import type { RootState } from"../../store";
 import { useGetEventsByMonthQuery } from "../../api/calendarApi";
 import CalendarFilters from "../../components/CalendarFilters";
 
