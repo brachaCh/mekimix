@@ -1,20 +1,15 @@
-import { baseApi } from '../../app/baseApi';
-import { User } from '../../../../shared/src/types/User';
+import { baseApi } from '../../app/baseApi';  
 
 export const usersApi = baseApi.injectEndpoints({
-
   endpoints: (builder) => ({
-    getUserById: builder.query<User, string>({
-      query: (id) => `/user/${id}`, 
-    }),
     updateUser: builder.mutation<void, { name: string; email: string; phone: string }>({
       query: (user) => ({
-        url: '/user/update-user', 
-        method: 'PUT',
-        body: user,
+        url: 'api/user/update-user',  
+        method: 'PUT', 
+        body: user,   
       }),
     }),
   }),
 });
 
-export const { useGetUserByIdQuery, useUpdateUserMutation } = usersApi;
+export const { useUpdateUserMutation } = usersApi; 
