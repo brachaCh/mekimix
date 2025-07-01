@@ -28,6 +28,7 @@ app.use('/api/calendar', calendarRoutes);
 app.use('/api/user', userRoutes);
 app.use('/api/notifications', notificationsRoutes);
 app.use('/api/meetings', meetingRoutes);
+
 app.listen(PORT, async () => {
   console.log(`:rocket: Server running on port ${PORT}`);
   console.log(`:memo: Environment: ${process.env.NODE_ENV || 'development'}`);
