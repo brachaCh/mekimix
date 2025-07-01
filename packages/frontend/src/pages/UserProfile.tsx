@@ -1,5 +1,5 @@
 import { useParams } from 'react-router-dom';
-import { useGetUserByIdQuery } from '../features/users/usersAPI';
+import { useGetUserByIdQuery } from '../api/userAPI';
 
 const UserProfile = () => {
   const { id } = useParams<{ id: string }>();
