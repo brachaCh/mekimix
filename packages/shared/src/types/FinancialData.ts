@@ -1,4 +1,5 @@
 export interface FinancialData {
+  id: string;
   totalIncome: number;
   totalExpenses: number;
   currentDebtAmount: number;
