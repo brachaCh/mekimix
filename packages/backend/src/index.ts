@@ -35,6 +35,7 @@ app.use('/api/calendar', calendarRoutes);
 app.use('/api/user', userRoutes);
 app.use('/api/notifications', notificationsRoutes);
 app.use('/api/meetings', meetingRoutes);
+app.use('/api/auth' ,authRoutes);
 
 
 app.listen(PORT, async () => {
