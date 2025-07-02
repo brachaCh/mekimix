@@ -35,7 +35,6 @@ ghost: "bg-transparent text-gray-800 hover:bg-gray-100",
 transparent: "bg-transparent text-gray-800 hover:bg-gray-100 border border-transparent",
 };
 
-
 const sizeClasses = {
   sm: "px-4 py-1.5 text-sm",
   md: "px-6 py-2.5 text-base",
