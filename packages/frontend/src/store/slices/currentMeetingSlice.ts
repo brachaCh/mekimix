@@ -1,11 +1,10 @@
-// slices/currentMeetingSlice.ts
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 
 interface CurrentMeetingState {
   newDate: string;
   newFamilyId: string;
   newMentorId: string;
-  newMeetingNumber: string; // נשמור כמחרוזת כדי להקל על קליטת ערכים מהאינפוט
+  newMeetingNumber: string;
 }
 
 const initialState: CurrentMeetingState = {

@@ -1,4 +1,3 @@
-// rootReducer.ts
 import { combineReducers } from '@reduxjs/toolkit';
 import currentMeetingReducer from './slices/currentMeetingSlice';
 import dashboardSliceReducer from './slices/dashboardSlice';
