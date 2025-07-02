@@ -1,52 +1,74 @@
+// 📁 src/features/user/components/ChangePasswordSection.tsx
+import React from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { changePasswordSchema } from "../schemas/changePasswordSchema";
+import { ChangePasswordInputs } from "../types";
+// import { useChangePasswordMutation } from "../api/userApi";
+import Input from "./UI/Input";
+import Button from "./UI/Button";
+import { useChangePasswordMutation } from "../api/usersAPI";
 
-import { useForm } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { changePasswordSchema, ChangePasswordInput } from '../features/users/changePassword.schema';
-import { useChangePasswordMutation } from '../features/users/usersAPI';
-
-export default function ChangePasswordSection() {
-  const { register, handleSubmit, formState: { errors } } = useForm<ChangePasswordInput>({
-    resolver: zodResolver(changePasswordSchema),
+const ChangePasswordSection = () => {
+  const [changePassword, { isLoading }] = useChangePasswordMutation();
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+    reset
+  } = useForm<ChangePasswordInputs>({
+    resolver: zodResolver(changePasswordSchema)
   });
 
-  const [changePassword, { isLoading, isSuccess, isError }] = useChangePasswordMutation();
-
-  const onSubmit = (data: ChangePasswordInput) => {
-    changePassword({
-      password: data.password,
-      newPassword: data.newPassword,
-    });
+  const onSubmit = async (data: ChangePasswordInputs) => {
+    try {
+      await changePassword(data).unwrap();
+      reset();
+      alert("הסיסמה שונתה בהצלחה");
+    } catch (err: any) {
+      alert(err?.data?.message || "אירעה שגיאה");
+    }
   };
 
   return (
-    <div className="max-w-md mx-auto mt-10 p-6 border rounded shadow bg-white">
-      <h2 className="text-xl font-bold mb-4 text-center">Change Password</h2>
-      <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-        <div>
-          <label className="block text-sm font-medium">Current Password</label>
-          <input {...register('password')} type="password" className="w-full border p-2 rounded" />
-          {errors.password && <p className="text-red-500 text-sm">{errors.password.message}</p>}
-        </div>
-        <div>
-          <label className="block text-sm font-medium">New Password</label>
-          <input {...register('newPassword')} type="password" className="w-full border p-2 rounded" />
-          {errors.newPassword && <p className="text-red-500 text-sm">{errors.newPassword.message}</p>}
-        </div>
-        <div>
-          <label className="block text-sm font-medium">Confirm New Password</label>
-          <input {...register('confirmPassword')} type="password" className="w-full border p-2 rounded" />
-          {errors.confirmPassword && <p className="text-red-500 text-sm">{errors.confirmPassword.message}</p>}
-        </div>
-        <button
-          type="submit"
-          disabled={isLoading}
-          className="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700"
-        >
-          {isLoading ? 'Submitting...' : 'Save Changes'}
-        </button>
-        {isSuccess && <p className="text-green-600 text-sm mt-2">Password updated successfully</p>}
-        {isError && <p className="text-red-600 text-sm mt-2">An error occurred while updating the password</p>}
-      </form>
-    </div>
+    <form
+      onSubmit={handleSubmit(onSubmit)}
+      className="max-w-md mx-auto bg-white p-6 rounded-xl shadow-card space-y-4"
+    >
+      <h2 className="text-2xl font-bold mb-4">שינוי סיסמה</h2>
+
+      <div>
+        <label className="block mb-1 font-medium">סיסמה נוכחית</label>
+        <Input type="password" {...register("currentPassword")}
+               placeholder="הקלד סיסמה נוכחית" />
+        {errors.currentPassword && (
+          <p className="text-danger text-sm mt-1">{errors.currentPassword.message}</p>
+        )}
+      </div>
+
+      <div>
+        <label className="block mb-1 font-medium">סיסמה חדשה</label>
+        <Input type="password" {...register("newPassword")}
+               placeholder="הקלד סיסמה חדשה" />
+        {errors.newPassword && (
+          <p className="text-danger text-sm mt-1">{errors.newPassword.message}</p>
+        )}
+      </div>
+
+      <div>
+        <label className="block mb-1 font-medium">אישור סיסמה</label>
+        <Input type="password" {...register("confirmPassword")}
+               placeholder="הקלד שוב את הסיסמה" />
+        {errors.confirmPassword && (
+          <p className="text-danger text-sm mt-1">{errors.confirmPassword.message}</p>
+        )}
+      </div>
+
+      <Button type="submit" isLoading={isLoading} className="mt-4 w-full">
+        שמור שינויים
+      </Button>
+    </form>
   );
-}
+};
+
+export default ChangePasswordSection;

@@ -1,16 +1,16 @@
-
 import { baseApi } from '../../app/baseApi';
+import { ChangePasswordInputs } from "../users/types";
 
-export const usersApi = baseApi.injectEndpoints({
+export const userApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
-    changePassword: builder.mutation<void, { password: string; newPassword: string }>({
+    changePassword: builder.mutation<void, ChangePasswordInputs>({
       query: (body) => ({
-        url: '/user/password',
-        method: 'PUT',
-        body,
-      }),
-    }),
-  }),
+        url: "/api/user/password",
+        method: "PUT",
+        body
+      })
+    })
+  })
 });
 
-export const { useChangePasswordMutation } = usersApi;
+export const { useChangePasswordMutation } = userApi;
