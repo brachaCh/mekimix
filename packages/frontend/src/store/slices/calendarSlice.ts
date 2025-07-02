@@ -21,12 +21,16 @@ const calendarSlice = createSlice({
         setMeetingsForMonth(state, action: PayloadAction<Meeting[]>) {
             state.meetingsByMonth = action.payload;
         },
+        addMeeting(state,action:PayloadAction<Meeting>){
+            state.meetingsByMonth.push(action.payload)
+        }
     },
 });
 
 export const {
     setMeetingsForToday,
     setMeetingsForMonth,
+    addMeeting
 } = calendarSlice.actions;
 
 export const selectMeetingsForToday = (state: { calendar: MeetingState }): Meeting[] =>
