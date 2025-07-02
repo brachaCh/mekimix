@@ -11,6 +11,8 @@ import calendarRoutes from './routes/calendarRoutes';
 import userRoutes from './routes/userRoute';
 import notificationsRoutes from './routes/notificationRoutes';
 import meetingRoutes from "./routes/meetingRoutes";
+import authRoutes from './routes/authRoutes';
+
 const app = express();
 const PORT = process.env.PORT;
 const CORS_ORIGIN = process.env.CORS_ORIGIN;
@@ -28,6 +30,7 @@ app.use('/api/calendar', calendarRoutes);
 app.use('/api/user', userRoutes);
 app.use('/api/notifications', notificationsRoutes);
 app.use('/api/meetings', meetingRoutes);
+app.use('/api/auth', authRoutes); 
 
 app.listen(PORT, async () => {
   console.log(`:rocket: Server running on port ${PORT}`);
