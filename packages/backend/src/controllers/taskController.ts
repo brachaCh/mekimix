@@ -1,7 +1,6 @@
 import { Request, Response } from 'express';
 import { supabase } from '../services/supabaseClient';
 
-//http://localhost:3001/api/tasks/getTasks?meetingId=123e4567-e89b-12d3-a456-426614174000
 export const getTasks = async (req: Request, res: Response) => {
   const { meetingId } = req.query;
   console.log("📥 Received meetingId:", meetingId);
@@ -37,17 +36,6 @@ export const getTasks = async (req: Request, res: Response) => {
     return res.status(500).json({ error: 'Unexpected server error' });
   }
 };
-
-//http://localhost:3001/api/tasks/createTask
-//{
-//   "meeting_id": "123e4567-e89b-12d3-a456-426614174000",
-//   "familyId": "456e4567-e89b-12d3-a456-426614174000",
-//   "description": "בדיקת יצירת משימה",
-//   "status": "completed",
-//   "comments": "אין כרגע הערות",
-//   "originalMeetingId": null,
-//   "completedAt": null
-// }
 
 export const createTask = async (req: Request, res: Response) => {
   console.log("📥 Incoming body:", req.body);
@@ -93,17 +81,6 @@ export const createTask = async (req: Request, res: Response) => {
   res.status(201).json(data);
 };
 
-// http://localhost:3001/api/tasks/updateTask/550e8400-e29b-41d4-a716-446655440000
-
-// {
-//   "meeting_id": "123e4567-e89b-12d3-a456-426614174000",
-//   "familyId": "456e4567-e89b-12d3-a456-426614174000",
-//   "description": "עדכון תיאור המשימה",
-//   "status": "completed",
-//   "comments": "הערות מעודכנות",
-//   "originalMeetingId": null,
-//   "completedAt": null
-// }
 export const updateTask = async (req: Request, res: Response) => {
   const { id } = req.params;
   const {

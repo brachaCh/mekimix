@@ -8,11 +8,8 @@ import healthRoutes from './routes/health';
 import itemsRoutes from './routes/items';
 import { databaseService } from './services/database';
 import dashboardRoutes from './routes/dashboardRoutes'
-
 import taskRouter from './routes/taskRouter'
-
 import calendarRoutes from './routes/calendarRoutes';
-
 
 const app = express();
 const PORT = process.env.PORT;
