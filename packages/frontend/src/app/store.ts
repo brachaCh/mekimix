@@ -1,7 +1,6 @@
-// store.ts
 import { configureStore } from '@reduxjs/toolkit';
 import rootReducer from '../store/rootReducer';
-import { baseApi } from './baseApi'; // נתיב נכון
+import { baseApi } from './baseApi'; 
 
 export const store = configureStore({
   reducer: rootReducer,
