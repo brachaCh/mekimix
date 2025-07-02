@@ -1,5 +1,5 @@
 import { Request, Response, NextFunction } from 'express';
-import jwt, { JwtPayload } from 'jsonwebtoken';
+import { verify, JwtPayload } from 'jsonwebtoken';
 
 const JWT_SECRET = process.env.ACCESS_TOKEN_SECRET;
 if (!JWT_SECRET) {
@@ -31,7 +31,7 @@ export const authMiddleware = (
   const token = authHeader.split(' ')[1];
 
   try {
-    const decoded = jwt.verify(token, JWT_SECRET) as UserPayload;
+const decoded = verify(token, JWT_SECRET) as UserPayload;
     req.user = decoded;
     next();
   } catch (err) {
