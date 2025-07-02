@@ -10,6 +10,10 @@ import { databaseService } from './services/database';
 import dashboardRoutes from './routes/dashboardRoutes'
 import taskRouter from './routes/taskRouter'
 import calendarRoutes from './routes/calendarRoutes';
+import userRoutes from './routes/userRoute';
+import notificationsRoutes from './routes/notificationRoutes';
+import meetingRoutes from "./routes/meetingRoutes";
+import authRoutes from './routes/authRoutes';
 
 const app = express();
 const PORT = process.env.PORT;
@@ -28,6 +32,10 @@ app.use('/api/items', itemsRoutes);
 app.use('/api/dashboard',dashboardRoutes);
 app.use('/api/tasks', taskRouter);
 app.use('/api/calendar', calendarRoutes);
+app.use('/api/user', userRoutes);
+app.use('/api/notifications', notificationsRoutes);
+app.use('/api/meetings', meetingRoutes);
+
 
 app.listen(PORT, async () => {
   console.log(`🚀 Server running on port ${PORT}`);
