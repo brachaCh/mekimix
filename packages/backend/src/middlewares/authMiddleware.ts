@@ -6,6 +6,7 @@ const JWT_SECRET = process.env.JWT_SECRET || 'your-secret-key';
 interface AuthenticatedRequest extends Request {
   user?: any;
 }
+
 export function authenticateToken(req: AuthenticatedRequest, res: Response, next: NextFunction) {
   const authHeader = req.headers['authorization'];
   const token = authHeader && authHeader.split(' ')[1];
@@ -22,4 +23,18 @@ export function authenticateToken(req: AuthenticatedRequest, res: Response, next
     req.user = decoded;
     next();
   });
+}
+
+export function checkRoleMiddleware(requiredRole: 'admin' | 'mentor') {
+  return (req: AuthenticatedRequest, res: Response, next: NextFunction) => {
+    if (!req.user) {
+      return res.status(401).json({ message: 'Unauthorized' });
+    }
+
+    if (req.user.role !== requiredRole) {
+      return res.status(403).json({ message: 'Forbidden' });
+    }
+
+    next();
+  };
 }

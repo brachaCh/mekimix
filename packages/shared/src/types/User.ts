@@ -15,3 +15,11 @@ export interface User {
   createdAt?: string;
   updatedAt?: string;
 }
+
+export interface UserToken{
+  id:string;
+  name:string;
+  email:string;
+  role:UserRole;
+  phone:string;
+}
