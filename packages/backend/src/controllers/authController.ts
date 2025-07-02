@@ -23,7 +23,7 @@ if (error || !user || !user.isActive)
     return res.status(401).json({ message: 'שם משתמש או סיסמה שגויים' });
 
   const accessToken = jwt.sign(
-    { id:user._id,name: user.name, email: user.email, role: user.role, phone: user.phone },
+    { id:user.id,name: user.name, email: user.email, role: user.role, phone: user.phone },
     process.env.ACCESS_TOKEN_SECRET!,
     { expiresIn: '15m' }
   );
@@ -44,7 +44,7 @@ if (error || !user || !user.isActive)
     path: '/',
   });
 
-  return res.json({message:"logged in successfully",user:{name:user.name,email:user.email,id:user._id,role:user.role}})
+  return res.json({message:"logged in successfully",user:{name:user.name,email:user.email,id:user.id,role:user.role}})
 ;
 };
 
