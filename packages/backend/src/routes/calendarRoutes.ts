@@ -1,11 +1,11 @@
 import express, { Request, Response } from "express";
-import { getMeetingsByDay, getMeetingsByMonth,createMeeting } from "../controllers/CalendarController";
+import { getMeetingsByDay, getMeetingsByMonth } from "../controllers/CalendarController";
+import { validateRequest } from "../middlewares/validateRequest";
+import { authMiddleware } from "../middlewares/authMiddleware";
 const router = express.Router();
 
-
-router.get('/day', getMeetingsByDay);
-router.get('/month', getMeetingsByMonth);
-router.post('/meetings', createMeeting);
-
+router.use(authMiddleware);
+router.get('/day', validateRequest(['mentorId','date'], 'query'), getMeetingsByDay);
+router.get('/month',  validateRequest(['mentorId','month'], 'query'), getMeetingsByMonth);
 
 export default router;

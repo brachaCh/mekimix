@@ -1,9 +1,9 @@
 import express from 'express';
 import { getFamilyProfile } from '../controllers/familyController';
-import { authenticateToken } from '../middlewares/authMiddleware';
+import { authMiddleware } from '../middlewares/authMiddleware';
 
 const router = express.Router();
 
-router.get('/family/:id',authenticateToken, getFamilyProfile);
+router.get('/family/:id',authMiddleware, getFamilyProfile);
 
 export default router;
