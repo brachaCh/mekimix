@@ -24,20 +24,18 @@ export const useCalendar = () => {
   const daysInCalendar = useMemo(() => {
     const start = startOfWeek(startOfMonth(currentDate), { weekStartsOn: 0 }); 
     const end = endOfWeek(endOfMonth(currentDate), { weekStartsOn: 0 });
-
     const days = [];
     let day = start;
 
-    while (day <= end) {
+    for (let i = 0; i < 35; i++) { 
+      const day = addDays(start, i);
       days.push({
         date: day,
-        isCurrentMonth: isSameMonth(day, currentDate), 
+        isCurrentMonth: isSameMonth(day, currentDate),
       });
-      day = addDays(day, 1);
     }
 
     return days;
-    
   }, [currentDate]);
 
   return {
