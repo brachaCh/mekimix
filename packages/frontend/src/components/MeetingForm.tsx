@@ -7,7 +7,7 @@ import {
   setNewMentorId,
   setNewMeetingNumber,
   resetForm,
-} from '../store/slices/currentMeetingSlice'; // שים לב לנתיב המדויק
+} from '../store/slices/currentMeetingSlice'; 
 import { addMeeting } from '../store/slices/calendarSlice';
 
 export default function MeetingForm() {

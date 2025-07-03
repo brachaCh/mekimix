@@ -48,7 +48,6 @@ const Calendar = () => {
         {daysInCalendar.map(({ date, isCurrentMonth }, index) => {
           const dateStr = format(date, 'yyyy-MM-dd');
 
-          // שליפת הפגישות לאותו יום
           const dayMeetings = meetings.filter((m) => m.date === dateStr);
 
           return (
