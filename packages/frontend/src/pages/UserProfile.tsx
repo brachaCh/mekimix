@@ -1,8 +1,10 @@
-import React, { useState } from 'react';
-import { useParams } from 'react-router-dom';
-import { useGetUserByIdQuery, useUpdateUserMutation } from '../api/userAPI';
-
+import React, { useState, useEffect } from 'react';
 import { z } from 'zod';
+import { Heading2, Paragraph } from '../components/UI/Typography';
+import Input from '../components/UI/Input';
+import Button from '../components/UI/Button';
+import { useGetUserByIdQuery, useUpdateUserMutation } from '../api/userAPI';
+import { useParams } from 'react-router-dom';
 
 const schema = z.object({
   name: z.string().min(2, 'נא להזין שם מלא'),
@@ -14,7 +16,7 @@ const schema = z.object({
 });
 
 const UserProfile = () => {
-  const { id } = useParams<{ id: string }>();
+  const { id } = useParams();
   const { data: user, isLoading, error } = useGetUserByIdQuery(id!);
   const [updateUser] = useUpdateUserMutation();
 
@@ -25,8 +27,9 @@ const UserProfile = () => {
     phone: '',
   });
   const [errors, setErrors] = useState<{ [key: string]: string }>({});
+  const [saving, setSaving] = useState(false);
 
-  React.useEffect(() => {
+  useEffect(() => {
     if (user) {
       setForm({
         name: user.name || '',
@@ -66,72 +69,59 @@ const UserProfile = () => {
       setErrors(fieldErrors);
       return;
     }
+    setSaving(true);
     try {
-      const res = await updateUser({
+      await updateUser({
         name: form.name,
         email: form.email,
         phone: form.phone,
-      });
-      if (res && (res as any).error) {
-        alert('שגיאה בשמירת השינויים');
-      } else {
-        setEditMode(false);
-      }
-    } catch {
+      }).unwrap();
+      setEditMode(false);
+    } catch (e) {
       alert('שגיאה בשמירת השינויים');
     }
+    setSaving(false);
   };
 
   if (isLoading) return <Loading />;
   if (error || !user) return <ErrorMessage message="שגיאה בטעינת המשתמש" />;
 
   return (
-    <div dir="rtl" className="flex justify-center items-center min-h-screen bg-gray-50">
-      <div className="w-full max-w-md bg-white border border-gray-200 shadow-sm rounded-3xl p-8">
-        <div className="flex flex-col items-center mb-8">
-          <div className="w-20 h-20 rounded-full border-2 border-primary bg-gradient-to-tr from-primary to-success flex items-center justify-center text-blue-dark text-3xl font-bold shadow-sm">
-            {user.name?.charAt(0) || '?'}
-          </div>
-          <h2 className="mt-4 text-xl font-semibold text-gray-700 tracking-tight">פרופיל משתמש</h2>
-        </div>
-
-        <div className="divide-y divide-gray-100 rounded-xl overflow-hidden shadow-none mb-6">
+    <div
+      dir="rtl"
+      className="flex justify-center items-center min-h-screen bg-gradient-to-br from-[#eaf8ec] to-[#f6f8f7]"
+    >
+      <div className="w-full max-w-md bg-white rounded-3xl shadow-card p-0">
+        <form className="flex flex-col items-center px-8 pb-8">
+          <Heading2 className="text-primary font-bold text-3xl mt-10 mb-10">פרופיל משתמש</Heading2>
           <ProfileRow
             label="שם"
             value={
               editMode ? (
-                <div>
-                  <input
-                    type="text"
-                    name="name"
-                    value={form.name}
-                    onChange={handleChange}
-                    className={`w-full bg-white border ${errors.name ? 'border-red-300' : 'border-gray-200'} rounded-lg px-2 py-1.5 text-gray-900 focus:outline-none focus:ring-1 focus:ring-primary transition`}
-                  />
-                  {errors.name && <div className="text-red-400 text-xs mt-1">{errors.name}</div>}
-                </div>
+                <ProfileInput
+                  name="name"
+                  value={form.name}
+                  onChange={handleChange}
+                  error={errors.name}
+                />
               ) : (
-                <span className="font-normal text-gray-800">{user.name}</span>
+                <span className="text-base text-gray-900">{user.name}</span>
               )
             }
-            bg
           />
           <ProfileRow
             label="אימייל"
             value={
               editMode ? (
-                <div>
-                  <input
-                    type="email"
-                    name="email"
-                    value={form.email}
-                    onChange={handleChange}
-                    className={`w-full bg-white border ${errors.email ? 'border-red-300' : 'border-gray-200'} rounded-lg px-2 py-1.5 text-gray-900 focus:outline-none focus:ring-1 focus:ring-primary transition`}
-                  />
-                  {errors.email && <div className="text-red-400 text-xs mt-1">{errors.email}</div>}
-                </div>
+                <ProfileInput
+                  name="email"
+                  type="email"
+                  value={form.email}
+                  onChange={handleChange}
+                  error={errors.email}
+                />
               ) : (
-                <span className="font-normal text-gray-800">{user.email}</span>
+                <span className="text-base text-gray-900">{user.email}</span>
               )
             }
           />
@@ -139,83 +129,119 @@ const UserProfile = () => {
             label="טלפון"
             value={
               editMode ? (
-                <div>
-                  <input
-                    type="text"
-                    name="phone"
-                    value={form.phone}
-                    onChange={handleChange}
-                    className={`w-full bg-white border ${errors.phone ? 'border-red-300' : 'border-gray-200'} rounded-lg px-2 py-1.5 text-gray-900 focus:outline-none focus:ring-1 focus:ring-primary transition`}
-                  />
-                  {errors.phone && <div className="text-red-400 text-xs mt-1">{errors.phone}</div>}
-                </div>
+                <ProfileInput
+                  name="phone"
+                  value={form.phone}
+                  onChange={handleChange}
+                  error={errors.phone}
+                />
               ) : (
-                <span className="font-normal text-gray-800">{user.phone || '-'}</span>
+                <span className="text-base text-gray-900">{user.phone}</span>
               )
             }
-            bg
           />
           <ProfileRow
             label="התחברות אחרונה"
             value={
-              <span className="font-normal text-gray-600">
+              <span className="text-base text-gray-900">
                 {user.lastLogin
-                  ? new Date(user.lastLogin).toLocaleString('he-IL', { hour: '2-digit', minute: '2-digit', year: 'numeric', month: '2-digit', day: '2-digit' })
+                  ? new Date(user.lastLogin).toLocaleString('he-IL', {
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    year: 'numeric',
+                    month: '2-digit',
+                    day: '2-digit',
+                  })
                   : '-'}
               </span>
             }
           />
           <ProfileRow
             label="תפקיד"
-            value={<span className="font-normal text-gray-600">{user.role}</span>}
-            bg
+            value={<span className="text-base text-gray-700">{user.role}</span>}
           />
-        </div>
-
-        <div className="flex justify-end gap-2 mt-4">
-          {editMode ? (
-            <>
-              <button
-                onClick={handleSave}
-                className="bg-primary/90 hover:bg-primary text-white font-semibold py-2 px-5 rounded-lg shadow-none transition"
+          <div className="w-full flex justify-end gap-2 mt-10">
+            {editMode ? (
+              <>
+                <Button
+                  onClick={handleSave}
+                  variant="primary-dark"
+                  type="button"
+                  className="w-full rounded-full py-3 text-lg font-bold"
+                  isLoading={saving}
+                  size="lg"
+                  disabled={saving}
+                >
+                  שמירת שינויים
+                </Button>
+                <Button
+                  onClick={handleCancel}
+                  variant="outline"
+                  type="button"
+                  className="w-full rounded-full py-3 text-lg font-bold"
+                  disabled={saving}
+                  size="lg"
+                >
+                  ביטול
+                </Button>
+              </>
+            ) : (
+              <Button
+                onClick={handleEdit}
+                variant="primary-dark"
+                type="button"
+                className="w-full rounded-full py-3 text-lg font-bold"
+                size="lg"
               >
-                שמירת שינויים
-              </button>
-              <button
-                onClick={handleCancel}
-                className="bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold py-2 px-5 rounded-lg shadow-none transition"
-              >
-                ביטול
-              </button>
-            </>
-          ) : (
-            <button
-              onClick={handleEdit}
-              className="bg-primary/90 hover:bg-primary text-white font-semibold py-2 px-5 rounded-lg shadow-none transition"
-            >
-              עריכת פרופיל
-            </button>
-          )}
-        </div>
+                עריכת פרופיל
+              </Button>
+            )}
+          </div>
+        </form>
       </div>
     </div>
   );
 };
 
+const ProfileInput = ({
+  name,
+  value,
+  onChange,
+  error,
+  type = "text",
+}: {
+  name: string;
+  value: string;
+  onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  error?: string;
+  type?: string;
+}) => (
+  <div className="w-full">
+    <Input
+      name={name}
+      type={type}
+      value={value}
+      onChange={onChange}
+      className={
+        `w-full bg-white border-2 rounded-full px-3 py-1.5 text-base text-gray-900 transition
+        ${error ? 'border-danger focus:border-danger focus:ring-danger' : 'border-primary focus:border-primary focus:ring-primary'}
+        focus:outline-none focus:ring-1`
+      }
+    />
+    {error && <div className="text-danger text-xs mt-1">{error}</div>}
+  </div>
+);
+
 const ProfileRow = ({
   label,
   value,
-  color = 'text-gray-900',
-  bg = false,
 }: {
   label: string;
   value: React.ReactNode;
-  color?: string;
-  bg?: boolean;
 }) => (
-  <div className={`flex items-center justify-between px-4 py-3 ${bg ? 'bg-gray-50' : 'bg-white'}`}>
-    <div className="text-gray-500 font-medium">{label}:</div>
-    <div className={`text-base font-normal ${color}`}>{value}</div>
+  <div className="w-full flex items-center gap-2 mb-5">
+    <span className="text-gray-600 font-medium text-base min-w-[90px]">{label}:</span>
+    <div className="flex-1">{value}</div>
   </div>
 );
 
@@ -224,7 +250,7 @@ const Loading = () => (
 );
 
 const ErrorMessage = ({ message }: { message: string }) => (
-  <div className="flex justify-center items-center h-64 text-red-400 font-semibold">{message}</div>
+  <div className="flex justify-center items-center h-64 text-danger font-semibold">{message}</div>
 );
 
 export default UserProfile;
