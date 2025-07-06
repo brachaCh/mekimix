@@ -1,6 +1,4 @@
 import React from 'react';
-import ChartCard from '../components/ChartCard';
-import StatusList from '../components/StatusList';
 import FamilySpendingPie from '../charts/FamilySpendingPie';
 import IncomeVsExpenses from '../charts/IncomeVsExpenses';
 
