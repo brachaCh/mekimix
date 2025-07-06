@@ -59,7 +59,7 @@ const DailyMeetingsSidebar: React.FC<Props> = ({ date, meetings, onClose }) => {
                       פגישה #{meeting.meeting_number}
                     </h4>
                     <span className="bg-primary/10 text-primary px-3 py-1 rounded-full text-sm font-medium">
-                      {format(new Date(meeting.date), "HH:mm")}
+                     {format(new Date(new Date(meeting.date).getTime() - 3 * 60 * 60 * 1000), "HH:mm")}
                     </span>
                   </div>
 
