@@ -7,7 +7,6 @@ import { useSelector } from 'react-redux';
 import { selectMeetingsForMonth } from '../../../store/slices/calendarSlice';
 import { useGetMeetingsByMonthQuery } from "../calendarAPI";
 import DailyMeetingsSidebar from "./DailyMeetingsSidebar";
-import { log } from 'console';
 
 const Calendar = () => {
   const {
@@ -25,7 +24,6 @@ const Calendar = () => {
   const { data: monthMeetings = [] } = useGetMeetingsByMonthQuery({ mentorId, month: monthStr });
 
   const handleDayClick = (date: Date) => {
-  console.log(monthMeetings )
     const meetingsForDay = monthMeetings.filter((meeting) =>
       meeting.date.startsWith(format(date, "yyyy-MM-dd"))
     );
