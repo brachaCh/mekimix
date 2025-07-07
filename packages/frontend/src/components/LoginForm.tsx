@@ -3,6 +3,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { loginSchema } from '../features/auth/authSchema'
 import FormInput from './FormInput'
+import Button from "../components/UI/Button"
 
 type FormData = z.infer<typeof loginSchema>
 
@@ -23,9 +24,10 @@ const LoginForm = ({ onSubmit, isLoading, message, error }: Props) => {
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className="bg-white p-8 rounded-2xl shadow-lg w-full max-w-md"
+      className="bg-secondary p-8 rounded-xl shadow-card w-full max-w-md space-y-4"
+      dir="rtl"
     >
-     <h2 className="text-3xl font-bold mb-6 text-center text-blue-700">התחברות</h2>
+     <h2 className="text-3xl font-bold text-center text-primary">התחברות</h2>
 
       <FormInput
         label="אימייל"
@@ -43,16 +45,13 @@ const LoginForm = ({ onSubmit, isLoading, message, error }: Props) => {
         placeholder="הכנס סיסמא"
       />
 
-      <button
-        type="submit"
-        disabled={isLoading}
-        className="w-full bg-blue-600 text-white py-2 rounded-md hover:bg-blue-700 transition-colors disabled:opacity-50"
-      >
-        {isLoading ? 'מתחבר...' : 'התחבר'}
-      </button>
+      <Button type="submit" fullWidth isLoading={isLoading}>
+        התחבר
+      </Button>
 
-      {message && <p className="text-green-600 mt-4 text-center">{message}</p>}
-      {error && <p className="text-red-600 mt-4 text-center">{error}</p>}
+      {message && <p className="text-success text-center text-sm font-medium">{message}</p>}
+      {error &&<p className="text-danger text-center text-sm font-medium">{error}</p>}
+      
     </form>
   )
 }
