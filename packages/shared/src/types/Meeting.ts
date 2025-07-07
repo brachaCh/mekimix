@@ -1,5 +1,5 @@
 export interface Meeting {
-  id?: string;
+  id: string;
   familyId: string;
   mentorId: string;
   meetingNumber: number;
