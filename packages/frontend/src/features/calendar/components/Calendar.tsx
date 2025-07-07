@@ -3,7 +3,6 @@ import { format, getDate } from 'date-fns';
 import { he } from "date-fns/locale";
 import { ChevronLeft, ChevronRight, CalendarClock } from 'lucide-react';
 import { useCalendar } from '../hook/useCalendar';
-import { useSelector } from 'react-redux';
 import { selectMeetingsForMonth } from '../../../store/slices/calendarSlice';
 import { useGetMeetingsByMonthQuery } from "../calendarAPI";
 import DailyMeetingsSidebar from "./DailyMeetingsSidebar";
@@ -16,7 +15,6 @@ const Calendar = () => {
     goToPrevMonth,
   } = useCalendar();
 
-  // const meetings = useSelector(selectMeetingsForMonth);
   const mentorId = "170532c7-898e-43ca-b4c3-43f210a12353";
   const [selectedDate, setSelectedDate] = useState<Date | null>(null);
   const [selectedMeetings, setSelectedMeetings] = useState<any[]>([]);
