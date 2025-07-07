@@ -25,22 +25,22 @@ const LoginForm = ({ onSubmit, isLoading, message, error }: Props) => {
       onSubmit={handleSubmit(onSubmit)}
       className="bg-white p-8 rounded-2xl shadow-lg w-full max-w-md"
     >
-      <h2 className="text-3xl font-bold mb-6 text-center text-blue-700">Login</h2>
+     <h2 className="text-3xl font-bold mb-6 text-center text-blue-700">התחברות</h2>
 
       <FormInput
-        label="Email"
+        label="אימייל"
         type="email"
         register={register('email')}
         error={errors.email?.message}
-        placeholder="Enter your email"
+        placeholder="הכנס אימייל"
       />
 
       <FormInput
-        label="Password"
+        label="סיסמא"
         type="password"
         register={register('password')}
         error={errors.password?.message}
-        placeholder="Enter your password"
+        placeholder="הכנס סיסמא"
       />
 
       <button
@@ -48,7 +48,7 @@ const LoginForm = ({ onSubmit, isLoading, message, error }: Props) => {
         disabled={isLoading}
         className="w-full bg-blue-600 text-white py-2 rounded-md hover:bg-blue-700 transition-colors disabled:opacity-50"
       >
-        {isLoading ? 'Logging in...' : 'Login'}
+        {isLoading ? 'מתחבר...' : 'התחבר'}
       </button>
 
       {message && <p className="text-green-600 mt-4 text-center">{message}</p>}
