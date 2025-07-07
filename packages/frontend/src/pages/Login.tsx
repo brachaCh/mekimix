@@ -18,12 +18,12 @@ const Login = () => {
     try {
       const res = await login(data).unwrap()
       dispatch(setUser(res.user))
-      setMessage(res.message || "Logged in successfully")
+      setMessage(res.message || "התחברת בהצלחה!!!")
       setError("")
       setTimeout(() => setMessage(""), 5000)
     } catch (err: any) {
       setMessage("")
-      setError(err?.data?.message || "Login failed. Please try again.")
+      setError(err?.data?.message || "ההתחברות נכשלה,נסה שוב")
     }
   }
 
