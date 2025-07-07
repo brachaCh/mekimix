@@ -1,5 +1,6 @@
 import { supabase } from "./supabaseClient";
 import type { Meeting } from "../../../shared/src/types/Meeting";
+import type { FinancialData } from "../../../shared/src/types/FinancialData";
 
 export const getMeetingsForFamily = async (
   familyId: string,
@@ -28,4 +29,94 @@ export const getAllMeetings = async (): Promise<Meeting[]> => {
     throw error;
   }
   return data as Meeting[];
+};
+
+function mapMeetingToCamelCase(meeting: any): Meeting {
+  return {
+    id: meeting.id,
+    familyId: meeting.family_id,
+    mentorId: meeting.mentor_id,
+    meetingNumber: meeting.meeting_number,
+    date: meeting.date,
+    location: meeting.location,
+    attendees: meeting.attendees,
+    financialDataId: meeting.financial_data_id,
+    recommendations: meeting.recommendations,
+    nextMeetingDate: meeting.next_meeting_date,
+    pdfGenerated: meeting.pdf_generated,
+    emailSent: meeting.email_sent,
+    createdAt: meeting.created_at,
+    updatedAt: meeting.updated_at,
+  };
+}
+
+function toSnakeCaseFinancialData(data: Partial<FinancialData>) {
+  return {
+    total_income: data.totalIncome,
+    total_expenses: data.totalExpenses,
+    current_debt_amount: data.currentDebtAmount,
+    one_time_debt_repayment: data.oneTimeDebtRepayment,
+    monthly_debt_repayment: data.monthlyDebtRepayment,
+    short_term_savings: data.shortTermSavings,
+    long_term_savings: data.longTermSavings,
+  };
+}
+
+export const updateMeetingAndFinancialData = async (
+  meetingId: string,
+  recommendations?: string,
+  financialData?: Partial<FinancialData>
+): Promise<{ meeting: Meeting; financialData?: FinancialData } | null> => {
+  const { data: rawMeeting, error: meetingFetchError } = await supabase
+    .from("meetings")
+    .select("*")
+    .eq("id", meetingId)
+    .single();
+
+  if (meetingFetchError || !rawMeeting) {
+    return null;
+  }
+
+  const meeting = mapMeetingToCamelCase(rawMeeting);
+
+  if (recommendations !== undefined) {
+    const { error: updateMeetingError } = await supabase
+      .from("meetings")
+      .update({ recommendations })
+      .eq("id", meetingId);
+
+    if (updateMeetingError) {
+      throw updateMeetingError;
+    }
+  }
+
+  let updatedFinancialData = undefined;
+  if (financialData && meeting.financialDataId) {
+    const mappedData = toSnakeCaseFinancialData(financialData);
+    console.log("Updating financial_data with:", mappedData);
+
+    const { data, error } = await supabase
+      .from("financial_data")
+      .update(mappedData)
+      .eq("id", meeting.financialDataId)
+      .select()
+      .single();
+
+    if (error) {
+      console.error("Error updating financial_data:", error);
+      throw error;
+    }
+
+    updatedFinancialData = data;
+  } else if (financialData) {
+    console.warn("financialData provided but financialDataId is missing. Skipping financial data update.");
+  }
+
+  return {
+    meeting: {
+      ...meeting,
+      recommendations: recommendations ?? meeting.recommendations,
+    },
+    financialData: updatedFinancialData,
+  };
 };
