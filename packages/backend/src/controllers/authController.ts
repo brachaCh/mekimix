@@ -15,10 +15,10 @@ const { data: user, error } = await supabase
   .select('*')
   .eq('email', email)
   .single();
-if (error || !user || !user.isActive)
+if (error || !user || !user.active)
   return res.status(401).json({ message: 'שם משתמש או סיסמה שגויים' });
 
-  const isMatch = await bcrypt.compare(password, user.passwordHash);
+  const isMatch = await bcrypt.compare(password, user.password_hash);
   if (!isMatch)
     return res.status(401).json({ message: 'שם משתמש או סיסמה שגויים' });
 
@@ -36,6 +36,7 @@ if (error || !user || !user.isActive)
     maxAge: 7 * 24 * 60 * 60 * 1000,
     path: '/', 
   });
+
     res.cookie('jwt', accessToken , {
     httpOnly: true,
     secure: process.env.NODE_ENV === 'production',
