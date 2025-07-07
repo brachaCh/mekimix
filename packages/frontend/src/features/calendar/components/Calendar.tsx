@@ -1,10 +1,11 @@
-
-import React from 'react';
+import React, { useState } from 'react';
 import { format, getDate } from 'date-fns';
 import { he } from 'date-fns/locale';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight, CalendarClock } from 'lucide-react';
 import { useCalendar } from '../hook/useCalendar';
 import { useGetMeetingsByMonthQuery } from '../calendarAPI';
+import { selectMeetingsForMonth } from '../../../store/slices/calendarSlice';
+import DailyMeetingsSidebar from './DailyMeetingsSidebar';
 
 const mentorId = '170532c7-898e-43ca-b4c3-43f210a12353';
 
@@ -19,93 +20,121 @@ const Calendar = () => {
     goToPrevMonth,
   } = useCalendar();
 
+  const [selectedDate, setSelectedDate] = useState<Date | null>(null);
+  const [selectedMeetings, setSelectedMeetings] = useState<any[]>([]);
+
   const monthStr = format(currentDate, 'yyyy-MM');
   const { data: monthMeetings = [], isLoading } = useGetMeetingsByMonthQuery({ mentorId, month: monthStr });
 
-  const hendelOnDayClick = (date: Date) => {
-    alert(format(date, 'yyyy-MM-dd'));
+  const handleDayClick = (date: Date) => {
+    const meetingsForDay = monthMeetings.filter((meeting) =>
+      meeting.date.startsWith(format(date, 'yyyy-MM-dd'))
+    );
+    setSelectedDate(date);
+    setSelectedMeetings(meetingsForDay);
+  };
+
+  const closeSidebar = () => {
+    setSelectedDate(null);
+    setSelectedMeetings([]);
   };
 
   return (
-    <div className="max-w-3xl mx-auto p-6 bg-white shadow rounded-xl">
-      <div className="flex items-center justify-between mb-6">
-        <button onClick={goToPrevMonth}>
-          <ChevronLeft className="w-6 h-6 text-gray-700 hover:text-black" />
-        </button>
-        <h2 className="text-2xl font-bold">
-          {format(currentDate, 'MMMM yyyy', { locale: he })}
-        </h2>
-        <button onClick={goToNextMonth}>
-          <ChevronRight className="w-6 h-6 text-gray-700 hover:text-black" />
-        </button>
-      </div>
-
-      <div className="grid grid-cols-7 border border-gray-300 rounded-t-md">
-        {WEEKDAYS_HEBREW.map((day, index) => (
-          <div
-            key={index}
-            className="text-center py-3 font-medium border-b border-gray-300 bg-gray-100 text-gray-600"
-          >
-            {day}
-          </div>
-        ))}
-      </div>
-
-      <div className="grid grid-cols-7 border-l border-r border-gray-300">
-        {daysInCalendar.map(({ date, isCurrentMonth }, index) => {
-          const meetingsForDay = monthMeetings.filter(
-            meeting => meeting.date.startsWith(format(date, 'yyyy-MM-dd'))
-          );
-
-          return (
-            <div
-              key={index}
-              onClick={() => isCurrentMonth && hendelOnDayClick(date)}
-              className={`h-24 border-b border-r border-gray-300 p-2 cursor-pointer text-center transition
-                ${isCurrentMonth ? '' : 'text-gray-200 bg-gray-50 cursor-default'}
-                hover:bg-blue-50`}
-              style={{
-                display: 'flex',
-                flexDirection: 'column',
-                justifyContent: 'start',
-                overflowY: 'auto',
-                maxHeight: '5.5rem',
-              }}
-            >
-              <div className="text-lg font-semibold">
-                {isCurrentMonth ? getDate(date) : ''}
-              </div>
-
-              {meetingsForDay.map((meeting, i) => {
-                const dateWithOffset = new Date(new Date(meeting.date).getTime() - 3 * 60 * 60 * 1000);
-
-                return (
-                  <div
-                    key={meeting.id}
-                    title={format(dateWithOffset, 'HH:mm')}
-                    style={{
-                      backgroundColor: COLORS[i % COLORS.length],
-                      marginTop: i === 0 ? '0.25rem' : '0.1rem',
-                      width: '52px',
-                      height: '22px',
-                      borderRadius: '5px',
-                      color: 'white',
-                      fontSize: '0.75rem',
-                      fontWeight: '600',
-                      lineHeight: '22px',
-                      marginLeft: 'auto',
-                      marginRight: 'auto',
-                      cursor: 'default',
-                      flexShrink: 0,
-                    }}
-                  >
-                    {format(dateWithOffset, 'HH:mm')}
-                  </div>
-                );
-              })}
+    <div className="min-h-screen bg-background p-4 font-sans">
+      <div className="max-w-4xl mx-auto">
+        <div className="bg-secondary shadow-card rounded-2xl overflow-hidden border border-border">
+          <div className="bg-gradient-to-r from-primary to-highlight p-6">
+            <div className="flex items-center justify-between">
+              <button
+                onClick={goToPrevMonth}
+                className="p-2 rounded-xl bg-secondary/20 hover:bg-secondary/30 transition-all duration-200 backdrop-blur-sm"
+              >
+                <ChevronLeft className="w-6 h-6 text-secondary" />
+              </button>
+              <h2 className="text-3xl font-bold text-secondary text-center">
+                {format(currentDate, 'MMMM yyyy', { locale: he })}
+              </h2>
+              <button
+                onClick={goToNextMonth}
+                className="p-2 rounded-xl bg-secondary/20 hover:bg-secondary/30 transition-all duration-200 backdrop-blur-sm"
+              >
+                <ChevronRight className="w-6 h-6 text-secondary" />
+              </button>
             </div>
-          );
-        })}
+          </div>
+
+          <div className="grid grid-cols-7 bg-muted border-b border-border">
+            {WEEKDAYS_HEBREW.map((day, index) => (
+              <div key={index} className="text-center py-4 font-semibold text-text-main bg-muted">
+                <span className="text-lg">{day}</span>
+              </div>
+            ))}
+          </div>
+
+          <div className="grid grid-cols-7">
+            {daysInCalendar.map(({ date, isCurrentMonth }, index) => {
+              const meetingsForDay = monthMeetings.filter((meeting) =>
+                meeting.date.startsWith(format(date, 'yyyy-MM-dd'))
+              );
+              const isToday = format(date, 'yyyy-MM-dd') === format(new Date(), 'yyyy-MM-dd');
+              const isSelected =
+                selectedDate && format(date, 'yyyy-MM-dd') === format(selectedDate, 'yyyy-MM-dd');
+
+              return (
+                <div
+                  key={index}
+                  onClick={() => isCurrentMonth && handleDayClick(date)}
+                  className={`
+                    h-28 border-b border-r border-border p-2 transition-all duration-200 relative
+                    ${isCurrentMonth ? 'cursor-pointer hover:bg-blue-light hover:shadow-sm' : 'text-gray-300 bg-muted cursor-default'}
+                    ${isSelected ? 'bg-primary/10 ring-2 ring-primary/30' : ''}
+                    ${isToday ? 'bg-highlight/5' : ''}
+                  `}
+                >
+                  <div className="flex flex-col h-full">
+                    <div
+                      className={`
+                        text-lg font-semibold mb-1
+                        ${isToday ? 'text-primary' : isCurrentMonth ? 'text-text-main' : 'text-gray-300'}
+                      `}
+                    >
+                      {isCurrentMonth ? (
+                        <span
+                          className={`
+                            ${isToday ? 'bg-primary text-secondary rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold' : ''}
+                          `}
+                        >
+                          {getDate(date)}
+                        </span>
+                      ) : (
+                        ''
+                      )}
+                    </div>
+
+                    {isCurrentMonth && meetingsForDay.length > 0 && (
+                      <div className="mt-auto">
+                        <div className="flex items-center justify-center gap-1 bg-info/10 rounded-lg px-2 py-1">
+                          <CalendarClock className="w-3 h-3 text-info" />
+                          <span className="text-xs font-medium text-info">
+                            {meetingsForDay.length}
+                          </span>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        {selectedDate && (
+          <DailyMeetingsSidebar
+            date={selectedDate}
+            meetings={selectedMeetings}
+            onClose={closeSidebar}
+          />
+        )}
       </div>
     </div>
   );

@@ -1,11 +1,11 @@
 import express from 'express';
 import { updateUser, getUserById } from '../controllers/userController';
-import { authenticateToken } from '../middlewares/authMiddleware';
+import { authMiddleware } from '../middlewares/authMiddleware';
 
 const router = express.Router();
 
-router.put('/update-user', authenticateToken, updateUser);
+router.put('/update-user', authMiddleware, updateUser);
 
-router.get('/:id', authenticateToken, getUserById);
+router.get('/:id', authMiddleware, getUserById);
 
 export default router;

@@ -1,6 +1,4 @@
 import React from 'react';
-import ChartCard from '../components/ChartCard';
-import StatusList from '../components/StatusList';
 import FamilySpendingPie from '../charts/FamilySpendingPie';
 import IncomeVsExpenses from '../charts/IncomeVsExpenses';
 
@@ -17,34 +15,47 @@ const chartData = [
 
 const MentorDashboard = () => {
   return (
-    <div className="p-6">
-      <h1 className="text-2xl font-bold mb-4">לוח בקרה למנחה</h1>
+    <div className="p-6 bg-gray-100 min-h-screen text-right font-sans">
 
-      <section className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-        {chartData.map((chart, index) => (
-          <div key={index} className="bg-gray-100 p-4 rounded shadow-sm">
-            <ChartCard title={chart.title}>
-              {chart.component}
-            </ChartCard>
-          </div>
-        ))}
-      </section>
+      <header className="text-center mb-6">
+        <h1 className="text-2xl font-bold">שלום ל- (שם המנטור)</h1>
+      </header>
 
-      <section className="mb-6">
-        <h2 className="text-xl font-semibold mb-2">סטטוסים</h2>
-        <div className="bg-gray-100 p-4 rounded shadow-sm">
-          כאן תוצג סטטוסים של המנחה.
-          <StatusList />
+      <div className="flex justify-start mb-6">
+        <div className="w-40 h-16 bg-white shadow rounded flex items-center justify-center font-semibold">
+          אזור אישי
         </div>
-      </section>
+      </div>
 
-      <section>
-        <h2 className="text-xl font-semibold mb-2">רשימת משימות</h2>
-        <div className="bg-gray-100 p-4 rounded shadow-sm">
-          כאן תוצג רשימת המשימות של המנחה.
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6 text-center">
+        <div className="bg-white p-4 shadow rounded h-32 flex items-center justify-center">
+          מקום ליומן אישי
         </div>
-      </section>
+        <div className="bg-white p-4 shadow rounded h-32 flex items-center justify-center">
+          מקום להתראות
+        </div>
+        <div className="bg-white p-4 shadow rounded h-32 flex items-center justify-center">
+          מקום למספר משימות פתוחות
+        </div>
+        <div className="bg-white p-4 shadow rounded h-32 flex items-center justify-center">
+          מקום לרשימת משפחות שלא נפגשו
+        </div>
+      </div>
+
+      <div className="flex flex-col md:flex-row justify-between items-center mb-6 gap-4">
+        <div className="w-52 h-12 bg-white shadow rounded flex items-center justify-center">
+          מקום לכפתור "יצירת משפחה חדשה"
+        </div>
+        <div className="w-full md:w-1/3 h-12 bg-white shadow rounded flex items-center justify-center">
+          מקום לחיפוש משפחה
+        </div>
+      </div>
+
+      <div className="bg-white shadow rounded p-6 text-center text-gray-500 h-40 flex items-center justify-center">
+        מקום לטבלה של משפחות
+      </div>
     </div>
+
   );
 };
 
