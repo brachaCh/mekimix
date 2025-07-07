@@ -127,13 +127,13 @@ const Calendar = () => {
           </div>
         </div>
 
-        {selectedDate && (
+{/*         {selectedDate && (
           <DailyMeetingsSidebar
             date={selectedDate}
             meetings={selectedMeetings}
             onClose={closeSidebar}
           />
-        )}
+        )} */}
       </div>
     </div>
   );
