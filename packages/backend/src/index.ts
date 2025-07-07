@@ -3,8 +3,6 @@ dotenv.config();
 
 import express from 'express';
 import cors from 'cors';
-import healthRoutes from './routes/health';
-import itemsRoutes from './routes/items';
 import { databaseService } from './services/database';
 import dashboardRoutes from './routes/dashboardRoutes'
 import taskRouter from './routes/taskRouter'
@@ -24,8 +22,6 @@ app.use(cors({
 }));
 app.use(express.json());
 
-app.use('/api/health', healthRoutes);
-app.use('/api/items', itemsRoutes);
 app.use('/api/dashboard',dashboardRoutes);
 app.use('/api/tasks', taskRouter);
 app.use('/api/calendar', calendarRoutes);
