@@ -34,19 +34,19 @@ export const getAllMeetings = async (): Promise<Meeting[]> => {
 function mapMeetingToCamelCase(meeting: any): Meeting {
   return {
     id: meeting.id,
-    familyId: meeting.family_id,
-    mentorId: meeting.mentor_id,
-    meetingNumber: meeting.meeting_number,
+    family_id: meeting.family_id,
+    mentor_id: meeting.mentor_id,
+    meeting_number: meeting.meeting_number,
     date: meeting.date,
     location: meeting.location,
     attendees: meeting.attendees,
-    financialDataId: meeting.financial_data_id,
+    financial_data_id: meeting.financial_data_id,
     recommendations: meeting.recommendations,
-    nextMeetingDate: meeting.next_meeting_date,
-    pdfGenerated: meeting.pdf_generated,
-    emailSent: meeting.email_sent,
-    createdAt: meeting.created_at,
-    updatedAt: meeting.updated_at,
+    next_meeting_date: meeting.next_meeting_date,
+    pdf_generated: meeting.pdf_generated,
+    email_sent: meeting.email_sent,
+    created_at: meeting.created_at,
+    updated_at: meeting.updated_at,
   };
 }
 
@@ -91,14 +91,14 @@ export const updateMeetingAndFinancialData = async (
   }
 
   let updatedFinancialData = undefined;
-  if (financialData && meeting.financialDataId) {
+  if (financialData && meeting.financial_data_id) {
     const mappedData = toSnakeCaseFinancialData(financialData);
     console.log("Updating financial_data with:", mappedData);
 
     const { data, error } = await supabase
       .from("financial_data")
       .update(mappedData)
-      .eq("id", meeting.financialDataId)
+      .eq("id", meeting.financial_data_id)
       .select()
       .single();
 

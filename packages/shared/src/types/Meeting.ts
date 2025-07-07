@@ -6,11 +6,11 @@ export interface Meeting {
   date: string;
   location: string;
   attendees: string[];
-  financialDataId: string;
+  financial_data_id: string;
   recommendations?: string;
-  nextMeetingDate?: string;
-  pdfGenerated?: boolean;
-  emailSent?: boolean;
-  createdAt?: string;
-  updatedAt?: string;
+  next_meeting_date?: string;
+  pdf_generated?: boolean;
+  email_sent?: boolean;
+  created_at?: string;
+  updated_at?: string;
 }
