@@ -13,7 +13,7 @@ import userRoutes from './routes/userRoute';
 import notificationsRoutes from './routes/notificationRoutes';
 import meetingRoutes from "./routes/meetingRoutes";
 import authRoutes from './routes/authRoutes';
-
+import admindashboardRoutes from './routes/admindashboardRoutes';
 const app = express();
 const PORT = process.env.PORT;
 const CORS_ORIGIN = process.env.CORS_ORIGIN;
@@ -33,7 +33,7 @@ app.use('/api/user', userRoutes);
 app.use('/api/notifications', notificationsRoutes);
 app.use('/api/meetings', meetingRoutes);
 app.use('/api/auth' ,authRoutes);
-
+app.use('/api/dashboard',admindashboardRoutes);
 app.listen(PORT, async () => {
   console.log(`🚀 Server running on port ${PORT}`);
   console.log(`📝 Environment: ${process.env.NODE_ENV || 'development'}`);
