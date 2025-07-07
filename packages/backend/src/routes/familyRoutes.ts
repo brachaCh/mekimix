@@ -4,6 +4,6 @@ import { authMiddleware } from '../middlewares/authMiddleware';
 
 const router = express.Router();
 
-router.get('/family/:id',authMiddleware, getFamilyProfile);
+router.get('/families/:id',authMiddleware, getFamilyProfile);
 
 export default router;
