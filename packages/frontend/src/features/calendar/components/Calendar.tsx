@@ -5,7 +5,7 @@ import { ChevronLeft, ChevronRight, CalendarClock } from 'lucide-react';
 import { useCalendar } from '../hook/useCalendar';
 import { selectMeetingsForMonth } from '../../../store/slices/calendarSlice';
 import { useGetMeetingsByMonthQuery } from "../calendarAPI";
-import DailyMeetingsSidebar from "./DailyMeetingsSidebar";
+// import DailyMeetingsSidebar from "./DailyMeetingsSidebar";
 
 const Calendar = () => {
   const {
