@@ -74,7 +74,7 @@ const meetingsSlice = createSlice({
     },
   },
 });
-// ייצוא האקשנים
+
 export const {
   setLoading,
   setMeeting,
@@ -88,9 +88,9 @@ export const {
   setNewLocation,
   setNewAttendees,
 } = meetingsSlice.actions;
-// ייצוא הרידוסר
+
 export default meetingsSlice.reducer;
-// סלקטורים
+
 export const selectCurrentMeeting = (state: { currentMeeting: CurrentMeetingState }) =>
   state.currentMeeting.currentMeeting;
 export const selectMeetingLoading = (state: { currentMeeting: CurrentMeetingState }) =>
