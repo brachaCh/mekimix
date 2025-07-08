@@ -23,3 +23,11 @@ export interface Family {
   createdAt?: string;
   updatedAt?: string;
 }
+
+export interface BaseFamily {
+  id: string;
+  familyName: string;
+  status: string;
+  lastMeetingDate?: string;
+}
+
