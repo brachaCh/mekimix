@@ -24,10 +24,10 @@ const Login = () => {
       setMessage(res.message || "התחברת בהצלחה!!!")
       switch (res.user.role) {
         case 'admin':
-          navigate('/adminDashboard')
+          navigate('/admin-dashboard')
           break
         case 'mentor':
-          navigate('/mentorDashboard')
+          navigate('/mentor-dashboard')
           break;
       }
       setError("")
