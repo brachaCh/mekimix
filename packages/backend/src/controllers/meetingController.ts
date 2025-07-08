@@ -1,5 +1,5 @@
 import { Request, Response } from "express";
-import { getMeetingsForFamily,getAllMeetings,updateMeetingAndFinancialData,getMeetingById} from "../services/meetingService";
+import { getMeetingsForFamily, getAllMeetings, updateMeetingAndFinancialData, getMeetingById } from "../services/meetingService";
 
 export const getPreviousMeetings = async (req: Request, res: Response) => {
   const familyId = req.query.familyId as string;
@@ -52,6 +52,7 @@ export const updateMeetingController = async (req: Request, res: Response) => {
     res.status(500).json({ success: false, error: "Failed to update meeting" });
   }
 };
+
 export const getMeetingByIdController = async (req: Request, res: Response) => {
   const meetingId = req.params.id;
 
