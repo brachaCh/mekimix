@@ -29,3 +29,39 @@ export const getAllMeetings = async (): Promise<Meeting[]> => {
   }
   return data as Meeting[];
 };
+
+
+
+
+
+export const carryOverFromPreviousMeeting = async (
+  currentMeetingID: string,
+  currentFamilyID: string
+): Promise<void> => {
+  const previousMeet = await getPreviousMeet(currentFamilyID);
+  if (!previousMeet) {
+    console.warn("No previous meeting found.");
+    return;
+  }
+  const lastMeetingId = previousMeet.id;
+  const { error } = await supabase
+    .from("tasks")
+    .update({ meeting_id: currentMeetingID ;original_meeting_id: lastMeetingId })
+    .eq("family_id", currentFamilyID)
+    .eq("meeting_id", lastMeetingId)
+    .eq("is_complete", false);
+
+  if (error) {
+    throw error;
+  }
+};
+
+const getPreviousMeet = async (
+  familyId: string,
+): Promise<Meeting|null> => {
+  let data = await getMeetingsForFamily(familyId, "dateDesc");
+  if (data.length > 0) {
+    return data[0];
+  }
+  return null;
+};
