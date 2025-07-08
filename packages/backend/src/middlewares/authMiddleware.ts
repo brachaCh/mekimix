@@ -22,19 +22,36 @@ export const authMiddleware = (
   res: Response,
   next: NextFunction
 ) => {
-  const authHeader = req.headers.authorization;
+  const token = req.cookies?.jwt;
 
-  if (!authHeader?.startsWith('Bearer ')) {
+  if (!token) {
     return res.status(401).json({ error: 'Unauthorized: Missing token' });
   }
 
-  const token = authHeader.split(' ')[1];
-
   try {
-const decoded = verify(token, JWT_SECRET) as UserPayload;
+    const decoded = verify(token, JWT_SECRET) as UserPayload;
     req.user = decoded;
     next();
   } catch (err) {
     return res.status(403).json({ error: 'Forbidden: Invalid or expired token' });
   }
 };
+
+export const checkRoleMiddleware = (requiredRole: 'admin' | 'mentor') => {
+  return (req: AuthenticatedRequest, res: Response, next: NextFunction) => {
+    if (!req.user) {
+      return res.status(401).json({ message: 'Unauthorized' });
+    }
+
+    if (req.user.role !== requiredRole) {
+      return res.status(403).json({ message: 'Forbidden' });
+    }
+
+    next();
+  };
+};
+
+
+
+
+

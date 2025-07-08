@@ -28,12 +28,15 @@ const Login = () => {
   }
 
   return (
-    <div className="flex justify-center items-center min-h-screen bg-gradient-to-br from-green-100 via-blue-100 to-teal-200">
+    <div
+      className="min-h-screen flex items-center justify-center bg-gradient-to-br from-green-100 via-muted to-blue-light p-4"
+      dir="rtl"
+    >
       <div
-        className="w-full max-w-md px-8 py-6 bg-white rounded-lg border-2"
+        className="w-full max-w-md px-8 py-6 bg-secondary rounded-xl border-2 shadow-card"
         style={{
-          borderColor: 'rgb(14, 195, 1)', 
-          boxShadow: '0 8px 24px rgba(14, 195, 1, 0.25)', 
+          borderColor: 'rgb(14, 195, 1)',
+          boxShadow: '0 8px 24px rgba(14, 195, 1, 0.25)',
         }}
       >
 
@@ -41,7 +44,7 @@ const Login = () => {
           <img
             src='/logo.jpg'
             alt="Logo"
-            className="w-40 h-auto object-contain"
+            className="w-32 h-auto object-contain"
           />
         </div>
 
