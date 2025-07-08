@@ -9,10 +9,15 @@ interface Props {
   date: Date;
   meetings: Meeting[];
   onClose: () => void;
-  refreshMeetings: () => Promise<void>;                                                                                                                                                                                         
+  refreshMeetings: () => Promise<void>;
 }
 
-const DailyMeetingsSidebar: React.FC<Props> = ({ date, meetings, onClose, refreshMeetings }) => {
+const DailyMeetingsSidebar: React.FC<Props> = ({
+  date,
+  meetings,
+  onClose,
+  refreshMeetings,
+}) => {
   const [editingMeetingId, setEditingMeetingId] = useState<string | null>(null);
   const [formData, setFormData] = useState<Partial<Meeting>>({});
 
@@ -45,7 +50,15 @@ const DailyMeetingsSidebar: React.FC<Props> = ({ date, meetings, onClose, refres
     }
   };
 
-  const handleDelete = async (id: string) => {
+  const handleDelete = async (id: string | undefined) => {
+    if (!id) {
+      alert("שגיאה: מזהה הפגישה חסר");
+      return;
+    }
+
+    const confirmed = window.confirm("האם את בטוחה שברצונך למחוק את הפגישה?");
+    if (!confirmed) return;
+
     try {
       await axios.delete(`/api/meetings/${id}`);
       alert("הפגישה נמחקה");
@@ -68,15 +81,20 @@ const DailyMeetingsSidebar: React.FC<Props> = ({ date, meetings, onClose, refres
               <X className="w-5 h-5 text-white" />
             </button>
           </div>
-          <p className="text-sm font-medium">{format(date, "EEEE, d MMMM yyyy", { locale: he })}</p>
+          <p className="text-sm font-medium">
+            {format(date, "EEEE, d MMMM yyyy", { locale: he })}
+          </p>
         </div>
+
         <div className="p-6">
           {meetings.length === 0 ? (
             <div className="text-center py-12">
               <div className="w-16 h-16 bg-muted rounded-full flex items-center justify-center mx-auto mb-4">
                 <CalendarClock className="w-8 h-8 text-gray-400" />
               </div>
-              <h4 className="text-lg font-semibold text-text-main mb-2">אין פגישות מתוכננות</h4>
+              <h4 className="text-lg font-semibold text-text-main mb-2">
+                אין פגישות מתוכננות
+              </h4>
               <p className="text-gray-500">לא נמצאו פגישות ליום זה</p>
             </div>
           ) : (
@@ -94,12 +112,14 @@ const DailyMeetingsSidebar: React.FC<Props> = ({ date, meetings, onClose, refres
                       {format(new Date(meeting.date), "HH:mm")}
                     </span>
                   </div>
+
                   {meeting.location && (
                     <div className="flex items-center gap-2 text-gray-600 mb-2">
                       <MapPin className="w-4 h-4" />
                       <span className="text-sm">מיקום: {meeting.location}</span>
                     </div>
                   )}
+
                   {meeting.attendees?.length > 0 && (
                     <div className="flex items-center gap-2 text-gray-600 mb-2">
                       <User className="w-4 h-4" />
@@ -109,13 +129,21 @@ const DailyMeetingsSidebar: React.FC<Props> = ({ date, meetings, onClose, refres
                     </div>
                   )}
 
-                  <div className="flex gap-2 mt-3">
-                    <button onClick={() => handleEditClick(meeting)} className="text-blue-600 hover:underline">
-                      ערוך
-                    </button>
-                    <button onClick={() => handleDelete(meeting.id)} className="text-red-600 hover:underline">
-                      מחק
-                    </button>
+                  <div className="flex justify-end mt-3">
+                    <div className="flex gap-2">
+                      <button
+                        onClick={() => handleEditClick(meeting)}
+                        className="text-blue-600 hover:underline"
+                      >
+                        ערוך
+                      </button>
+                      <button
+                        onClick={() => handleDelete(meeting.id)}
+                        className="text-red-600 hover:underline"
+                      >
+                        מחק
+                      </button>
+                    </div>
                   </div>
 
                   {editingMeetingId === meeting.id && (
@@ -141,8 +169,18 @@ const DailyMeetingsSidebar: React.FC<Props> = ({ date, meetings, onClose, refres
                         />
                       </div>
                       <div className="flex gap-2 mt-2">
-                        <button onClick={handleSave} className="bg-green-600 text-white px-3 py-1 rounded">שמור</button>
-                        <button onClick={handleCancelEdit} className="bg-gray-300 px-3 py-1 rounded">ביטול</button>
+                        <button
+                          onClick={handleSave}
+                          className="bg-green-600 text-white px-3 py-1 rounded"
+                        >
+                          שמור
+                        </button>
+                        <button
+                          onClick={handleCancelEdit}
+                          className="bg-gray-300 px-3 py-1 rounded"
+                        >
+                          ביטול
+                        </button>
                       </div>
                     </div>
                   )}
