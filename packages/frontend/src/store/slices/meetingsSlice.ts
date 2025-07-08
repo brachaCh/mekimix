@@ -1,6 +1,8 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 import type { Meeting } from "../../../../shared/src/types/Meeting";
 import type { FinancialData } from "../../../../shared/src/types/FinancialData";
+import type { RootState } from "../../store"; // ← שורת ייבוא חשובה
+
 export interface CurrentMeetingState {
   currentMeeting: (Meeting & { financialData: FinancialData | null }) | null;
   loading: boolean;
@@ -12,6 +14,7 @@ export interface CurrentMeetingState {
   newLocation: string;
   newAttendees: string[];
 }
+
 const initialState: CurrentMeetingState = {
   currentMeeting: null,
   loading: false,
@@ -23,6 +26,7 @@ const initialState: CurrentMeetingState = {
   newLocation: '',
   newAttendees: [],
 };
+
 const meetingsSlice = createSlice({
   name: 'currentMeeting',
   initialState,
@@ -31,11 +35,20 @@ const meetingsSlice = createSlice({
       state.loading = true;
       state.error = null;
     },
-    setMeeting(state, action: PayloadAction<Meeting & { financialData: FinancialData | null }>) {
-      state.currentMeeting = action.payload;
-      state.loading = false;
-      state.error = null;
-    },
+   setMeeting(state, action: PayloadAction<Meeting & { financialData: FinancialData | null }>) {
+  const meeting = action.payload;
+  state.currentMeeting = meeting;
+  state.loading = false;
+  state.error = null;
+
+  state.newDate = meeting.date?.split("T")[0] || '';
+  state.newMeetingNumber = meeting.meeting_number;
+  state.newLocation = meeting.location || '';
+  state.newAttendees = meeting.attendees || [];
+  state.newFamilyId = meeting.family_id || '';
+  state.newMentorId = meeting.mentor_id || '';
+},
+
     setError(state, action: PayloadAction<string>) {
       state.error = action.payload;
       state.loading = false;
@@ -91,21 +104,29 @@ export const {
 
 export default meetingsSlice.reducer;
 
-export const selectCurrentMeeting = (state: { currentMeeting: CurrentMeetingState }) =>
-  state.currentMeeting.currentMeeting;
-export const selectMeetingLoading = (state: { currentMeeting: CurrentMeetingState }) =>
-  state.currentMeeting.loading;
-export const selectMeetingError = (state: { currentMeeting: CurrentMeetingState }) =>
-  state.currentMeeting.error;
-export const selectNewDate = (state: { currentMeeting: CurrentMeetingState }) =>
+export const selectCurrentMeeting = (state: RootState) =>
+  state.currentMeeting?.currentMeeting ?? null;
+
+export const selectMeetingLoading = (state: RootState) =>
+  state.currentMeeting?.loading ?? false;
+
+export const selectMeetingError = (state: RootState) =>
+  state.currentMeeting?.error ?? null;
+
+export const selectNewDate = (state: RootState) =>
   state.currentMeeting.newDate;
-export const selectNewFamilyId = (state: { currentMeeting: CurrentMeetingState }) =>
+
+export const selectNewFamilyId = (state: RootState) =>
   state.currentMeeting.newFamilyId;
-export const selectNewMentorId = (state: { currentMeeting: CurrentMeetingState }) =>
+
+export const selectNewMentorId = (state: RootState) =>
   state.currentMeeting.newMentorId;
-export const selectNewMeetingNumber = (state: { currentMeeting: CurrentMeetingState }) =>
+
+export const selectNewMeetingNumber = (state: RootState) =>
   state.currentMeeting.newMeetingNumber;
-export const selectNewLocation = (state: { currentMeeting: CurrentMeetingState }) =>
+
+export const selectNewLocation = (state: RootState) =>
   state.currentMeeting.newLocation;
-export const selectNewAttendees = (state: { currentMeeting: CurrentMeetingState }) =>
+
+export const selectNewAttendees = (state: RootState) =>
   state.currentMeeting.newAttendees;

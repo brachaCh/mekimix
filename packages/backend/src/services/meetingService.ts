@@ -120,3 +120,18 @@ export const updateMeetingAndFinancialData = async (
     financialData: updatedFinancialData,
   };
 };
+
+export const getMeetingById = async (meetingId: string) => {
+  const { data, error } = await supabase
+    .from('meetings')
+    .select('*')
+    .eq('id', meetingId)
+    .single();
+
+  if (error) {
+    console.error("Error fetching meeting by ID:", error);
+    return null;
+  }
+
+  return data;
+};
