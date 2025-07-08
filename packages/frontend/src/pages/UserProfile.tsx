@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { z } from 'zod';
-import { Heading2, Paragraph } from '../components/UI/Typography';
+import { Heading2 } from '../components/UI/Typography';
 import Input from '../components/UI/Input';
 import Button from '../components/UI/Button';
 import { useGetUserByIdQuery, useUpdateUserMutation } from '../api/userAPI';
@@ -16,26 +16,20 @@ const schema = z.object({
 });
 
 const UserProfile = () => {
+  
   const { id } = useParams();
-  const { data: user, isLoading, error } = useGetUserByIdQuery(id!);
+  const { data: user, isLoading, error, refetch } = useGetUserByIdQuery(id!);
   const [updateUser] = useUpdateUserMutation();
 
   const [editMode, setEditMode] = useState(false);
-  const [form, setForm] = useState({
-    name: '',
-    email: '',
-    phone: '',
-  });
+  const [form, setForm] = useState({ name: '', email: '', phone: '' });
   const [errors, setErrors] = useState<{ [key: string]: string }>({});
   const [saving, setSaving] = useState(false);
-
+  const [successMessage, setSuccessMessage] = useState('');
+  
   useEffect(() => {
     if (user) {
-      setForm({
-        name: user.name || '',
-        email: user.email || '',
-        phone: user.phone || '',
-      });
+      setForm({ name: user.name || '', email: user.email || '', phone: user.phone || '' });
       setErrors({});
     }
   }, [user]);
@@ -50,11 +44,7 @@ const UserProfile = () => {
   const handleCancel = () => {
     setEditMode(false);
     if (user) {
-      setForm({
-        name: user.name || '',
-        email: user.email || '',
-        phone: user.phone || '',
-      });
+      setForm({ name: user.name || '', email: user.email || '', phone: user.phone || '' });
       setErrors({});
     }
   };
@@ -69,14 +59,14 @@ const UserProfile = () => {
       setErrors(fieldErrors);
       return;
     }
+
     setSaving(true);
     try {
-      await updateUser({
-        name: form.name,
-        email: form.email,
-        phone: form.phone,
-      }).unwrap();
+      await updateUser({ name: form.name, email: form.email, phone: form.phone }).unwrap();
       setEditMode(false);
+      setSuccessMessage('הפרטים עודכנו בהצלחה!');
+      setTimeout(() => setSuccessMessage(''), 4000);
+      refetch(); 
     } catch (e) {
       alert('שגיאה בשמירת השינויים');
     }
@@ -93,17 +83,13 @@ const UserProfile = () => {
     >
       <div className="w-full max-w-md bg-white rounded-3xl shadow-card p-0">
         <form className="flex flex-col items-center px-8 pb-8">
-          <Heading2 className="text-primary font-bold text-3xl mt-10 mb-10">פרופיל משתמש</Heading2>
+          <Heading2 className="text-primary font-bold text-3xl mt-10 mb-4">פרופיל משתמש</Heading2>
+
           <ProfileRow
             label="שם"
             value={
               editMode ? (
-                <ProfileInput
-                  name="name"
-                  value={form.name}
-                  onChange={handleChange}
-                  error={errors.name}
-                />
+                <ProfileInput name="name" value={form.name} onChange={handleChange} error={errors.name} />
               ) : (
                 <span className="text-base text-gray-900">{user.name}</span>
               )
@@ -129,12 +115,7 @@ const UserProfile = () => {
             label="טלפון"
             value={
               editMode ? (
-                <ProfileInput
-                  name="phone"
-                  value={form.phone}
-                  onChange={handleChange}
-                  error={errors.phone}
-                />
+                <ProfileInput name="phone" value={form.phone} onChange={handleChange} error={errors.phone} />
               ) : (
                 <span className="text-base text-gray-900">{user.phone}</span>
               )
@@ -144,8 +125,8 @@ const UserProfile = () => {
             label="התחברות אחרונה"
             value={
               <span className="text-base text-gray-900">
-                {user.lastLogin
-                  ? new Date(user.lastLogin).toLocaleString('he-IL', {
+                {user.last_login
+                  ? new Date(user.last_login).toLocaleString('he-IL', {
                     hour: '2-digit',
                     minute: '2-digit',
                     year: 'numeric',
@@ -156,10 +137,8 @@ const UserProfile = () => {
               </span>
             }
           />
-          <ProfileRow
-            label="תפקיד"
-            value={<span className="text-base text-gray-700">{user.role}</span>}
-          />
+          <ProfileRow label="תפקיד" value={<span className="text-base text-gray-700">{user.role}</span>} />
+
           <div className="w-full flex justify-end gap-2 mt-10">
             {editMode ? (
               <>
@@ -197,6 +176,9 @@ const UserProfile = () => {
               </Button>
             )}
           </div>
+          {successMessage && (
+            <div className="text-green-600 font-semibold mt-4 mb-4">{successMessage}</div>
+          )}
         </form>
       </div>
     </div>
@@ -208,7 +190,7 @@ const ProfileInput = ({
   value,
   onChange,
   error,
-  type = "text",
+  type = 'text',
 }: {
   name: string;
   value: string;
@@ -222,11 +204,10 @@ const ProfileInput = ({
       type={type}
       value={value}
       onChange={onChange}
-      className={
-        `w-full bg-white border-2 rounded-full px-3 py-1.5 text-base text-gray-900 transition
-        ${error ? 'border-danger focus:border-danger focus:ring-danger' : 'border-primary focus:border-primary focus:ring-primary'}
-        focus:outline-none focus:ring-1`
-      }
+      className={`w-full bg-white border-2 rounded-full px-3 py-1.5 text-base text-gray-900 transition ${error
+        ? 'border-danger focus:border-danger focus:ring-danger'
+        : 'border-primary focus:border-primary focus:ring-primary'
+        } focus:outline-none focus:ring-1`}
     />
     {error && <div className="text-danger text-xs mt-1">{error}</div>}
   </div>
