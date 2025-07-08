@@ -3,6 +3,7 @@ import { getPreviousMeetings, getAllMeetingsController, updateMeetingController,
 import { createMeeting } from "../controllers/CalendarController";
 
 const router = express.Router();
+
 router.get("/", getPreviousMeetings);
 router.get("/all", getAllMeetingsController);
 router.get("/:id", getMeetingByIdController); // Assuming you have a getMeetingByIdController
