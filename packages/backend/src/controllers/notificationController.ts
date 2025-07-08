@@ -97,9 +97,7 @@ export const createNotification = async (req: Request, res: Response) => {
 export const updateNotification = async (req: Request, res: Response) => {
   const { id } = req.params;
   const updates = req.body;
-  if (!id) {
-    return res.status(400).json({ error: "Missing notification ID in params" });
-  }
+  
   try {
     const { data, error } = await supabase
       .from("notifications")
@@ -117,16 +115,16 @@ export const updateNotification = async (req: Request, res: Response) => {
     }
     const updatedNotification = mapDbToNotification(data[0]);
     return res.status(200).json(updatedNotification);
+    
   } catch (err: any) {
     console.error("Unexpected error:", err);
     return res.status(500).json({ error: "Unexpected error" });
   }
 };
+
 export const deleteNotification = async (req: Request, res: Response) => {
   const { id } = req.params;
-  if (!id) {
-    return res.status(400).json({ error: "Missing notification ID in params" });
-  }
+  
   try {
     const { error } = await supabase
       .from("notifications")
@@ -136,6 +134,7 @@ export const deleteNotification = async (req: Request, res: Response) => {
       return res.status(500).json({ error: error.message });
     }
     return res.status(204).send();
+
   } catch (err: any) {
     console.error("Unexpected error:", err);
     return res.status(500).json({ error: "Unexpected error" });

@@ -24,6 +24,7 @@ router.put(
   validateRequest(['id'], 'params'),
   updateNotification
 );
+
 router.delete(
   '/:id',
   validateRequest(['id'], 'params'),
