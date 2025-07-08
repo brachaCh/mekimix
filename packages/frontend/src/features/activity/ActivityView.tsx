@@ -8,15 +8,14 @@ export default function ActivityView() {
   const { data, isLoading } = useQuery<ActivityItem[]>({
     queryKey: ["activity"],
     queryFn: fetchActivity,
-    refetchInterval: 5000, // ריענון כל 5 שניות
-  });
+    refetchInterval: 5000, 
+    });
 
   const [showSuccess, setShowSuccess] = useState(false);
   const [doneLoading, setDoneLoading] = useState(false);
 
   useEffect(() => {
     if (!isLoading) {
-      // כשהנתונים סיימו להיטען, מציגים ✔️ לשנייה אחת
       setShowSuccess(true);
       const timer = setTimeout(() => {
         setDoneLoading(true);

@@ -6,6 +6,12 @@ export interface ActivityItem {
 }
 
 export const fetchActivity = async (): Promise<ActivityItem[]> => {
-  const response = await axios.get("/api/activity");
-  return response.data;
+  try {
+    const response = await axios.get<ActivityItem[]>("/api/activity");
+    return response.data;
+  } catch (error) {
+    console.error("שגיאה ב־fetchActivity:", error);
+    throw error; 
+  }
 };
+
