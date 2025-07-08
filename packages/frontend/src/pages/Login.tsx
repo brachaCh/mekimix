@@ -6,8 +6,6 @@ import { loginSchema } from '../features/auth/authSchema'
 import { useState } from 'react'
 import { z } from 'zod'
 import { useNavigate } from 'react-router-dom';
-import AdminDashboard from '../pages/AdminDashboard'
-import MentorDashboard from '../pages/MentorDashboard'
 
 type FormData = z.infer<typeof loginSchema>
 
