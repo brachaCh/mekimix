@@ -1,27 +1,19 @@
 import { baseApi } from '../app/baseApi';
-import { UserToken } from '../../../shared/src/types/User';
+import { User } from '../../../shared/src/types/User';
 
-export const userApi = baseApi.injectEndpoints({
+export const usersApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
-    getUserById: builder.query<UserToken, string>({
-      query: (id) => `user/${id}`,
-      providesTags: (result, error, id) => [{ type: 'User', id }],
+    getUserById: builder.query<User, string>({
+      query: (id) => `/user/${id}`,
     }),
-
-    updateUser: builder.mutation<UserToken, Partial<UserToken>>({
+    updateUser: builder.mutation<void, { name: string; email: string; phone: string }>({
       query: (user) => ({
         url: 'user/update-user',
         method: 'PUT',
         body: user,
-        credentials: 'include',
       }),
-      invalidatesTags: (result, error, { id }) =>
-        id ? [{ type: 'User', id }] : [],
     }),
   }),
 });
 
-export const {
-  useGetUserByIdQuery,
-  useUpdateUserMutation,
-} = userApi;
+export const { useGetUserByIdQuery, useUpdateUserMutation } = usersApi;
