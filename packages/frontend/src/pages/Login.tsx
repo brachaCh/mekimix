@@ -5,6 +5,7 @@ import LoginForm from '../components/LoginForm'
 import { loginSchema } from '../features/auth/authSchema'
 import { useState } from 'react'
 import { z } from 'zod'
+import { useNavigate } from 'react-router-dom';
 
 type FormData = z.infer<typeof loginSchema>
 
@@ -14,11 +15,21 @@ const Login = () => {
   const [message, setMessage] = useState("")
   const [error, setError] = useState("")
 
+  const navigate = useNavigate()
+
   const onSubmit = async (data: FormData) => {
     try {
       const res = await login(data).unwrap()
       dispatch(setUser(res.user))
       setMessage(res.message || "התחברת בהצלחה!!!")
+      switch (res.user.role) {
+        case 'admin':
+          navigate('/admin-dashboard')
+          break
+        case 'mentor':
+          navigate('/mentor-dashboard')
+          break;
+      }
       setError("")
       setTimeout(() => setMessage(""), 5000)
     } catch (err: any) {
