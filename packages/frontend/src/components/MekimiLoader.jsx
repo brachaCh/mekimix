@@ -13,7 +13,6 @@ const MekimiLoader = () => {
 
   return (
     <div className="flex flex-col items-center justify-center h-screen bg-white">
-      {/* לוגו */}
       <img
         src="/Mekimilogo-removebg-preview.png"
         alt="לוגו מקימי"
