@@ -34,9 +34,9 @@ export const getAllMeetings = async (): Promise<Meeting[]> => {
 function mapMeetingToCamelCase(meeting: any): Meeting {
   return {
     id: meeting.id,
-    family_id: meeting.family_id,
-    mentor_id: meeting.mentor_id,
-    meeting_number: meeting.meeting_number,
+    familyId: meeting.family_id,
+    mentorId: meeting.mentor_id,
+    meetingNumber: meeting.meeting_number,
     date: meeting.date,
     location: meeting.location,
     attendees: meeting.attendees,
