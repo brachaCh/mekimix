@@ -1,8 +1,8 @@
 export interface Meeting {
-  id?: string;
-  family_id: string;
-  mentor_id: string;
-  meeting_number: number;
+  id: string;
+  familyId: string;
+  mentorId: string;
+  meetingNumber: number;
   date: string;
   location: string;
   attendees: string[];
