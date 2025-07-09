@@ -12,7 +12,9 @@ import {
 const router = express.Router();
 
 router.get('/family/:id', authMiddleware, getFamilyProfile);
-router.put('/family/:id', authMiddleware, authorizeRoles('admin', 'mentor'), updateFamily);
+
+router.put('/family/:id', authMiddleware, authorizeRoles('mentor', 'admin'), updateFamily);
+
 router.delete('/family/:id', authMiddleware, authorizeRoles('admin'), deleteFamily);
 
 export default router;

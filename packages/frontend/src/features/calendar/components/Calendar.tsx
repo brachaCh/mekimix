@@ -1,11 +1,15 @@
 import React, { useState } from 'react';
 import { format, getDate } from 'date-fns';
-import { he } from "date-fns/locale";
+import { he } from 'date-fns/locale';
 import { ChevronLeft, ChevronRight, CalendarClock } from 'lucide-react';
 import { useCalendar } from '../hook/useCalendar';
+import { useGetMeetingsByMonthQuery } from '../calendarAPI';
 import { selectMeetingsForMonth } from '../../../store/slices/calendarSlice';
-import { useGetMeetingsByMonthQuery } from "../calendarAPI";
-// import DailyMeetingsSidebar from "./DailyMeetingsSidebar";
+import DailyMeetingsSidebar from './DailyMeetingsSidebar';
+
+const mentorId = '170532c7-898e-43ca-b4c3-43f210a12353';
+const WEEKDAYS_HEBREW = ['א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ש'];
+const COLORS = ['#90cdf4', '#48bb78', '#63b3ed', '#38a169', '#bee3f8', '#9ae6b4'];
 
 const Calendar = () => {
   const {
@@ -15,15 +19,15 @@ const Calendar = () => {
     goToPrevMonth,
   } = useCalendar();
 
-  const mentorId = "170532c7-898e-43ca-b4c3-43f210a12353";
   const [selectedDate, setSelectedDate] = useState<Date | null>(null);
   const [selectedMeetings, setSelectedMeetings] = useState<any[]>([]);
-  const monthStr = format(currentDate, "yyyy-MM");
-  const { data: monthMeetings = [] } = useGetMeetingsByMonthQuery({ mentorId, month: monthStr });
+
+  const monthStr = format(currentDate, 'yyyy-MM');
+  const { data: monthMeetings = [], isLoading } = useGetMeetingsByMonthQuery({ mentorId, month: monthStr });
 
   const handleDayClick = (date: Date) => {
     const meetingsForDay = monthMeetings.filter((meeting) =>
-      meeting.date.startsWith(format(date, "yyyy-MM-dd"))
+      meeting.date.startsWith(format(date, 'yyyy-MM-dd'))
     );
     setSelectedDate(date);
     setSelectedMeetings(meetingsForDay);
@@ -33,8 +37,6 @@ const Calendar = () => {
     setSelectedDate(null);
     setSelectedMeetings([]);
   };
-
-  const WEEKDAYS_HEBREW = ['א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ש'];
 
   return (
     <div className="min-h-screen bg-background p-4 font-sans">
@@ -49,7 +51,7 @@ const Calendar = () => {
                 <ChevronLeft className="w-6 h-6 text-secondary" />
               </button>
               <h2 className="text-3xl font-bold text-secondary text-center">
-                {format(currentDate, "MMMM yyyy", { locale: he })}
+                {format(currentDate, 'MMMM yyyy', { locale: he })}
               </h2>
               <button
                 onClick={goToNextMonth}
@@ -71,11 +73,11 @@ const Calendar = () => {
           <div className="grid grid-cols-7">
             {daysInCalendar.map(({ date, isCurrentMonth }, index) => {
               const meetingsForDay = monthMeetings.filter((meeting) =>
-                meeting.date.startsWith(format(date, "yyyy-MM-dd"))
+                meeting.date.startsWith(format(date, 'yyyy-MM-dd'))
               );
-              const isToday = format(date, "yyyy-MM-dd") === format(new Date(), "yyyy-MM-dd");
+              const isToday = format(date, 'yyyy-MM-dd') === format(new Date(), 'yyyy-MM-dd');
               const isSelected =
-                selectedDate && format(date, "yyyy-MM-dd") === format(selectedDate, "yyyy-MM-dd");
+                selectedDate && format(date, 'yyyy-MM-dd') === format(selectedDate, 'yyyy-MM-dd');
 
               return (
                 <div
@@ -83,30 +85,28 @@ const Calendar = () => {
                   onClick={() => isCurrentMonth && handleDayClick(date)}
                   className={`
                     h-28 border-b border-r border-border p-2 transition-all duration-200 relative
-                    ${isCurrentMonth ? "cursor-pointer hover:bg-blue-light hover:shadow-sm" : "text-gray-300 bg-muted cursor-default"}
-                    ${isSelected ? "bg-primary/10 ring-2 ring-primary/30" : ""}
-                    ${isToday ? "bg-highlight/5" : ""}
+                    ${isCurrentMonth ? 'cursor-pointer hover:bg-blue-light hover:shadow-sm' : 'text-gray-300 bg-muted cursor-default'}
+                    ${isSelected ? 'bg-primary/10 ring-2 ring-primary/30' : ''}
+                    ${isToday ? 'bg-highlight/5' : ''}
                   `}
                 >
                   <div className="flex flex-col h-full">
                     <div
                       className={`
                         text-lg font-semibold mb-1
-                        ${isToday ? "text-primary" : isCurrentMonth ? "text-text-main" : "text-gray-300"}
+                        ${isToday ? 'text-primary' : isCurrentMonth ? 'text-text-main' : 'text-gray-300'}
                       `}
                     >
                       {isCurrentMonth ? (
                         <span
                           className={`
-                            ${isToday
-                              ? "bg-primary text-secondary rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold"
-                              : ""}
+                            ${isToday ? 'bg-primary text-secondary rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold' : ''}
                           `}
                         >
                           {getDate(date)}
                         </span>
                       ) : (
-                        ""
+                        ''
                       )}
                     </div>
 
@@ -127,13 +127,14 @@ const Calendar = () => {
           </div>
         </div>
 
-{/*         {selectedDate && (
+        {selectedDate && (
           <DailyMeetingsSidebar
             date={selectedDate}
             meetings={selectedMeetings}
-            onClose={closeSidebar}
-          />
-        )} */}
+            onClose={closeSidebar} refreshMeetings={function (): Promise<void> {
+              throw new Error('Function not implemented.');
+            } }          />
+        )}
       </div>
     </div>
   );
