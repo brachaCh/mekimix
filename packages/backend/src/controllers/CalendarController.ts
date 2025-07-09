@@ -40,7 +40,7 @@ export const getMeetingsByMonth = async (req: Request, res: Response) => {
     .eq('mentor_id', mentorId)
     .gte('date', startDate.toISOString())
     .lt('date', endDate.toISOString())
-       .order('date', { ascending: true }); 
+    .order('date', { ascending: true }); 
 
   if (error) {
     return res.status(500).json({ error: 'Failed to fetch events' });
