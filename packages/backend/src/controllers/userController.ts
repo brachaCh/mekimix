@@ -8,7 +8,7 @@ interface AuthenticatedRequest extends Request {
 export const updateUser = async (req: AuthenticatedRequest, res: Response) => {
   try {
     const userId = req.user?.id;
-    const { name, email, phone } = req.body;
+    const { name, email, phone ,address, notifications } = req.body;
 
     if (!name || !email) {
       return res.status(400).json({ message: 'Name and email are required.' });
@@ -47,6 +47,27 @@ export const updateUser = async (req: AuthenticatedRequest, res: Response) => {
     if (Object.prototype.hasOwnProperty.call(req.body, 'phone')) {
       updateData.phone = phone === '' ? null : phone;
     }
+if (Object.prototype.hasOwnProperty.call(req.body, 'address')) {
+  updateData.address = address === '' ? null : address;
+}
+
+if (Object.prototype.hasOwnProperty.call(req.body, 'notifications')) {
+  if (typeof notifications !== 'object' || notifications === null) {
+    return res.status(400).json({ message: 'Invalid notifications format.' });
+  }
+
+  const allowedNotificationChannels = ['email', 'inApp'];
+  const filteredNotifications: Record<string, boolean> = {};
+
+  for (const key of Object.keys(notifications)) {
+    if (allowedNotificationChannels.includes(key) && typeof notifications[key] === 'boolean') {
+      filteredNotifications[key] = notifications[key];
+    }
+  }
+
+  updateData.notifications = filteredNotifications;
+}
+
 
     const { data: updatedUser, error: updateError } = await supabase
       .from('users')
