@@ -1,7 +1,7 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 import type { Meeting } from "../../../../shared/src/types/Meeting";
 import type { FinancialData } from "../../../../shared/src/types/FinancialData";
-import type { RootState } from "../../store"; // ← שורת ייבוא חשובה
+import type { RootState } from "../../store";
 
 export interface CurrentMeetingState {
   currentMeeting: (Meeting & { financialData: FinancialData | null }) | null;
@@ -35,20 +35,54 @@ const meetingsSlice = createSlice({
       state.loading = true;
       state.error = null;
     },
-   setMeeting(state, action: PayloadAction<Meeting & { financialData: FinancialData | null }>) {
-  const meeting = action.payload;
-  state.currentMeeting = meeting;
-  state.loading = false;
-  state.error = null;
+    setMeeting(state, action: PayloadAction<any>) { // שינוי זמני ל-any
+      const meeting = action.payload;
+      
+      console.log("Redux setMeeting - Received meeting:", meeting);
 
-  state.newDate = meeting.date?.split("T")[0] || '';
-  state.newMeetingNumber = meeting.meeting_number;
-  state.newLocation = meeting.location || '';
-  state.newAttendees = meeting.attendees || [];
-  state.newFamilyId = meeting.family_id || '';
-  state.newMentorId = meeting.mentor_id || '';
-},
+      if (!meeting || typeof meeting !== "object" || !meeting.id) {
+        console.error("Redux setMeeting - Invalid meeting data:", meeting);
+        state.currentMeeting = null;
+        state.error = "Invalid meeting data";
+        state.loading = false;
+        return;
+      }
 
+      // וידוא שהנתונים הפיננסיים בפורמט הנכון
+      let financialData = null;
+      if (meeting.financialData) {
+        financialData = {
+          id: meeting.financialData.id || "",
+          totalIncome: meeting.financialData.totalIncome || 0,
+          totalExpenses: meeting.financialData.totalExpenses || 0,
+          currentDebtAmount: meeting.financialData.currentDebtAmount || 0,
+          incomeExpenseDifference: meeting.financialData.incomeExpenseDifference || 0,
+          oneTimeDebtRepayment: meeting.financialData.oneTimeDebtRepayment || 0,
+          monthlyDebtRepayment: meeting.financialData.monthlyDebtRepayment || 0,
+          differenceAfterRepayment: meeting.financialData.differenceAfterRepayment || 0,
+          shortTermSavings: meeting.financialData.shortTermSavings || 0,
+          longTermSavings: meeting.financialData.longTermSavings || 0,
+        };
+      }
+
+      state.currentMeeting = {
+        ...meeting,
+        financialData
+      };
+      
+      state.loading = false;
+      state.error = null;
+
+      // עדכון השדות החדשים
+      state.newDate = meeting.date?.split("T")[0] || '';
+      state.newMeetingNumber = meeting.meeting_number || 0;
+      state.newLocation = meeting.location || '';
+      state.newAttendees = meeting.attendees || [];
+      state.newFamilyId = meeting.family_id || '';
+      state.newMentorId = meeting.mentor_id || '';
+
+      console.log("Redux setMeeting - Updated state:", state.currentMeeting);
+    },
     setError(state, action: PayloadAction<string>) {
       state.error = action.payload;
       state.loading = false;
@@ -104,6 +138,7 @@ export const {
 
 export default meetingsSlice.reducer;
 
+// Selectors
 export const selectCurrentMeeting = (state: RootState) =>
   state.currentMeeting?.currentMeeting ?? null;
 

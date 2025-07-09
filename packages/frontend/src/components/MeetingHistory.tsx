@@ -22,6 +22,10 @@ const MeetingHistory: React.FC<MeetingHistoryProps> = ({ familyId }) => {
     return <p className="text-center text-gray-500 mt-4">לא נמצאו פגישות קודמות.</p>;
   }
 
+  const handleEditMeeting = (meetingId: string) => {
+    navigate(`/edit-meeting/${meetingId}`);
+  };
+
   return (
     <div className="overflow-x-auto mt-6">
       <h2 className="text-xl font-bold mb-4 text-right">היסטוריית פגישות</h2>
@@ -45,19 +49,19 @@ const MeetingHistory: React.FC<MeetingHistoryProps> = ({ familyId }) => {
               <td className="px-4 py-2 text-center space-x-2 space-x-reverse">
                 <button
                   onClick={() => navigate(`/meetings/${meeting.id}`)}
-                  className="bg-blue-500 text-white px-3 py-1 rounded hover:bg-blue-600"
+                  className="bg-blue-500 text-white px-3 py-1 rounded hover:bg-blue-600 transition"
                 >
                   צפייה
                 </button>
                 <button
-                  onClick={() => navigate(`/edit-meeting/${meeting.id}`)}
-                  className="bg-yellow-500 text-white px-3 py-1 rounded hover:bg-yellow-600"
+                  onClick={() => handleEditMeeting(meeting.id)}
+                  className="bg-yellow-500 text-white px-3 py-1 rounded hover:bg-yellow-600 transition"
                 >
                   עריכה
                 </button>
                 <button
                   onClick={() => alert("מחיקה טרם מומשה")}
-                  className="bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600"
+                  className="bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600 transition"
                 >
                   מחיקה
                 </button>

@@ -135,3 +135,52 @@ export const getMeetingById = async (meetingId: string) => {
 
   return data;
 };
+
+export const getMeetingWithFinancialData = async (meetingId: string) => {
+  console.log("Getting meeting with financial data for ID:", meetingId);
+  
+  const { data: meeting, error: meetingError } = await supabase
+    .from('meetings')
+    .select('*')
+    .eq('id', meetingId)
+    .single();
+
+  if (meetingError) {
+    console.error("Error fetching meeting:", meetingError);
+    throw meetingError;
+  }
+
+  let financialData = null;
+  if (meeting.financial_data_id) {
+    const { data: finData, error: finError } = await supabase
+      .from('financial_data')
+      .select('*')
+      .eq('id', meeting.financial_data_id)
+      .single();
+
+    if (finError) {
+      console.error("Error fetching financial data:", finError);
+    } else {
+      // המרה מsnake_case לcamelCase - זה החלק החשוב!
+      financialData = {
+        id: finData.id,
+        totalIncome: finData.total_income || 0,
+        totalExpenses: finData.total_expenses || 0,
+        currentDebtAmount: finData.current_debt_amount || 0,
+        incomeExpenseDifference: (finData.total_income || 0) - (finData.total_expenses || 0),
+        oneTimeDebtRepayment: finData.one_time_debt_repayment || 0,
+        monthlyDebtRepayment: finData.monthly_debt_repayment || 0,
+        differenceAfterRepayment: ((finData.total_income || 0) - (finData.total_expenses || 0)) - (finData.one_time_debt_repayment || 0) - (finData.monthly_debt_repayment || 0),
+        shortTermSavings: finData.short_term_savings || 0,
+        longTermSavings: finData.long_term_savings || 0,
+      };
+    }
+  }
+
+  console.log("Returning meeting with financial data:", { ...meeting, financialData });
+
+  return {
+    ...meeting,
+    financialData
+  };
+};
