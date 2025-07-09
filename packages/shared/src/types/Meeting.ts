@@ -1,18 +1,16 @@
-import { FinancialData } from './FinancialData';
-
 export interface Meeting {
   id?: string;
-  familyId: string;
-  mentorId: string;
-  meetingNumber: number;
+  family_id: string;
+  mentor_id: string;
+  meeting_number: number;
   date: string;
   location: string;
   attendees: string[];
-  financialData: FinancialData;
+  financial_data_id: string;
   recommendations?: string;
-  nextMeetingDate?: string;
-  pdfGenerated?: boolean;
-  emailSent?: boolean;
-  createdAt?: string;
-  updatedAt?: string;
+  next_meeting_date?: string;
+  pdf_generated?: boolean;
+  email_sent?: boolean;
+  created_at?: string;
+  updated_at?: string;
 }

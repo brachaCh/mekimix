@@ -1,8 +1,9 @@
 import React from 'react';
-import ChartCard from '../components/ChartCard';
-import StatusList from '../components/StatusList';
 import FamilySpendingPie from '../charts/FamilySpendingPie';
 import IncomeVsExpenses from '../charts/IncomeVsExpenses';
+import { Link } from 'react-router-dom';
+import { CardSimple } from '../components/UI/Card';
+import Button from '../components/UI/Button';
 
 const chartData = [
   {
@@ -17,35 +18,68 @@ const chartData = [
 
 const MentorDashboard = () => {
   return (
-    <div className="p-6">
-      <h1 className="text-2xl font-bold mb-4">לוח בקרה למנחה</h1>
+    <div className="p-6 min-h-screen text-right font-sans bg-background text-text-main">
+      <header className="text-center mb-8">
+        <h1 className="text-3xl font-bold text-primary">שלום ל- (שם המנטור)</h1>
+      </header>
 
-      <section className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-        {chartData.map((chart, index) => (
-          <div key={index} className="bg-gray-100 p-4 rounded shadow-sm">
-            <ChartCard title={chart.title}>
-              {chart.component}
-            </ChartCard>
+      <div className="flex justify-end mb-6">
+        <CardSimple className="w-40 h-16 flex items-center justify-center font-semibold">
+          התראות
+        </CardSimple>
+        <CardSimple className="w-40 h-16 flex items-center justify-center font-semibold">
+          אזור אישי
+        </CardSimple>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8 text-center">
+        <CardSimple className="h-32 flex items-center justify-center text-lg font-medium">
+          משפחות שלא נפגשו בחודש האחרון
+        </CardSimple>
+        <CardSimple className="h-32 flex items-center justify-center text-lg font-medium">
+         מספר משימות פתוחות
+        </CardSimple>
+        <CardSimple className="h-32 flex items-center justify-center text-lg font-medium">
+          תזכורות אישיות
+        </CardSimple>
+        <Link to="/calendar">
+          <div className="bg-white border border-border shadow-card rounded-xl h-32 flex flex-col items-center justify-center hover:bg-muted transition gap-3 p-4 text-text-main text-base font-semibold">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              className="h-8 w-8 text-primary"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              strokeWidth={2}
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M8 7V3m8 4V3m-9 8h10m-11 8h12a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+              />
+            </svg>
+            לצפיה ביומן האישי
           </div>
-        ))}
-      </section>
+        </Link>
+      </div>
 
-      <section className="mb-6">
-        <h2 className="text-xl font-semibold mb-2">סטטוסים</h2>
-        <div className="bg-gray-100 p-4 rounded shadow-sm">
-          כאן תוצג סטטוסים של המנחה.
-          <StatusList />
-        </div>
-      </section>
+      <div className="flex flex-col md:flex-row justify-between items-center mb-6 gap-4">
+        <CardSimple className="w-full md:w-2/3 h-12 flex items-center justify-center text-base font-medium">
+          חיפוש משפחה...
+        </CardSimple>
+        <Button size="md" variant="primary-dark" className="h-12 w-40">
+          יצירת משפחה חדשה
+        </Button>
+      </div>
 
-      <section>
-        <h2 className="text-xl font-semibold mb-2">רשימת משימות</h2>
-        <div className="bg-gray-100 p-4 rounded shadow-sm">
-          כאן תוצג רשימת המשימות של המנחה.
-        </div>
-      </section>
+      <CardSimple className="h-40 flex items-center justify-center text-gray-500 text-base">
+        מקום לטבלה של משפחות
+      </CardSimple>
     </div>
   );
 };
 
 export default MentorDashboard;
+
+
+
