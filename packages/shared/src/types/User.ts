@@ -11,7 +11,7 @@ export interface User {
   role: UserRole;
   phone?: string;
   active: boolean;
-  lastLogin?: string | null;
+  last_login?: string | null;
   createdAt?: string;
   updatedAt?: string;
 }
@@ -22,4 +22,5 @@ export interface UserToken{
   email:string;
   role:UserRole;
   phone:string;
+  last_login?: string | null;
 }
