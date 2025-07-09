@@ -93,3 +93,50 @@ export const createNotification = async (req: Request, res: Response) => {
     return res.status(500).json({ error: "Unexpected error" });
   }
 };
+
+export const updateNotification = async (req: Request, res: Response) => {
+  const { id } = req.params;
+  const updates = req.body;
+  
+  try {
+    const { data, error } = await supabase
+      .from("notifications")
+      .update({
+        ...updates,
+        updated_at: new Date().toISOString(),
+      })
+      .eq("id", id)
+      .select();
+    if (error) {
+      return res.status(500).json({ error: error.message });
+    }
+    if (!data || data.length === 0) {
+      return res.status(404).json({ error: "Notification not found or not updated" });
+    }
+    const updatedNotification = mapDbToNotification(data[0]);
+    return res.status(200).json(updatedNotification);
+    
+  } catch (err: any) {
+    console.error("Unexpected error:", err);
+    return res.status(500).json({ error: "Unexpected error" });
+  }
+};
+
+export const deleteNotification = async (req: Request, res: Response) => {
+  const { id } = req.params;
+  
+  try {
+    const { error } = await supabase
+      .from("notifications")
+      .delete()
+      .eq("id", id);
+    if (error) {
+      return res.status(500).json({ error: error.message });
+    }
+    return res.status(204).send();
+
+  } catch (err: any) {
+    console.error("Unexpected error:", err);
+    return res.status(500).json({ error: "Unexpected error" });
+  }
+};

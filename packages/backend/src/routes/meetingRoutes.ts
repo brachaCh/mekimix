@@ -6,7 +6,7 @@ import {
   getMeetingByIdController,
   getMeetingWithFinancialDataController
 } from "../controllers/meetingController";
-import { createMeeting } from "../controllers/CalendarController";
+import { createMeeting } from "../controllers/calendarController";
 
 const router = express.Router();
 
@@ -16,6 +16,5 @@ router.get("/:id", getMeetingByIdController);
 router.get('/:id/full', getMeetingWithFinancialDataController);
 router.post("/", createMeeting);
 router.patch("/:id", updateMeetingController);
-
 
 export default router;
