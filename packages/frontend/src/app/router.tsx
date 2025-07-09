@@ -1,6 +1,5 @@
 import React from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
-import MentorDashboard from '../pages/MentorDashboard';
 import IncomeVsExpenses from '../charts/IncomeVsExpenses';
 import MeetingsPage from '../pages/MeetingsPage';
 import UserProfile from '../pages/UserProfile';
