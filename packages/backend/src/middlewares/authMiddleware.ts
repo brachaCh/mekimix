@@ -31,10 +31,22 @@ export const authMiddleware = (
   const token = authHeader.split(' ')[1];
 
   try {
-const decoded = verify(token, JWT_SECRET) as UserPayload;
+    const decoded = verify(token, JWT_SECRET) as UserPayload;
     req.user = decoded;
     next();
   } catch (err) {
     return res.status(403).json({ error: 'Forbidden: Invalid or expired token' });
   }
+};
+
+export const authorizeRoles = (...roles: string[]) => {
+  return (req: AuthenticatedRequest, res: Response, next: NextFunction) => {
+    const userRole = req.user?.role;
+
+    if (!userRole || !roles.includes(userRole)) {
+      return res.status(403).json({ message: 'Access denied: insufficient permissions' });
+    }
+
+    next();
+  };
 };

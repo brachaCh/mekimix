@@ -1,9 +1,18 @@
 import express from 'express';
-import { getFamilyProfile } from '../controllers/familyController';
-import { authMiddleware } from '../middlewares/authMiddleware';
+import {
+  getFamilyProfile,
+  updateFamily,
+  deleteFamily,
+} from '../controllers/familyController';
+import {
+  authMiddleware,
+  authorizeRoles,
+} from '../middlewares/authMiddleware';
 
 const router = express.Router();
 
-router.get('/family/:id',authMiddleware, getFamilyProfile);
+router.get('/family/:id', authMiddleware, getFamilyProfile);
+router.put('/family/:id', authMiddleware, authorizeRoles('admin', 'mentor'), updateFamily);
+router.delete('/family/:id', authMiddleware, authorizeRoles('admin'), deleteFamily);
 
 export default router;
