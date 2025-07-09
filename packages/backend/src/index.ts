@@ -12,6 +12,8 @@ import notificationsRoutes from './routes/notificationRoutes';
 import meetingRoutes from "./routes/meetingRoutes";
 import authRoutes from './routes/authRoutes';
 import admindashboardRoutes from './routes/admindashboardRoutes';
+import cookieParser from 'cookie-parser';
+
 const app = express();
 const PORT = process.env.PORT;
 const CORS_ORIGIN = process.env.CORS_ORIGIN;
@@ -21,6 +23,7 @@ app.use(cors({
   credentials: true
 }));
 app.use(express.json());
+app.use(cookieParser());
 
 app.use('/api/dashboard',dashboardRoutes);
 app.use('/api/tasks', taskRouter);
