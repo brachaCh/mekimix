@@ -31,92 +31,38 @@ export const getAllMeetings = async (): Promise<Meeting[]> => {
   return data as Meeting[];
 };
 
-function mapMeetingToCamelCase(meeting: any): Meeting {
-  return {
-    id: meeting.id,
-    family_id: meeting.family_id,
-    mentor_id: meeting.mentor_id,
-    meeting_number: meeting.meeting_number,
-    date: meeting.date,
-    location: meeting.location,
-    attendees: meeting.attendees,
-    financial_data_id: meeting.financial_data_id,
-    recommendations: meeting.recommendations,
-    next_meeting_date: meeting.next_meeting_date,
-    pdf_generated: meeting.pdf_generated,
-    email_sent: meeting.email_sent,
-    created_at: meeting.created_at,
-    updated_at: meeting.updated_at,
-  };
-}
 
-function toSnakeCaseFinancialData(data: Partial<FinancialData>) {
-  return {
-    total_income: data.totalIncome,
-    total_expenses: data.totalExpenses,
-    current_debt_amount: data.currentDebtAmount,
-    one_time_debt_repayment: data.oneTimeDebtRepayment,
-    monthly_debt_repayment: data.monthlyDebtRepayment,
-    short_term_savings: data.shortTermSavings,
-    long_term_savings: data.longTermSavings,
-  };
-}
 
-export const updateMeetingAndFinancialData = async (
-  meetingId: string,
-  recommendations?: string,
-  financialData?: Partial<FinancialData>
-): Promise<{ meeting: Meeting; financialData?: FinancialData } | null> => {
-  const { data: rawMeeting, error: meetingFetchError } = await supabase
-    .from("meetings")
-    .select("*")
-    .eq("id", meetingId)
-    .single();
 
-  if (meetingFetchError || !rawMeeting) {
-    return null;
+
+export const carryOverFromPreviousMeeting = async (
+  currentMeetingID: string,
+  currentFamilyID: string
+): Promise<void> => {
+  const previousMeet = await getPreviousMeet(currentFamilyID);
+  if (!previousMeet) {
+    console.warn("No previous meeting found.");
+    return;
   }
+  const lastMeetingId = previousMeet.id;
+  const { error } = await supabase
+    .from("tasks")
+    .update({ meeting_id: currentMeetingID ;original_meeting_id: lastMeetingId })
+    .eq("family_id", currentFamilyID)
+    .eq("meeting_id", lastMeetingId)
+    .eq("is_complete", false);
 
-  const meeting = mapMeetingToCamelCase(rawMeeting);
-
-  if (recommendations !== undefined) {
-    const { error: updateMeetingError } = await supabase
-      .from("meetings")
-      .update({ recommendations })
-      .eq("id", meetingId);
-
-    if (updateMeetingError) {
-      throw updateMeetingError;
-    }
+  if (error) {
+    throw error;
   }
+};
 
-  let updatedFinancialData = undefined;
-  if (financialData && meeting.financial_data_id) {
-    const mappedData = toSnakeCaseFinancialData(financialData);
-    console.log("Updating financial_data with:", mappedData);
-
-    const { data, error } = await supabase
-      .from("financial_data")
-      .update(mappedData)
-      .eq("id", meeting.financial_data_id)
-      .select()
-      .single();
-
-    if (error) {
-      console.error("Error updating financial_data:", error);
-      throw error;
-    }
-
-    updatedFinancialData = data;
-  } else if (financialData) {
-    console.warn("financialData provided but financialDataId is missing. Skipping financial data update.");
+const getPreviousMeet = async (
+  familyId: string,
+): Promise<Meeting|null> => {
+  let data = await getMeetingsForFamily(familyId, "dateDesc");
+  if (data.length > 0) {
+    return data[0];
   }
-
-  return {
-    meeting: {
-      ...meeting,
-      recommendations: recommendations ?? meeting.recommendations,
-    },
-    financialData: updatedFinancialData,
-  };
+  return null;
 };
