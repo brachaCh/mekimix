@@ -8,7 +8,6 @@ import {
   CreateNotificationDTO,
 } from "../../../shared/src/types/Notification";
 
-
 const mapDbToNotification = (dbRow: any): Notification => ({
   _id: dbRow._id,
   created_at: new Date(dbRow.created_at),
@@ -21,7 +20,6 @@ const mapDbToNotification = (dbRow: any): Notification => ({
   related_entity_id: dbRow.related_entity_id,
   related_entity_type: dbRow.related_entity_type,
 });
-
 
 export const getNotifications = async (req: Request, res: Response) => {
   const { userId } = req.query;
