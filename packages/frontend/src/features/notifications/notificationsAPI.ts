@@ -8,14 +8,10 @@ export const notificationApi = createApi({
   }),
   tagTypes: ['Notification'],
   endpoints: (builder) => ({
-    getAllNotifications: builder.query<Notification[], void>({
-      query: () => '/',
-      providesTags: ['Notification'],
+    getNotificationsByUserId: builder.query<Notification[], string>({
+      query: (userId) => `/?userId=${userId}`,
     }),
-    getNotificationById: builder.query<Notification, string>({
-      query: (id) => `/${id}`,
-      providesTags: (result, error, id) => [{ type: 'Notification', id }],
-    }),
+
     addNotification: builder.mutation<Notification, Partial<Notification>>({
       query: (newNotification) => ({
         url: '/',
@@ -42,8 +38,7 @@ export const notificationApi = createApi({
   }),
 });
 export const {
-  useGetAllNotificationsQuery,
-  useGetNotificationByIdQuery,
+  useGetNotificationsByUserIdQuery,
   useAddNotificationMutation,
   useUpdateNotificationMutation,
   useDeleteNotificationMutation,
