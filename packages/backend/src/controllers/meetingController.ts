@@ -31,27 +31,28 @@ export const getAllMeetingsController = async (req: Request, res: Response) => {
   }
 };
 
-export const updateMeetingController = async (req: Request, res: Response) => {
-  const meetingId = req.params.id;
-  const { recommendations, financialData } = req.body;
+// export const updateMeetingController = async (req: Request, res: Response) => {
+//   const meetingId = req.params.id;
+//   const { recommendations, financialData } = req.body;
 
-  if (!meetingId) {
-    return res.status(400).json({ success: false, error: "Missing meeting ID" });
-  }
+//   if (!meetingId) {
+//     return res.status(400).json({ success: false, error: "Missing meeting ID" });
+//   }
 
-  try {
-    const updated = await updateMeetingAndFinancialData(meetingId, recommendations, financialData);
+//   try {
+    
+//     const updated = await updateMeetingAndFinancialData(meetingId, recommendations, financialData);
 
-    if (!updated) {
-      return res.status(404).json({ success: false, error: "Meeting not found" });
-    }
+//     if (!updated) {
+//       return res.status(404).json({ success: false, error: "Meeting not found" });
+//     }
 
-    res.status(200).json({ success: true, data: updated });
-  } catch (error) {
-    console.error("Error updating meeting and financial data:", error);
-    res.status(500).json({ success: false, error: "Failed to update meeting" });
-  }
-};
+//     res.status(200).json({ success: true, data: updated });
+//   } catch (error) {
+//     console.error("Error updating meeting and financial data:", error);
+//     res.status(500).json({ success: false, error: "Failed to update meeting" });
+//   }
+// };
 
 export const getMeetingByIdController = async (req: Request, res: Response) => {
   const meetingId = req.params.id;
@@ -90,5 +91,27 @@ export const getMeetingWithFinancialDataController = async (req: Request, res: R
   } catch (error) {
     console.error("Error retrieving meeting with financial data:", error);
     res.status(500).json({ success: false, error: "Failed to retrieve meeting" });
+  }
+};
+
+export const updateMeetingController = async (req: Request, res: Response) => {
+  const meetingId = req.params.id;
+  const { recommendations, financialData } = req.body;
+
+  if (!meetingId) {
+    return res.status(400).json({ success: false, error: "Missing meeting ID" });
+  }
+
+  try {
+    const updated = await updateMeetingAndFinancialData(meetingId, recommendations, financialData);
+
+    if (!updated) {
+      return res.status(404).json({ success: false, error: "Meeting not found" });
+    }
+
+    res.status(200).json({ success: true, data: updated });
+  } catch (error) {
+    console.error("Error updating meeting and financial data:", error);
+    res.status(500).json({ success: false, error: "Failed to update meeting" });
   }
 };
