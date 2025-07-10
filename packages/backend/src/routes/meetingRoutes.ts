@@ -4,7 +4,8 @@ import {
   getAllMeetingsController, 
   updateMeetingController, 
   getMeetingByIdController,
-  getMeetingWithFinancialDataController
+  getMeetingWithFinancialDataController,
+  getMeetingByIdHandler
 } from "../controllers/meetingController";
 import { createMeeting } from "../controllers/calendarController";
 
@@ -16,5 +17,6 @@ router.get("/:id", getMeetingByIdController);
 router.get('/:id/full', getMeetingWithFinancialDataController);
 router.post("/", createMeeting);
 router.patch("/:id", updateMeetingController);
+router.get('/:id', getMeetingByIdHandler);
 
 export default router;

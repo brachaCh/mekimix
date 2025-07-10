@@ -94,6 +94,23 @@ export const getMeetingWithFinancialDataController = async (req: Request, res: R
   }
 };
 
+export const getMeetingByIdHandler = async (req: Request, res: Response) => {
+  const { id } = req.params;
+  if (!id || typeof id !== "string") {
+    return res.status(400).json({ error: "Missing or invalid meeting ID" });
+  }
+  try {
+    const meeting = await getMeetingById(id);
+    if (!meeting) {
+      return res.status(404).json({ error: "Meeting not found" });
+    }
+    return res.json(meeting);
+  } catch (err) {
+    console.error("Error in getMeetingByIdHandler:", err);
+    return res.status(500).json({ error: "Internal server error" });
+  }
+};
+
 export const updateMeetingController = async (req: Request, res: Response) => {
   const meetingId = req.params.id;
   const { recommendations, financialData } = req.body;
