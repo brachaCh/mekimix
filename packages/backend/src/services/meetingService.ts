@@ -64,13 +64,13 @@ export const getMeetingById = async (id: string) => {
 
 function toSnakeCaseFinancialData(data: Partial<FinancialData>) {
   return {
-    total_income: data.totalIncome,
-    total_expenses: data.totalExpenses,
-    current_debt_amount: data.currentDebtAmount,
-    one_time_debt_repayment: data.oneTimeDebtRepayment,
-    monthly_debt_repayment: data.monthlyDebtRepayment,
-    short_term_savings: data.shortTermSavings,
-    long_term_savings: data.longTermSavings,
+    total_income: data.total_income,
+    total_expenses: data.total_expenses,
+    current_debt_amount: data.current_debt_amount,
+    one_time_debt_repayment: data.one_time_debt_repayment,
+    monthly_debt_repayment: data.monthly_debt_repayment,
+    short_term_savings: data.short_term_savings,
+    long_term_savings: data.long_term_savings,
   };
 }
 
