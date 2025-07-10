@@ -13,7 +13,6 @@ const Router = () => {
   return (
     <Routes>
       <Route path="/" element={<Navigate to="/login" />} />
-
       <Route path='/login' element={<Login/>}/>
       <Route path="/profile/:id" element={<UserProfile />} /> 
       <Route path="/calendar" element={<Calendar />} /> 
@@ -23,7 +22,6 @@ const Router = () => {
       <Route path="/income-vs-expenses" element={<IncomeVsExpenses />} /> 
       <Route path="/meetings" element={<MeetingsPage />} /> 
       <Route path="/meeting-history/:familyId" element={<MeetingHistoryPage />} />
-
     </Routes>
   );
 };
