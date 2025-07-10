@@ -1,5 +1,5 @@
 import { Request, Response } from "express";
-import { getMeetingsForFamily,getAllMeetings,updateMeetingAndFinancialData} from "../services/meetingService";
+import { getMeetingsForFamily,getAllMeetings,updateMeetingAndFinancialData,getMeetingById} from "../services/meetingService";
 
 export const getPreviousMeetings = async (req: Request, res: Response) => {
   const familyId = req.query.familyId as string;
@@ -28,6 +28,24 @@ export const getAllMeetingsController = async (req: Request, res: Response) => {
   } catch (error) {
     console.error(error);
     res.status(500).json({ error: "Failed to retrieve all meetings" });
+  }
+};
+
+
+export const getMeetingByIdHandler = async (req: Request, res: Response) => {
+  const { id } = req.params;
+  if (!id || typeof id !== "string") {
+    return res.status(400).json({ error: "Missing or invalid meeting ID" });
+  }
+  try {
+    const meeting = await getMeetingById(id);
+    if (!meeting) {
+      return res.status(404).json({ error: "Meeting not found" });
+    }
+    return res.json(meeting);
+  } catch (err) {
+    console.error("Error in getMeetingByIdHandler:", err);
+    return res.status(500).json({ error: "Internal server error" });
   }
 };
 
