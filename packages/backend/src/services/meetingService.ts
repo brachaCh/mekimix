@@ -50,18 +50,6 @@ function mapMeetingToCamelCase(meeting: any): Meeting {
   };
 }
 
-export const getMeetingById = async (id: string) => { 
- const { data, error } = await supabase
-  .from("meetings")
-  .select(`*, financial_data:financial_data (*), tasks:tasks!tasks_meeting_id_fkey (*)`)
-  .eq("id", id)
-  .single();
-  if (error) {
-    throw error;
-  }
-  return data;
-};
-
 function toSnakeCaseFinancialData(data: Partial<FinancialData>) {
   return {
     total_income: data.totalIncome,
