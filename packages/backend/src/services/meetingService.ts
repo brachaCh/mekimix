@@ -50,18 +50,6 @@ function mapMeetingToCamelCase(meeting: any): Meeting {
   };
 }
 
-export const getMeetingById = async (id: string) => { 
- const { data, error } = await supabase
-  .from("meetings")
-  .select(`*, financial_data:financial_data (*), tasks:tasks!tasks_meeting_id_fkey (*)`)
-  .eq("id", id)
-  .single();
-  if (error) {
-    throw error;
-  }
-  return data;
-};
-
 function toSnakeCaseFinancialData(data: Partial<FinancialData>) {
   return {
     total_income: data.total_income,
@@ -130,5 +118,69 @@ export const updateMeetingAndFinancialData = async (
       recommendations: recommendations ?? meeting.recommendations,
     },
     financialData: updatedFinancialData,
+  };
+};
+
+export const getMeetingById = async (meetingId: string) => {
+  const { data, error } = await supabase
+    .from('meetings')
+    .select('*')
+    .eq('id', meetingId)
+    .single();
+
+  if (error) {
+    console.error("Error fetching meeting by ID:", error);
+    return null;
+  }
+
+  return data;
+};
+
+export const getMeetingWithFinancialData = async (meetingId: string) => {
+  console.log("Getting meeting with financial data for ID:", meetingId);
+  
+  const { data: meeting, error: meetingError } = await supabase
+    .from('meetings')
+    .select('*')
+    .eq('id', meetingId)
+    .single();
+
+  if (meetingError) {
+    console.error("Error fetching meeting:", meetingError);
+    throw meetingError;
+  }
+
+  let financialData = null;
+  if (meeting.financial_data_id) {
+    const { data: finData, error: finError } = await supabase
+      .from('financial_data')
+      .select('*')
+      .eq('id', meeting.financial_data_id)
+      .single();
+
+    if (finError) {
+      console.error("Error fetching financial data:", finError);
+    } else {
+      // המרה מsnake_case לcamelCase - זה החלק החשוב!
+      financialData = {
+        id: finData.id,
+        totalIncome: finData.total_income || 0,
+        totalExpenses: finData.total_expenses || 0,
+        currentDebtAmount: finData.current_debt_amount || 0,
+        incomeExpenseDifference: (finData.total_income || 0) - (finData.total_expenses || 0),
+        oneTimeDebtRepayment: finData.one_time_debt_repayment || 0,
+        monthlyDebtRepayment: finData.monthly_debt_repayment || 0,
+        differenceAfterRepayment: ((finData.total_income || 0) - (finData.total_expenses || 0)) - (finData.one_time_debt_repayment || 0) - (finData.monthly_debt_repayment || 0),
+        shortTermSavings: finData.short_term_savings || 0,
+        longTermSavings: finData.long_term_savings || 0,
+      };
+    }
+  }
+
+  console.log("Returning meeting with financial data:", { ...meeting, financialData });
+
+  return {
+    ...meeting,
+    financialData
   };
 };
