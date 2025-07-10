@@ -8,18 +8,20 @@ import {
   CreateNotificationDTO,
 } from "../../../shared/src/types/Notification";
 
+
 const mapDbToNotification = (dbRow: any): Notification => ({
-  _id: dbRow.id,
-  createdAt: new Date(dbRow.created_at),
-  updatedAt: new Date(dbRow.updated_at),
-  userId: dbRow.user_id,
+  _id: dbRow._id,
+  created_at: new Date(dbRow.created_at),
+  updated_at: new Date(dbRow.updated_at),
+  user_id: dbRow.user_id,
   type: dbRow.type,
   content: dbRow.content,
-  dateTime: new Date(dbRow.date_time),
+  date_time: new Date(dbRow.date_time),
   status: dbRow.status,
-  relatedEntityId: dbRow.related_entity_id,
-  relatedEntityType: dbRow.related_entity_type,
+  related_entity_id: dbRow.related_entity_id,
+  related_entity_type: dbRow.related_entity_type,
 });
+
 
 export const getNotifications = async (req: Request, res: Response) => {
   const { userId } = req.query;
@@ -50,13 +52,13 @@ export const getNotifications = async (req: Request, res: Response) => {
 
 export const createNotification = async (req: Request, res: Response) => {
   const {
-    userId,
+    user_id,
     type,
     content,
-    dateTime,
+    date_time,
     status,
-    relatedEntityId,
-    relatedEntityType,
+    related_entity_id,
+    related_entity_type,
   }: CreateNotificationDTO = req.body;
 
   try {
@@ -64,14 +66,14 @@ export const createNotification = async (req: Request, res: Response) => {
       .from("notifications")
       .insert([
         {
-          user_id: userId,
+          user_id: user_id,
           type,
           content,
           date_time:
-            dateTime instanceof Date ? dateTime.toISOString() : dateTime,
+            date_time instanceof Date ? date_time.toISOString() : date_time,
           status: status ?? NotificationStatus.UNREAD,
-          related_entity_id: relatedEntityId ?? null,
-          related_entity_type: relatedEntityType ?? null,
+          related_entity_id: related_entity_id ?? null,
+          related_entity_type: related_entity_type ?? null,
         },
       ])
       .select();
