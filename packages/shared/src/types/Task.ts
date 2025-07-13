@@ -5,13 +5,13 @@ export enum TaskStatus {
 
 export interface Task {
   id?: string;
-  meetingId: string;
-  familyId: string;
+  meeting_id: string;
+  family_id: string;
   description: string;
   status: TaskStatus;
   comments?: string;
-  originalMeetingId?: string;
-  completedAt?: string | null;
-  createdAt?: string;
-  updatedAt?: string;
+  original_meeting_id?: string;
+  completed_at?: string | null;
+  created_at?: string;  
+  updated_at?: string;
 }
