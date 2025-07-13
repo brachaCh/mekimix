@@ -1,5 +1,5 @@
 import { Request, Response } from "express";
-import { getMeetingsForFamily, getAllMeetings, updateMeetingAndFinancialData, getMeetingById,getMeetingWithFinancialData } from "../services/meetingService";
+import { getMeetingsForFamily, getAllMeetings, updateMeetingAndFinancialData, getMeetingById,getMeetingWithFinancialData, deleteMeetingById } from "../services/meetingService";
 
 export const getPreviousMeetings = async (req: Request, res: Response) => {
   const familyId = req.query.familyId as string;
@@ -31,28 +31,6 @@ export const getAllMeetingsController = async (req: Request, res: Response) => {
   }
 };
 
-// export const updateMeetingController = async (req: Request, res: Response) => {
-//   const meetingId = req.params.id;
-//   const { recommendations, financialData } = req.body;
-
-//   if (!meetingId) {
-//     return res.status(400).json({ success: false, error: "Missing meeting ID" });
-//   }
-
-//   try {
-    
-//     const updated = await updateMeetingAndFinancialData(meetingId, recommendations, financialData);
-
-//     if (!updated) {
-//       return res.status(404).json({ success: false, error: "Meeting not found" });
-//     }
-
-//     res.status(200).json({ success: true, data: updated });
-//   } catch (error) {
-//     console.error("Error updating meeting and financial data:", error);
-//     res.status(500).json({ success: false, error: "Failed to update meeting" });
-//   }
-// };
 
 export const getMeetingByIdController = async (req: Request, res: Response) => {
   const meetingId = req.params.id;
@@ -130,5 +108,27 @@ export const updateMeetingController = async (req: Request, res: Response) => {
   } catch (error) {
     console.error("Error updating meeting and financial data:", error);
     res.status(500).json({ success: false, error: "Failed to update meeting" });
+  }
+};
+
+export const deleteMeetingController = async (req: Request, res: Response) => {
+  const meetingId = req.params.id;
+
+  console.log("🔍 בקשת מחיקה התקבלה. מזהה פגישה:", meetingId);
+
+  if (!meetingId) {
+    console.error("❌ מחיקה נכשלה: מזהה פגישה חסר");
+    return res.status(400).json({ success: false, error: "Missing meeting ID" });
+  }
+
+  try {
+    console.log("🛠️ מנסה למחוק פגישה עם מזהה:", meetingId);
+    await deleteMeetingById(meetingId);
+    console.log("✅ הפגישה נמחקה בהצלחה:", meetingId);
+    res.status(200).json({ success: true, message: "Meeting deleted successfully" });
+  } catch (error) {
+    console.error("❗ שגיאה בעת ניסיון למחוק את הפגישה:", meetingId);
+    console.error("📋 פרטי שגיאה:", error);
+    res.status(500).json({ success: false, error: "Failed to delete meeting" });
   }
 };
