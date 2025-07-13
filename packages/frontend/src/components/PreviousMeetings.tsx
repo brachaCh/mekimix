@@ -47,7 +47,7 @@ const PreviousMeetings: React.FC<PreviousMeetingsProps> = ({ meetings, refreshMe
       <tbody>
         {meetings.map((meeting) => (
           <tr key={meeting.id}>
-            <td>{meeting.meetingNumber}</td>
+            <td>{meeting.meeting_number}</td>
             <td>{meeting.date}</td>
             <td>
               <button onClick={() => handleDelete(meeting.id!)}>מחק</button>
