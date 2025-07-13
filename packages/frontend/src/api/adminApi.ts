@@ -1,6 +1,6 @@
 import { baseApi } from '../app/baseApi';
-import { Mentor} from '../../../shared/src/types/Mentor';
-import {BaseFamily} from '../../../shared/src/types/Family'
+import { Mentor } from '../../../shared/src/types/Mentor';
+import { BaseFamily } from '../../../shared/src/types/Family'
 
 
 export const adminApi = baseApi.injectEndpoints({
@@ -13,7 +13,15 @@ export const adminApi = baseApi.injectEndpoints({
       query: () => '/families',
       transformResponse: (response: { success: boolean; data: BaseFamily[] }) => response.data,
     }),
+    updateMentorStatus: builder.mutation<void, { id: string; active: boolean }>({
+      query: ({ id, active }) => ({
+        url: `/admin/mentors/${id}/status`,
+        method: 'PUT',
+        body: { active },
+      }),
+      invalidatesTags: ['Mentor'],
+    }),
   }),
 });
 
-export const { useGetMentorsQuery, useGetFamiliesQuery } = adminApi;
+export const { useGetMentorsQuery, useGetFamiliesQuery,useUpdateMentorStatusMutation } = adminApi;

@@ -6,6 +6,6 @@ export const baseApi = createApi({
     baseUrl: process.env.REACT_APP_API_URL,
     credentials: 'include',
   }),
-  tagTypes: ['User', 'Family', 'Meeting'], 
+  tagTypes: ['User', 'Family', 'Meeting','Mentor'], 
   endpoints: () => ({}),
 });
