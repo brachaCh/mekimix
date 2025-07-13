@@ -5,6 +5,7 @@ export const notificationApi = createApi({
   reducerPath: 'notificationApi',
   baseQuery: fetchBaseQuery({
     baseUrl: 'http://localhost:3001/api/notifications',
+   credentials: 'include', 
   }),
   tagTypes: ['Notification'],
   endpoints: (builder) => ({

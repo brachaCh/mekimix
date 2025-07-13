@@ -26,7 +26,9 @@ export const NotificationItem: React.FC<NotificationItemProps> = ({
     <div className="bg-white shadow-card rounded-2xl p-4 mb-3 flex flex-col relative" dir="rtl">
       {/* נקודה אדומה באמצע ימין */}
       {status === "unread" && (
-        <span className="absolute top-1/2 right-2 -translate-y-1/2 w-2 h-2 rounded-full bg-red-500"></span>
+        <span className="absolute 
+         bg-transparentabsolute top-1/2 right-2 -translate-y-1/2 w-2 h-2 rounded-full border
+          border-red-500 bg-transparent"></span>
       )}
       <div className="flex justify-between items-start mb-3">
         <div className="text-base text-text-main text-right flex-1">{content}</div>
