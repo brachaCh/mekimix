@@ -1,5 +1,5 @@
 import { baseApi } from '../app/baseApi';
-import { Family } from '../../../shared/src/types/Family'; // תוודא שהנתיב נכון
+import { Family } from '../../../shared/src/types/Family';
 
 export const familiesApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
