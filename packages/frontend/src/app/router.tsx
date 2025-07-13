@@ -4,6 +4,7 @@ import Login from '../pages/Login';
 import UserProfile from '../pages/UserProfile';
 import Calendar from '../features/calendar/components/Calendar';
 import { MentorsTable } from '../components/MentorsTable';
+import FamilyProfile from '../pages/FamilyProfile';
 
 const Router = () => {
   return (
@@ -12,6 +13,8 @@ const Router = () => {
       <Route path='/login' element={<Login/>}/> */}
        <Route path="/" element={<Navigate to="/mentorsTable" />} />
       <Route path='/mentorsTable' element={<MentorsTable/>}/>
+           {/* <Route path="/" element={<Navigate to="/family" />} />
+      <Route path='/family/:id' element={<FamilyProfile/>}/> */}
       <Route path="/profile/:id" element={<UserProfile />} /> 
       <Route path="/calendar" element={<Calendar />} /> 
     </Routes>
