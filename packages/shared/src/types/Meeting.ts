@@ -14,3 +14,11 @@ export interface Meeting {
   created_at?: string;  
   updated_at?: string;
 }
+
+
+export interface MeetingFormValues {
+  family: string;
+  date: string;
+  location: string;
+  attendees: string; 
+}
