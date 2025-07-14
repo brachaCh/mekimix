@@ -1,6 +1,7 @@
-import React from "react";
+import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { usePreviousMeetings } from "../features/meetings/hooks/usePreviousMeetings";
+import type { Meeting } from "../../../shared/src/types/Meeting";
 
 interface MeetingHistoryProps {
   familyId: string;
@@ -8,17 +9,20 @@ interface MeetingHistoryProps {
 
 const MeetingHistory: React.FC<MeetingHistoryProps> = ({ familyId }) => {
   const navigate = useNavigate();
-  const { data: meetings, isLoading, isError } = usePreviousMeetings(familyId);
+  const { data, isLoading, isError } = usePreviousMeetings(familyId);
+  const meetings = (data ?? []) as Meeting[];
+  const [searchDate, setSearchDate] = useState<string>("");
+  const filteredMeetings = searchDate
+    ? meetings.filter((m) => new Date(m.date).toISOString().slice(0, 10) === searchDate)
+    : meetings;
 
   if (isLoading) {
     return <p className="text-center text-blue-500 mt-4">טוען פגישות...</p>;
   }
-
   if (isError) {
     return <p className="text-center text-red-500 mt-4">שגיאה בטעינת הפגישות.</p>;
   }
-
-  if (!meetings || meetings.length === 0) {
+  if (!filteredMeetings || filteredMeetings.length === 0) {
     return <p className="text-center text-gray-500 mt-4">לא נמצאו פגישות קודמות.</p>;
   }
 
@@ -29,6 +33,15 @@ const MeetingHistory: React.FC<MeetingHistoryProps> = ({ familyId }) => {
   return (
     <div className="overflow-x-auto mt-6">
       <h2 className="text-xl font-bold mb-4 text-right">היסטוריית פגישות</h2>
+      <input
+        type="date"
+        value={searchDate}
+        onChange={(e) => setSearchDate(e.target.value)}
+        className="w-full max-w-xs rounded-xl px-4 py-2 mb-4 
+             bg-white text-text-main text-base font-sans 
+             border border-border shadow-sm 
+             focus:outline-none focus:ring-2 focus:ring-primary"
+      />
       <table className="min-w-full bg-white border border-gray-300 rounded-md shadow">
         <thead className="bg-gray-100 text-gray-700">
           <tr>
@@ -39,7 +52,7 @@ const MeetingHistory: React.FC<MeetingHistoryProps> = ({ familyId }) => {
           </tr>
         </thead>
         <tbody>
-          {meetings.map((meeting: any) => (
+          {filteredMeetings.map((meeting) => (
             <tr key={meeting.id} className="border-t hover:bg-gray-50 transition">
               <td className="px-4 py-2 text-center">{meeting.meeting_number}</td>
               <td className="px-4 py-2 text-center">
