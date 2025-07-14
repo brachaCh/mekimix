@@ -9,12 +9,32 @@ interface PreviousMeetingsProps {
 }
 
 const PreviousMeetings: React.FC<PreviousMeetingsProps> = ({ meetings, refreshMeetings, onUpdateMeeting }) => {
-  const [editingMeeting, setEditingMeeting] = useState<Meeting | null>(null);
+  const [editingMeetingId, setEditingMeetingId] = useState<string | null>(null);
+  const [editedMeetingData, setEditedMeetingData] = useState<Partial<Meeting>>({});
 
-  const handleSave = async (updatedMeeting: Meeting) => {
+  const handleEdit = (meeting: Meeting) => {
+    setEditingMeetingId(meeting.id!);
+    setEditedMeetingData({
+      meeting_number: meeting.meeting_number,
+      date: meeting.date,
+    });
+  };
+
+  const handleCancel = () => {
+    setEditingMeetingId(null);
+    setEditedMeetingData({});
+  };
+
+  const handleChange = (field: keyof Meeting, value: string | number) => {
+    setEditedMeetingData(prev => ({ ...prev, [field]: value }));
+  };
+
+  const handleSave = async () => {
+    if (!editingMeetingId) return;
     try {
-      await onUpdateMeeting(updatedMeeting.id, updatedMeeting);
-      setEditingMeeting(null);
+      await onUpdateMeeting(editingMeetingId, editedMeetingData);
+      setEditingMeetingId(null);
+      setEditedMeetingData({});
       await refreshMeetings();
     } catch {
       alert("שגיאה בעדכון הפגישה");
@@ -30,11 +50,6 @@ const PreviousMeetings: React.FC<PreviousMeetingsProps> = ({ meetings, refreshMe
     }
   };
 
-  const handleEdit = (meeting: Meeting) => {
-    setEditingMeeting(meeting);
-  };
-
-
   return (
     <table>
       <thead>
@@ -47,13 +62,40 @@ const PreviousMeetings: React.FC<PreviousMeetingsProps> = ({ meetings, refreshMe
       <tbody>
         {meetings.map((meeting) => (
           <tr key={meeting.id}>
-            <td>{meeting.meeting_number}</td>
-            <td>{meeting.date}</td>
             <td>
-              <button onClick={() => handleDelete(meeting.id!)}>מחק</button>
+              {editingMeetingId === meeting.id ? (
+                <input
+                  type="number"
+                  value={editedMeetingData.meeting_number ?? ""}
+                  onChange={(e) => handleChange("meeting_number", Number(e.target.value))}
+                />
+              ) : (
+                meeting.meeting_number
+              )}
             </td>
             <td>
-              <button onClick={() => handleEdit(meeting)}>ערוך</button>
+              {editingMeetingId === meeting.id ? (
+                <input
+                  type="date"
+                  value={editedMeetingData.date ?? ""}
+                  onChange={(e) => handleChange("date", e.target.value)}
+                />
+              ) : (
+                meeting.date
+              )}
+            </td>
+            <td>
+              {editingMeetingId === meeting.id ? (
+                <>
+                  <button onClick={handleSave}>שמור</button>
+                  <button onClick={handleCancel}>בטל</button>
+                </>
+              ) : (
+                <>
+                  <button onClick={() => handleEdit(meeting)}>ערוך</button>
+                  <button onClick={() => handleDelete(meeting.id!)}>מחק</button>
+                </>
+              )}
             </td>
           </tr>
         ))}
@@ -61,4 +103,5 @@ const PreviousMeetings: React.FC<PreviousMeetingsProps> = ({ meetings, refreshMe
     </table>
   );
 };
+
 export default PreviousMeetings;
