@@ -1,5 +1,4 @@
-export interface FinancialData {
-  id: string;
+export interface FinancialData extends BaseEntity{
   total_income: number;
   total_expenses: number;
   current_debt_amount: number;
@@ -9,6 +8,7 @@ export interface FinancialData {
   difference_after_repayment: number;
   short_term_savings: number;
   long_term_savings: number;
-  created_at?: string;  
-  updated_at?: string;
+  total_savings?:number;
+  neto_balance?:number;
+  meeting_id: string;
 }
