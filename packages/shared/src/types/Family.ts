@@ -7,19 +7,19 @@ export enum FamilyStatus {
 export interface Family {
   id?: string;
   family?: string;
-  nameA: string;
-  nameB: string;
-  residenceLocation: string;
-  mentorId: string;
-  previousMentorIds: string[];
-  startDate?: string;
-  initialDebtAmount?: number;
-  monthlyDebtRepayment?: number;
+  name_a: string;
+  name_b: string;
+  residence_location: string;
+  mentor_id: string;
+  previous_mentor_ids: string[];
+  start_date?: string;
+  initial_debt_amount?: number;
+  monthly_debt_repayment?: number;
   phone: string;
   email: string;
   status: FamilyStatus;
   notes?: string;
-  budgetSheetUrl?: string;
-  createdAt?: string;
-  updatedAt?: string;
+  budget_sheet_url?: string;
+  created_at?: string;  
+  updated_at?: string;
 }
