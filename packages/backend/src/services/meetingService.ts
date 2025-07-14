@@ -125,6 +125,19 @@ export const updateMeetingAndFinancialData = async (
     financialData: updatedFinancialData,
   };
 };
+export const deleteMeetingById = async (meetingId: string): Promise<boolean> => {
+  const { error } = await supabase
+    .from("meetings")
+    .delete()
+    .eq("id", meetingId);
+
+  if (error) {
+    console.error("Error deleting meeting:", error);
+    throw error;
+  }
+
+  return true;
+};
 
 export const getMeetingById = async (meetingId: string) => {
   const { data, error } = await supabase
