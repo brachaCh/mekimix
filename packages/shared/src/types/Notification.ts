@@ -33,18 +33,18 @@ export enum RelatedEntityType {
 
 interface BaseEntity {
   _id: string;
-  createdAt: Date;
-  updatedAt: Date;
+  created_at: Date;
+  updated_at: Date;
 }
 
 export interface Notification extends BaseEntity {
-  userId: string;
+  user_id: string;
   type: NotificationType;
   content: string;
-  dateTime: Date;
+  date_time: Date;
   status: NotificationStatus;
-  relatedEntityId: string;
-  relatedEntityType: RelatedEntityType;
+  related_entity_id: string;
+  related_entity_type: RelatedEntityType;
 }
 export type CreateNotificationDTO = Omit<Notification, '_id' | 'createdAt' | 'updatedAt'>;
 

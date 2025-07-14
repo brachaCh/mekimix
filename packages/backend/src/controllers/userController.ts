@@ -11,13 +11,13 @@ export const updateUser = async (req: AuthenticatedRequest, res: Response) => {
     const { name, email, phone } = req.body;
 
     if (!name || !email) {
-      return res.status(400).json({ message: 'Name and email are required.' });
+      return res.status(400).json({ message: 'חובה להזין שם ודוא"ל.' });
     }
 
     if (phone !== undefined && phone !== null && phone !== '') {
       const phoneRegex = /^\d{10}$/;
       if (!phoneRegex.test(phone)) {
-        return res.status(400).json({ message: 'Phone number must be 10 digits.' });
+        return res.status(400).json({ message: 'מספר הטלפון חייב להכיל 10 ספרות.' });
       }
     }
 
@@ -28,7 +28,7 @@ export const updateUser = async (req: AuthenticatedRequest, res: Response) => {
       .single();
 
     if (error || !currentUser) {
-      return res.status(404).json({ message: 'User not found.' });
+      return res.status(404).json({ message: 'המשתמש לא נמצא.' });
     }
 
     if (currentUser.email !== email) {
@@ -38,7 +38,7 @@ export const updateUser = async (req: AuthenticatedRequest, res: Response) => {
         .eq('email', email)
         .single();
       if (emailExists) {
-        return res.status(409).json({ message: 'Email already in use.' });
+        return res.status(409).json({ message: 'כתובת הדוא"ל כבר בשימוש.' });
       }
     }
 
@@ -56,16 +56,15 @@ export const updateUser = async (req: AuthenticatedRequest, res: Response) => {
       .single();
 
     if (updateError || !updatedUser) {
-      return res.status(500).json({ message: 'Failed to update user.' });
+      return res.status(500).json({ message: 'אירעה שגיאה בעת עדכון המשתמש.' });
     }
 
-    res.status(200).json({ message: 'User settings updated successfully.', user: updatedUser });
+    res.status(200).json({ message: 'ההגדרות עודכנו בהצלחה.', user: updatedUser });
   } catch (error) {
-    console.error('Error updating user settings:', error);
-    res.status(500).json({ message: 'Internal server error.' });
+    console.error('שגיאה בעדכון המשתמש:', error);
+    res.status(500).json({ message: 'שגיאה פנימית בשרת.' });
   }
 };
-
 
 export const getUserById = async (req: Request, res: Response) => {
   try {
@@ -78,12 +77,12 @@ export const getUserById = async (req: Request, res: Response) => {
       .single();
 
     if (error || !user) {
-      return res.status(404).json({ message: 'User not found.' });
+      return res.status(404).json({ message: 'המשתמש לא נמצא.' });
     }
 
     res.status(200).json(user);
   } catch (error) {
-    console.error('Error fetching user by ID:', error);
-    res.status(500).json({ message: 'Internal server error.' });
+    console.error('שגיאה בשליפת משתמש לפי מזהה:', error);
+    res.status(500).json({ message: 'שגיאה פנימית בשרת.' });
   }
 };

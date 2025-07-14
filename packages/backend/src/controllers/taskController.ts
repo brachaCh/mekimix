@@ -42,22 +42,22 @@ export const createTask = async (req: Request, res: Response) => {
 
   const {
     meeting_id,
-    familyId,
+    family_id,
     description,
     status,
     comments,
-    originalMeetingId,
-    completedAt
+    original_meeting_id,
+    completed_at
   } = req.body;
 
   const insertObject = {
     meeting_id: meeting_id,
-    family_id: familyId,
+    family_id: family_id,
     description,
     status,
     comments,
-    original_meeting_id: originalMeetingId,
-    completed_at: completedAt ?? null
+    original_meeting_id: original_meeting_id,
+    completed_at: completed_at ?? null
   };
 
   console.log("📤 Insert object:", insertObject);

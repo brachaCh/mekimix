@@ -131,8 +131,9 @@ const Calendar = () => {
           <DailyMeetingsSidebar
             date={selectedDate}
             meetings={selectedMeetings}
-            onClose={closeSidebar}
-          />
+            onClose={closeSidebar} refreshMeetings={function (): Promise<void> {
+              throw new Error('Function not implemented.');
+            } }          />
         )}
       </div>
     </div>

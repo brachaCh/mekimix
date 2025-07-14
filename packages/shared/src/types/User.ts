@@ -7,13 +7,13 @@ export interface User {
   id?: string;
   name: string;
   email: string;
-  passwordHash: string;
+  password_hash: string;
   role: UserRole;
   phone?: string;
   active: boolean;
-  lastLogin?: string | null;
-  createdAt?: string;
-  updatedAt?: string;
+  last_login?: string | null;
+  created_at?: string;  
+  updated_at?: string;
 }
 
 export interface UserToken{
@@ -22,4 +22,5 @@ export interface UserToken{
   email:string;
   role:UserRole;
   phone:string;
+  last_login?: string | null;
 }
