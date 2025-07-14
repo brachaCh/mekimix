@@ -1,6 +1,10 @@
 import React from 'react';
 import FamilySpendingPie from '../charts/FamilySpendingPie';
 import IncomeVsExpenses from '../charts/IncomeVsExpenses';
+import { Link } from 'react-router-dom';
+import { CardSimple } from '../components/UI/Card';
+import Button from '../components/UI/Button';
+import InactiveFamiliesList from '../features/families/InactiveFamiliesList';
 
 const chartData = [
   {
@@ -12,51 +16,78 @@ const chartData = [
     component: <IncomeVsExpenses />,
   },
 ];
-
+const mockFamilies = [
+  { id: '1', name: 'משפחת כהן', lastMeetingDate: '2025-06-01' },
+  { id: '2', name: 'משפחת לוי', lastMeetingDate: null },
+  { id: '3', name: 'משפחת ישראלי', lastMeetingDate: '2025-05-10' },
+];
 const MentorDashboard = () => {
   return (
-    <div className="p-6 bg-gray-100 min-h-screen text-right font-sans">
-
-      <header className="text-center mb-6">
-        <h1 className="text-2xl font-bold">שלום ל- (שם המנטור)</h1>
+    <div className="p-6 min-h-screen text-right font-sans bg-background text-text-main">
+      <header className="text-center mb-8">
+        <h1 className="text-3xl font-bold text-primary">שלום ל- (שם המנטור)</h1>
       </header>
 
-      <div className="flex justify-start mb-6">
-        <div className="w-40 h-16 bg-white shadow rounded flex items-center justify-center font-semibold">
+      <div className="flex justify-end mb-6">
+        <CardSimple className="w-40 h-16 flex items-center justify-center font-semibold">
+          התראות
+        </CardSimple>
+        <CardSimple className="w-40 h-16 flex items-center justify-center font-semibold">
           אזור אישי
-        </div>
+        </CardSimple>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6 text-center">
-        <div className="bg-white p-4 shadow rounded h-32 flex items-center justify-center">
-          מקום ליומן אישי
-        </div>
-        <div className="bg-white p-4 shadow rounded h-32 flex items-center justify-center">
-          מקום להתראות
-        </div>
-        <div className="bg-white p-4 shadow rounded h-32 flex items-center justify-center">
-          מקום למספר משימות פתוחות
-        </div>
-        <div className="bg-white p-4 shadow rounded h-32 flex items-center justify-center">
-          מקום לרשימת משפחות שלא נפגשו
-        </div>
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8 text-center">
+        <CardSimple className="h-32 p-0 overflow-hidden rounded-lg">
+          <div className="w-full h-full">
+             <InactiveFamiliesList families={mockFamilies} />
+          </div>
+        </CardSimple>
+
+        <CardSimple className="h-32 flex items-center justify-center text-lg font-medium">
+         מספר משימות פתוחות
+        </CardSimple>
+        <CardSimple className="h-32 flex items-center justify-center text-lg font-medium">
+          תזכורות אישיות
+        </CardSimple>
+        <Link to="/calendar">
+          <div className="bg-white border border-border shadow-card rounded-xl h-32 flex flex-col items-center justify-center hover:bg-muted transition gap-3 p-4 text-text-main text-base font-semibold">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              className="h-8 w-8 text-primary"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              strokeWidth={2}
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M8 7V3m8 4V3m-9 8h10m-11 8h12a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+              />
+            </svg>
+            לצפיה ביומן האישי
+          </div>
+        </Link>
       </div>
 
       <div className="flex flex-col md:flex-row justify-between items-center mb-6 gap-4">
-        <div className="w-52 h-12 bg-white shadow rounded flex items-center justify-center">
-          מקום לכפתור "יצירת משפחה חדשה"
-        </div>
-        <div className="w-full md:w-1/3 h-12 bg-white shadow rounded flex items-center justify-center">
-          מקום לחיפוש משפחה
-        </div>
+        <CardSimple className="w-full md:w-2/3 h-12 flex items-center justify-center text-base font-medium">
+          חיפוש משפחה...
+        </CardSimple>
+        <Button size="md" variant="primary-dark" className="h-12 w-40">
+          יצירת משפחה חדשה
+        </Button>
       </div>
 
-      <div className="bg-white shadow rounded p-6 text-center text-gray-500 h-40 flex items-center justify-center">
+      <CardSimple className="h-40 flex items-center justify-center text-gray-500 text-base">
         מקום לטבלה של משפחות
-      </div>
+      </CardSimple>
     </div>
-
   );
 };
 
 export default MentorDashboard;
+
+
+
