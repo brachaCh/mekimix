@@ -10,6 +10,11 @@ export interface User {
   password_hash: string;
   role: UserRole;
   phone?: string;
+  address?: string | null;
+   notifications?: {
+    email: boolean;
+    inApp: boolean;
+  };
   active: boolean;
   last_login?: string | null;
   created_at?: string;  
