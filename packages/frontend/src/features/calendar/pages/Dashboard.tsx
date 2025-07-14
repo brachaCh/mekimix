@@ -12,3 +12,4 @@ const Dashboard: React.FC = () => {
       <Calendar />
     </div>
   );}
+ export default Dashboard;
