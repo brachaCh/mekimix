@@ -1,4 +1,5 @@
 import axios from 'axios';
+import { log } from 'console';
 import React, { useEffect, useState } from 'react';
 const TASK_ID = '6cdd8454-e815-46a1-b1cf-f1cf2926f8d5';
 const MEETING_ID = '0925b0ff-c3de-455b-b5ab-02f1a655e58d';
@@ -46,16 +47,17 @@ const TaskTable = () => {
 
   const handleAddTask = async () => {
     if (!taskName) return;
+console.log(FAMILY_ID);
 
     try {
       await axios.post('http://localhost:3001/api/tasks/createTask', {
         meeting_id: MEETING_ID,
-        familyId: FAMILY_ID, // זמני
-        description: taskName,
-        status: 'הושלם',
-        comments: taskDetails,
-        originalMeetingId: null,
-        completedAt: null,
+  family_id: FAMILY_ID, // ✅ נכון!
+  description: taskName,
+  status: 'הושלם',
+  comments: taskDetails,
+  originalMeetingId: null,
+  completedAt: null,
       });
 
       setTaskName('');
