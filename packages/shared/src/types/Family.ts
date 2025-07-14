@@ -7,8 +7,9 @@ export enum FamilyStatus {
 export interface Family {
   id?: string;
   family?: string;
-  name_a: string;
-  name_b: string;
+  num_of_children:number;
+  name_a?: string;
+  name_b?: string;
   residence_location: string;
   mentor_id: string;
   previous_mentor_ids: string[];
