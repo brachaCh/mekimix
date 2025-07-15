@@ -1,22 +1,31 @@
-import { createSlice, PayloadAction, Slice } from "@reduxjs/toolkit";
+import { createSlice, PayloadAction } from "@reduxjs/toolkit"
+import {UserToken } from '../../../../shared/src/types/User'
 
-export interface AuthState<T> {
-  items: T[];
-  selectedItem?: T;
-  loading: boolean;
-  error?: string;
+interface AuthState {
+  user: UserToken | null
+  isLoggedIn: boolean
 }
 
-export const createAuthSlice = <T>(name: string): Slice<AuthState<T>> => {
-  const initialState: AuthState<T> = {
-    items: [],
-    loading: false,
-  };
+const initialState: AuthState = {
+  user: null,
+  isLoggedIn: false,
+}
 
-  return createSlice({
-    name,
-    initialState,
-    reducers: {
+const authSlice = createSlice({
+  name: "auth",
+  initialState,
+  reducers: {
+    setUser: (state, action: PayloadAction<UserToken>) => {
+      state.user = action.payload
+      state.isLoggedIn = true
     },
-  });
-};
+  },
+})
+
+export const { setUser } = authSlice.actions
+
+export const selectCurrentUser = (state: { auth: AuthState }) => state.auth.user
+
+export const selectIsLoggedIn = (state: { auth: AuthState }) => state.auth.isLoggedIn
+
+export default authSlice.reducer
