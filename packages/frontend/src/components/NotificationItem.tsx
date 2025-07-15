@@ -3,7 +3,7 @@ import Button from "./UI/Button";
 interface NotificationItemProps {
   id: string;
   content: string;
-  dateTime: string;
+  date_time: Date; 
   status: "read" | "unread";
   onDelete: (id: string) => void;
   onUpdate: (id: string) => void;
@@ -11,17 +11,17 @@ interface NotificationItemProps {
 export const NotificationItem: React.FC<NotificationItemProps> = ({
   id,
   content,
-  dateTime,
+ date_time,
   status,
   onDelete,
   onUpdate,
 }) => {
-  const displayDate = !isNaN(Date.parse(dateTime))
-    ? new Date(dateTime).toLocaleString("he-IL", {
-        dateStyle: "short",
-        timeStyle: "short",
-      })
-    : "תאריך לא תקין";
+  const displayDate = date_time instanceof Date && !isNaN(date_time.getTime())
+  ? date_time.toLocaleString("he-IL", {
+      dateStyle: "short",
+      timeStyle: "short",
+    })
+  : "תאריך לא תקין";
   return (
     <div className="bg-white shadow-card rounded-2xl p-4 mb-3 flex flex-col relative" dir="rtl">
       {/* נקודה אדומה באמצע ימין */}
@@ -47,3 +47,4 @@ export const NotificationItem: React.FC<NotificationItemProps> = ({
     </div>
   );
 };
+

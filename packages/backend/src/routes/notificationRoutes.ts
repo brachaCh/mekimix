@@ -8,13 +8,13 @@ const router = express.Router();
 router.use(authMiddleware);
 
 router.get(
-  '/notifications',
+  '/',
   validateRequest(['userId'], 'query'),
   getNotifications
 );
 
 router.post(
-  '/notifications',
+  '/',
   validateRequest(['userId', 'type', 'content', 'dateTime'], 'body'),
   createNotification
 );
