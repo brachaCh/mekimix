@@ -3,6 +3,7 @@ import meetingsReducer from './slices/meetingsSlice';
 import dashboardSliceReducer from './slices/dashboardSlice';
 import calendarFiltersReducer from './slices/calendarFiltersSlice';
 import calendarReducer from './slices/calendarSlice';
+import authReducer from '../store/slices/authSlice';
 import { baseApi } from '../app/baseApi';
 import { calendarApi } from '../features/calendar/calendarAPI';
 import { notificationApi } from '../features/notifications/notificationsAPI';
@@ -17,6 +18,7 @@ const rootReducer = combineReducers({
   dashboard: dashboardSliceReducer,
   currentMeeting: meetingsReducer,
   calendar: calendarReducer,
+  auth: authReducer,
    notifications: notificationsReducer, 
 });
 
