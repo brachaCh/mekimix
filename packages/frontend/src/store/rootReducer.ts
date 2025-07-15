@@ -1,5 +1,5 @@
 import { combineReducers } from '@reduxjs/toolkit';
-import currentMeetingReducer from './slices/meetingsSlice';
+import meetingsReducer from './slices/meetingsSlice';
 import dashboardSliceReducer from './slices/dashboardSlice';
 import calendarFiltersReducer from './slices/calendarFiltersSlice';
 import calendarReducer from './slices/calendarSlice';
@@ -11,7 +11,7 @@ const rootReducer = combineReducers({
   [calendarApi.reducerPath]: calendarApi.reducer,
   calendarFilters: calendarFiltersReducer,
   dashboard: dashboardSliceReducer,
-  currentMeeting: currentMeetingReducer,
+  currentMeeting: meetingsReducer,
   calendar: calendarReducer,
 });
 

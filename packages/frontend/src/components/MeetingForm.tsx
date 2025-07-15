@@ -11,15 +11,15 @@ import {
 import type { RootState, AppDispatch } from "../store";
 import type { FinancialData } from "../../../shared/src/types/FinancialData";
 const financialFieldKeys: (keyof FinancialData)[] = [
-  "totalIncome",
-  "totalExpenses",
-  "incomeExpenseDifference",
-  "currentDebtAmount",
-  "oneTimeDebtRepayment",
-  "monthlyDebtRepayment",
-  "differenceAfterRepayment",
-  "shortTermSavings",
-  "longTermSavings",
+  "total_income",
+  "total_expenses",
+  "income_expense_difference",
+  "current_debt_amount",
+  "one_time_debt_repayment",
+  "monthly_debt_repayment",
+  "difference_after_repayment",
+  "short_term_savings",
+  "long_term_savings",
 ];
 const MeetingForm: React.FC = () => {
   const dispatch = useDispatch<AppDispatch>();
@@ -33,15 +33,15 @@ const MeetingForm: React.FC = () => {
   const [attendeesInput, setAttendeesInput] = React.useState(newAttendees.join(", "));
   const financialData: FinancialData = currentMeeting?.financialData || {
     id: "",
-    totalIncome: 0,
-    totalExpenses: 0,
-    currentDebtAmount: 0,
-    incomeExpenseDifference: 0,
-    oneTimeDebtRepayment: 0,
-    monthlyDebtRepayment: 0,
-    differenceAfterRepayment: 0,
-    shortTermSavings: 0,
-    longTermSavings: 0,
+    total_income: 0,
+    total_expenses: 0,
+    current_debt_amount: 0,
+    income_expense_difference: 0,
+    one_time_debt_repayment: 0,
+    monthly_debt_repayment: 0,
+    difference_after_repayment: 0,
+    short_term_savings: 0,
+    long_term_savings: 0,
   };
   const handleFinancialChange = useCallback(
     (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -52,12 +52,12 @@ const MeetingForm: React.FC = () => {
         ...financialData,
         [name]: numericValue,
       };
-      updatedData.incomeExpenseDifference =
-        updatedData.totalIncome - updatedData.totalExpenses;
-      updatedData.differenceAfterRepayment =
-        updatedData.incomeExpenseDifference -
-        updatedData.oneTimeDebtRepayment -
-        updatedData.monthlyDebtRepayment;
+      updatedData.income_expense_difference =
+        updatedData.total_income - updatedData.total_expenses;
+      updatedData.difference_after_repayment =
+        updatedData.income_expense_difference -
+        updatedData.one_time_debt_repayment -
+        updatedData.monthly_debt_repayment;
       dispatch(updateFinancialData(updatedData));
     },
     [dispatch, financialData]
@@ -161,32 +161,32 @@ const MeetingForm: React.FC = () => {
             <div>
               <div className="text-sm text-gray-500">סה״כ הכנסות</div>
               <div className="text-lg font-bold text-success">
-                {formatCurrency(financialData.totalIncome)}
+                {formatCurrency(financialData.total_income)}
               </div>
             </div>
             <div>
               <div className="text-sm text-gray-500">סה״כ הוצאות</div>
               <div className="text-lg font-bold text-danger">
-                {formatCurrency(financialData.totalExpenses)}
+                {formatCurrency(financialData.total_expenses)}
               </div>
             </div>
             <div>
               <div className="text-sm text-gray-500">סך חיסכון</div>
               <div className="text-lg font-bold text-primary">
                 {formatCurrency(
-                  financialData.shortTermSavings + financialData.longTermSavings
+                  financialData.short_term_savings + financialData.long_term_savings
                 )}
               </div>
             </div>
             <div>
               <div className="text-sm text-gray-500">יתרה נטו</div>
               <div
-                className={`text-lg font-bold ${financialData.differenceAfterRepayment >= 0
+                className={`text-lg font-bold ${financialData.difference_after_repayment >= 0
                     ? "text-success"
                     : "text-danger"
                   }`}
               >
-                {formatCurrency(financialData.differenceAfterRepayment)}
+                {formatCurrency(financialData.difference_after_repayment)}
               </div>
             </div>
           </div>
@@ -195,18 +195,20 @@ const MeetingForm: React.FC = () => {
     </div>
   );
 };
-function translateField(field: keyof FinancialData): string {
+const translateField = (field: keyof FinancialData): string => {
   const map: Record<keyof FinancialData, string> = {
     id: "מזהה",
-    totalIncome: "סך הכנסות",
-    totalExpenses: "סך הוצאות",
-    currentDebtAmount: "סכום חוב נוכחי",
-    incomeExpenseDifference: "הפרש הכנסות/הוצאות",
-    oneTimeDebtRepayment: "החזר חוב חד פעמי",
-    monthlyDebtRepayment: "החזר חוב חודשי",
-    differenceAfterRepayment: "יתרה לאחר החזרת חובות",
-    shortTermSavings: "חיסכון קצר מועד",
-    longTermSavings: "חיסכון ארוך מועד",
+    total_income: "סך הכנסות",
+    total_expenses: "סך הוצאות",
+    current_debt_amount: "סכום חוב נוכחי",
+    income_expense_difference: "הפרש הכנסות/הוצאות",
+    one_time_debt_repayment: "החזר חוב חד פעמי",
+    monthly_debt_repayment: "החזר חוב חודשי",
+    difference_after_repayment: "יתרה לאחר החזרת חובות",
+    short_term_savings: "חיסכון קצר מועד",
+    long_term_savings: "חיסכון ארוך מועד",
+    created_at:"",
+    updated_at:""
   };
   return map[field] || field;
 }
