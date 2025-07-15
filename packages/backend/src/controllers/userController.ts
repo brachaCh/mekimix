@@ -112,7 +112,6 @@ export const getUserById = async (req: Request, res: Response) => {
 export const updatePassword = async (req: AuthenticatedRequest, res: Response) => {
   const { oldPassword, newPassword } = req.body;
   const userId = req.user.id;
-  const hashedoldPassword = await bcrypt.hash(oldPassword, 10);
 
   if (!oldPassword || !newPassword) {
     return res.status(400).json({ message: 'Old password and new password are required' });
