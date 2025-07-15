@@ -1,5 +1,6 @@
 export interface Meeting extends BaseEntity{
   family_id: string;
+  mentor_id:string;
   meeting_number: number;
   date: string;
   location: string;

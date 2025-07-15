@@ -3,8 +3,7 @@ export enum UserRole {
   ADMIN = 'admin',
 }
 
-export interface User {
-  id?: string;
+export interface User extends BaseEntity{
   name: string;
   email: string;
   password_hash: string;
@@ -12,8 +11,6 @@ export interface User {
   phone?: string;
   active: boolean;
   last_login?: string | null;
-  created_at?: string;  
-  updated_at?: string;
 }
 
 export interface UserToken{

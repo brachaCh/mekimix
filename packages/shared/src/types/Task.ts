@@ -3,15 +3,13 @@ export enum TaskStatus {
   COMPLETED = 'completed',
 }
 
-export interface Task {
-  id?: string;
+export interface Task extends BaseEntity {
   meeting_id: string;
+  original_meeting_id?: string;
+  name:string;
   family_id: string;
   description: string;
   status: TaskStatus;
   comments?: string;
-  original_meeting_id?: string;
   completed_at?: string | null;
-  created_at?: string;  
-  updated_at?: string;
 }
