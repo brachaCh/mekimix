@@ -1,6 +1,7 @@
 import { getMentors, getFamilies } from "../services/admindashboardService"
 import { Request, Response } from 'express';
 import { supabase } from '../services/supabaseClient';
+
 export const getAllMentors = async (req: Request, res: Response) => {
   try {
     const mentors = await getMentors();
@@ -20,36 +21,6 @@ export const getAllFamilies = async (req: Request, res: Response) => {
     res.status(500).json({ success: false, error: error.message });
   }
 }
-
-// export const updateMentorStatus = async (req: Request, res: Response) => {
-
-//   console.log(req.body);
-//   console.log(req.params.id);
-
-//   const { id } = req.params;
-//   const { active } = req.body;
-
-//   // const { error } = await supabase
-//   //   .from('mentors')
-//   //   .update({ active })
-//   //   .eq('id', id);
-
-//   const { data, error } = await supabase
-//     .from('mentors')
-//     .update({ active })
-//     .eq('id', id)
-//     .select();
-
-//   console.log('data:', data);
-//   console.log('error:', error);
-
-//   if (error) {
-//     console.error(error);
-//     return res.status(500).json({ message: 'Failed to update mentor status' });
-//   }
-
-//   return res.status(200).json({ message: 'Status updated successfully' });
-// };
 
 export const updateMentorStatus = async (req: Request, res: Response) => {
   try {
