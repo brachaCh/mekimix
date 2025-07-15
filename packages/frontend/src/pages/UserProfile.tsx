@@ -19,7 +19,6 @@ const UserProfile = () => {
   const { id } = useParams();
   const { data: user, isLoading, error, refetch } = useGetUserByIdQuery(id!);
   const [updateUser] = useUpdateUserMutation();
-
   const [editMode, setEditMode] = useState(false);
   const [form, setForm] = useState({ name: '', email: '', phone: '' });
   const [errors, setErrors] = useState<{ [key: string]: string }>({});
@@ -129,11 +128,12 @@ const UserProfile = () => {
               </Button>
             )}
           </div>
-          {successMessage && (
-            <p className="text-success text-lg font-semibold mt-6 text-center">
-              {successMessage}
-            </p>
-          )}
+       {successMessage && (
+      <p className={`text-lg font-semibold mt-6 text-center ${isError ? 'text-danger' : 'text-success'}`}>
+       {successMessage}
+      </p>
+         )}
+
         </form>
       </div>
     </div>
