@@ -6,6 +6,7 @@ import UserProfile from '../pages/UserProfile';
 import Calendar from '../features/calendar/components/Calendar';
 import MentorDashboard from '../pages/MentorDashboard';
 import AdminDashboard from '../pages/AdminDashboard';
+import MeetingHistoryPage from '../pages/MeetingHistoryPage';
 import Login from '../pages/Login';
 import NotificationList from '../components/NotificationList';
 
@@ -13,7 +14,6 @@ const Router = () => {
   return (
     <Routes>
       <Route path="/" element={<Navigate to="/login" />} />
-
       <Route path='/login' element={<Login/>}/>
       <Route path="/profile/:id" element={<UserProfile />} /> 
       <Route path="/calendar" element={<Calendar />} /> 
@@ -22,6 +22,7 @@ const Router = () => {
       <Route path="*" element={<Navigate to="/login" />} />
       <Route path="/income-vs-expenses" element={<IncomeVsExpenses />} /> 
       <Route path="/meetings" element={<MeetingsPage />} /> 
+      <Route path="/meeting-history/:familyId" element={<MeetingHistoryPage />} />
       <Route path="/notification" element={<NotificationList />} />
     </Routes>
   );

@@ -1,9 +1,9 @@
 export interface MeetingReminder {
   id?: string;
-  meetingId: string;
-  userId: string;
+  meeting_id: string;
+  user_id: string;
   content: string;
-  isPrivate?: boolean;
-  createdAt?: string;
-  updatedAt?: string;
+  is_private?: boolean;
+  created_at?: string;  
+  updated_at?: string;
 }
