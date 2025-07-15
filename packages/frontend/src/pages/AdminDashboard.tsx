@@ -1,9 +1,9 @@
 import { MentorsTable } from "../components/MentorsTable";
 
 const AdminDashboard = () => {
-  return <>
-   <MentorsTable/>
-  </>;
+  return <div>
+    <MentorsTable/>
+  </div>;
 };
 
 export default AdminDashboard;

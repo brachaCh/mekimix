@@ -19,9 +19,9 @@ const Router = () => {
       <Route path='/mentorsTable' element={<MentorsTable/>}/>
       <Route path="/families/:id" element={<FamilyProfile />} />
       <Route path="/profile/:id" element={<UserProfile />} /> 
-      <Route path="/calendar" element={<Calendar />} /> 
       <Route path="/admin-dashboard" element={<AdminDashboard />} />
       <Route path="/mentor-dashboard" element={<MentorDashboard />} />
+      <Route path="/calendar" element={<Calendar />} /> 
       <Route path="*" element={<Navigate to="/login" />} />
       <Route path="/income-vs-expenses" element={<IncomeVsExpenses />} /> 
       <Route path="/meetings" element={<MeetingsPage />} /> 
