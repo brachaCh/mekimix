@@ -1,5 +1,15 @@
 import { Request, Response } from "express";
-import { getMeetingsForFamily, getAllMeetings, updateMeetingAndFinancialData, getMeetingById,getMeetingWithFinancialData, deleteMeetingById } from "../services/meetingService";
+import { getMeetingsForFamily,getAllMeetings,updateMeetingAndFinancialData,getMeetingById,getMeetingWithFinancialData,createMeeting,deleteMeetingById} from "../services/meetingService";
+
+export const createNewMeeting = async (req: Request, res: Response) => {
+  try {
+    const newMeeting = await createMeeting(req.body);
+    res.status(201).json({ success: true, data: newMeeting });
+  } catch (error: any) {
+    console.error("Error creating meeting:", error);
+    res.status(500).json({ success: false, error: error.message || "Failed to create meeting" });
+  }
+};
 
 export const getPreviousMeetings = async (req: Request, res: Response) => {
   const familyId = req.query.familyId as string;
@@ -30,7 +40,6 @@ export const getAllMeetingsController = async (req: Request, res: Response) => {
     res.status(500).json({ error: "Failed to retrieve all meetings" });
   }
 };
-
 
 export const getMeetingByIdController = async (req: Request, res: Response) => {
   const meetingId = req.params.id;

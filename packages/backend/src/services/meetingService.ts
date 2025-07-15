@@ -31,6 +31,46 @@ export const getAllMeetings = async (): Promise<Meeting[]> => {
   return data as Meeting[];
 };
 
+export const createMeeting = async (meet: Meeting) => {
+  const insertObject = {
+    family_id: meet.family_id,
+    mentor_id: meet.mentor_id,
+    meeting_number: meet.meeting_number,
+    date: meet.date,
+    location: meet.location,
+    attendees: meet.attendees,
+    financial_data_id: meet.financial_data_id,
+    recommendations: meet.recommendations || null,
+    next_meeting_date: meet.next_meeting_date || null,
+    pdf_generated: meet.pdf_generated ?? false,
+    email_sent: meet.email_sent ?? false,
+  };
+
+  console.log(":outbox_tray: Insert meeting object prepared:", insertObject);
+
+  const { data, error } = await supabase
+    .from("meetings")
+    .insert([insertObject])
+    .select()
+    .single();
+
+  if (error) {
+    console.error(":x: Supabase insert error:", error);
+    return {
+      status: 500,
+      error: "Failed to create meeting",
+      details: error.details,
+      hint: error.hint,
+      message: error.message,
+    };
+  }
+
+  console.log(":white_check_mark: Meeting created successfully:", data);
+
+  return {
+    data,
+      };
+};
 function mapMeetingToCamelCase(meeting: any): Meeting {
   return {
    id: meeting.id,
