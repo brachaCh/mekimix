@@ -117,16 +117,16 @@ export const updateMeetingAndFinancialData = async (
 
   const meeting = mapMeetingToCamelCase(rawMeeting);
 
-  if (recommendations !== undefined) {
-    const { error: updateMeetingError } = await supabase
-      .from("meetings")
-      .update({ recommendations })
-      .eq("id", meetingId);
+  // if (recommendations !== undefined) {
+  //   const { error: updateMeetingError } = await supabase
+  //     .from("meetings")
+  //     .update({ recommendations })
+  //     .eq("id", meetingId);
 
-    if (updateMeetingError) {
-      throw updateMeetingError;
-    }
-  }
+  //   if (updateMeetingError) {
+  //     throw updateMeetingError;
+  //   }
+  // }
 
   let updatedFinancialData = undefined;
   if (financialData && meeting.financial_data_id) {

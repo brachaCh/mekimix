@@ -2,6 +2,7 @@ import React, { useCallback, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import type { RootState, AppDispatch } from "../store";
 import type { FinancialData } from "../../../shared/src/types/FinancialData";
+import { da } from "date-fns/locale";
 
 const financialFieldKeys: (keyof FinancialData)[] = [
   "total_income",

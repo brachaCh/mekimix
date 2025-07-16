@@ -2,6 +2,8 @@ import { Request, Response } from 'express';
 import type { Task } from '../../../shared/src/types/Task';
 import { deleteTaskById, getTaskByIdService, getTasksService, createTaskService, updateTaskService } from '../services/taskService';
 
+type CreateTaskDTO = Omit<Task, 'id'>;
+
 export const getTasks = async (req: Request, res: Response) => {
   const { meeting_id } = req.query;
 
@@ -74,7 +76,7 @@ export const createTask = async (req: Request, res: Response) => {
     completed_at
   } = req.body;
 
-  const insertObject: Task = {
+  const insertObject: CreateTaskDTO= {
     meeting_id: meeting_id,
     family_id: family_id,
     description,
@@ -137,7 +139,7 @@ export const updateTask = async (req: Request, res: Response) => {
     comments: comments ?? taskOriginal?.comments,
     original_meeting_id: taskOriginal?.original_meeting_id,
     completed_at: completed_at ?? taskOriginal?.completed_at,
-    updated_at: new Date().toISOString()
+    updated_at: new Date()
   };
 
 

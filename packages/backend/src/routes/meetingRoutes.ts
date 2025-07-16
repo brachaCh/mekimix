@@ -8,7 +8,7 @@ import {
   getMeetingByIdHandler,
   createMeetingController,
    getLatestMeetingController,
-   createNewMeeting
+   createNewMeeting,
 } from "../controllers/meetingController";
 import { createMeeting } from "../controllers/CalendarController";
 
