@@ -33,8 +33,9 @@ app.use('/api/user', userRoutes);
 app.use('/api/notifications', notificationsRoutes);
 app.use('/api/meetings', meetingRoutes);
 app.use('/api/auth' ,authRoutes);
-app.use('/api/dashboard',admindashboardRoutes);
 app.use('/api/families', familyRoutes);
+app.use('/api/admin',admindashboardRoutes);
+
 app.listen(PORT, async () => {
   console.log(`🚀 Server running on port ${PORT}`);
   console.log(`📝 Environment: ${process.env.NODE_ENV || 'development'}`);
