@@ -4,11 +4,11 @@ import { selectCurrentMeeting } from '../store/slices/meetingsSlice';
 import { useCreateTaskMutation, useDeleteTaskMutation, useGetTasksQuery, useUpdateTaskMutation } from '../api/taskApi';
 
 
-const FAMILY_ID = '456e4567-e89b-12d3-a456-426614174000';
+const FAMILY_ID = '3c51077d-7da4-444d-891e-49b1e3e7b767';
 
 const TaskTable = () => {
   const currentMeeting = useSelector(selectCurrentMeeting);
-  const meetingId = currentMeeting?.id ?? '0925b0ff-c3de-455b-b5ab-02f1a655e58d';
+  const meetingId = currentMeeting?.id ?? '1367635a-7f5d-4b03-b11d-5613ccc2ee9b';
 
   const { data: tasks = [], refetch } = useGetTasksQuery({ meetingId });
 
