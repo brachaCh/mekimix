@@ -1,6 +1,6 @@
 import express from "express";
 import { getPreviousMeetings, getAllMeetingsController,updateMeetingController,createNewMeeting,getMeetingByIdController,getMeetingWithFinancialDataController,getMeetingByIdHandler,deleteMeetingController} from "../controllers/meetingController";
-import  {createMeeting}  from "../controllers/calendarController";
+import  {createMeeting}  from "../controllers/CalendarController";
 
 const router = express.Router();
 
