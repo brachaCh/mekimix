@@ -9,6 +9,7 @@ import {
   createMeetingController,
    getLatestMeetingController,
    createNewMeeting,
+  deleteMeetingController
 } from "../controllers/meetingController";
 import { createMeeting } from "../controllers/CalendarController";
 
@@ -25,4 +26,5 @@ router.post("/", createMeeting);
 router.post('/createNewMeeting', createNewMeeting);
 router.patch("/:id", updateMeetingController);
 router.get('/:id', getMeetingByIdHandler);
+router.delete("/:id", deleteMeetingController);
 export default router;

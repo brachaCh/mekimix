@@ -234,3 +234,23 @@ export const getLatestMeetingController = async (req: Request, res: Response) =>
     res.status(500).json({ error: "Failed to retrieve latest meeting" });
   }
 };
+
+export const deleteMeetingController = async (req: Request, res: Response) => {
+  const meetingId = req.params.id;
+    console.log("🔍 בקשת מחיקה התקבלה. מזהה פגישה:", meetingId);
+if (!meetingId) {
+    console.error("❌ מחיקה נכשלה: מזהה פגישה חסר");
+    return res.status(400).json({ success: false, error: "Missing meeting ID" });
+}
+
+try {
+    console.log("🛠️ מנסה למחוק פגישה עם מזהה:", meetingId);
+    await deleteMeetingById(meetingId);
+    console.log("✅ הפגישה נמחקה בהצלחה:", meetingId);
+    res.status(200).json({ success: true, message: "Meeting deleted successfully" });
+} catch (error) {
+    console.error("❗ שגיאה בעת ניסיון למחוק את הפגישה:", meetingId);
+    console.error("📋 פרטי שגיאה:", error);
+    res.status(500).json({ success: false, error: "Failed to delete meeting" });
+}
+};
