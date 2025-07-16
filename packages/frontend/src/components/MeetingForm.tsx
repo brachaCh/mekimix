@@ -2,6 +2,7 @@ import React, { useCallback, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import type { RootState, AppDispatch } from "../store";
 import type { FinancialData } from "../../../shared/src/types/FinancialData";
+import { da } from "date-fns/locale";
 
 const financialFieldKeys: (keyof FinancialData)[] = [
   "total_income",
@@ -337,10 +338,8 @@ const translateField = (field: keyof FinancialData): string => {
     one_time_debt_repayment: "החזר חוב חד פעמי",
     monthly_debt_repayment: "החזר חוב חודשי",
     difference_after_repayment: "יתרה לאחר החזרת חובות",
-    short_term_savings: "חסכון קצר טווח",
-    long_term_savings: "חסכון ארוך טווח",
-    created_at: "נוצר ב",
-    updated_at: "עודכן ב"
+    short_term_savings: "חיסכון קצר מועד",
+    long_term_savings: "חיסכון ארוך מועד",
   };
   return map[field] || field;
 };

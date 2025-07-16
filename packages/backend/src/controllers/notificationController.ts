@@ -9,7 +9,7 @@ import {
 } from "../../../shared/src/types/Notification";
 
 const mapDbToNotification = (dbRow: any): Notification => ({
-  _id: dbRow._id,
+  id: dbRow._id,
   created_at: new Date(dbRow.created_at),
   updated_at: new Date(dbRow.updated_at),
   user_id: dbRow.user_id,

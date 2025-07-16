@@ -21,11 +21,11 @@ const notificationSlice = createSlice({
     updateNotification(state, action: PayloadAction<Notification>) {
       const updated = action.payload;
       state.allNotifications = state.allNotifications.map(n =>
-        n._id === updated._id ? updated : n
+        n.id === updated.id ? updated : n
       );
     },
     deleteNotification(state, action: PayloadAction<string>) {
-      state.allNotifications = state.allNotifications.filter(n => n._id !== action.payload);
+      state.allNotifications = state.allNotifications.filter(n => n.id !== action.payload);
     },
   },
 });
@@ -41,6 +41,6 @@ export const selectAllNotifications = (state: { notifications: NotificationState
   state.notifications.allNotifications;
 
 export const selectNotificationById = (_id: string) => (state: { notifications: NotificationState }): Notification | undefined =>
-  state.notifications.allNotifications.find(n => n._id === _id);
+  state.notifications.allNotifications.find(n => n.id === _id);
 
 export default notificationSlice.reducer;
