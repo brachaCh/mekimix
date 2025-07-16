@@ -5,7 +5,6 @@ import { Link } from 'react-router-dom';
 import { CardSimple } from '../components/UI/Card';
 import Button from '../components/UI/Button';
 import InactiveFamiliesList from '../features/families/InactiveFamiliesList';
-import { User } from 'lucide-react';
 import { useSelector } from 'react-redux';
 import { selectCurrentUser } from '../store/slices/authSlice';
 
@@ -17,7 +16,7 @@ const mockFamilies = [
 const MentorDashboard = () => {
 
    const user = useSelector(selectCurrentUser);
-   
+
   return (
     <div className="p-6 min-h-screen text-right font-sans bg-background text-text-main">
       <header className="text-center mb-8">
