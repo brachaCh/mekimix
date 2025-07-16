@@ -1,7 +1,9 @@
 import { supabase } from "./supabaseClient";
 import type { Meeting } from "../../../shared/src/types/Meeting";
 import type { FinancialData } from "../../../shared/src/types/FinancialData";
-
+import nodemailer from "nodemailer";
+import dotenv from "dotenv";
+dotenv.config();
 export const getMeetingsForFamily = async (
   familyId: string,
   sort?: string
@@ -69,11 +71,11 @@ export const createMeeting = async (meet: Meeting) => {
 
   return {
     data,
-      };
+  };
 };
 function mapMeetingToCamelCase(meeting: any): Meeting {
   return {
-   id: meeting.id,
+    id: meeting.id,
     family_id: meeting.family_id,
     mentor_id: meeting.mentor_id,
     meeting_number: meeting.meeting_number,
@@ -191,7 +193,7 @@ export const getMeetingById = async (meetingId: string) => {
 
 export const getMeetingWithFinancialData = async (meetingId: string) => {
   console.log("Getting meeting with financial data for ID:", meetingId);
-  
+
   const { data: meeting, error: meetingError } = await supabase
     .from('meetings')
     .select('*')
@@ -237,3 +239,53 @@ export const getMeetingWithFinancialData = async (meetingId: string) => {
     financialData
   };
 };
+
+
+const transporter = nodemailer.createTransport({
+  service: "gmail",
+  auth: {
+    user: process.env.MEKIMI_EMAIL_ADDRESS,
+    pass: process.env.MEKIMI_PASS,
+  },
+});
+const createEmailHtml = (meeting: Meeting): string => {
+  return `
+    <div>
+      היי
+      {}
+    </div>
+  `;
+}
+export const sendEmailMeeting = async (meetingId: string) => {
+  try {
+    const meeting = await getMeetingById(meetingId);
+    if (!meeting) {
+      console.error("❌ לא נמצאה פגישה עם מזהה:", meetingId);
+      throw { success: false, error: "Meeting not found" };
+    }
+    const familyEmail = await supabase
+      .from("families")
+      .select("email")
+      .eq("id", meeting.family_id)
+      .single();
+    if (!familyEmail.data) {
+      console.error("❌ לא נמצאה כתובת אימייל למשפחה עם מזהה:", meeting.family_id);
+      throw { success: false, error: "Family email not found" };
+    }
+    const subject = "פגישה בעמותת מקימי";//לבדוק מה הטקסט שאמור להיות
+    const bodyEmail = createEmailHtml(meeting);
+
+    await transporter.sendMail({
+      from: `"עמותת מקימי" <${process.env.MEKIMI_EMAIL_ADDRESS}>`,
+      to: familyEmail.data.email,
+      subject: subject,
+      html: bodyEmail,
+    });
+    console.log(":white_check_mark: המייל נשלח בהצלחה");
+    return { success: true, message: "Email sent successfully" };
+  } catch (error) {
+    console.error(":x: שגיאה בשליחת המייל:", error);
+    throw { success: false, error };
+  };
+
+}

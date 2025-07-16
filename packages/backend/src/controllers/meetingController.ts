@@ -1,5 +1,5 @@
 import { Request, Response } from "express";
-import { getMeetingsForFamily,getAllMeetings,updateMeetingAndFinancialData,getMeetingById,getMeetingWithFinancialData,createMeeting,deleteMeetingById} from "../services/meetingService";
+import { getMeetingsForFamily, getAllMeetings, updateMeetingAndFinancialData, getMeetingById, getMeetingWithFinancialData, createMeeting, deleteMeetingById, sendEmailMeeting } from "../services/meetingService";
 
 export const createNewMeeting = async (req: Request, res: Response) => {
   try {
@@ -139,5 +139,16 @@ export const deleteMeetingController = async (req: Request, res: Response) => {
     console.error("❗ שגיאה בעת ניסיון למחוק את הפגישה:", meetingId);
     console.error("📋 פרטי שגיאה:", error);
     res.status(500).json({ success: false, error: "Failed to delete meeting" });
+  }
+};
+
+export const sendEmailMeetingController = async (req: Request, res: Response) => {
+  const meetingId = req.params.id;
+  try {
+    await sendEmailMeeting(meetingId);
+    res.status(200).json({ success: true, message: "Email sent successfully" });
+  } catch (error) {
+    console.error("Error sending email:", error);
+    res.status(500).json({ success: false, error});
   }
 };
