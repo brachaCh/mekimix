@@ -24,7 +24,6 @@ export const NotificationItem: React.FC<NotificationItemProps> = ({
   : "תאריך לא תקין";
   return (
     <div className="bg-white shadow-card rounded-2xl p-4 mb-3 flex flex-col relative" dir="rtl">
-      {/* נקודה אדומה באמצע ימין */}
       {status === "unread" && (
         <span className="absolute 
          bg-transparentabsolute top-1/2 right-2 -translate-y-1/2 w-2 h-2 rounded-full border

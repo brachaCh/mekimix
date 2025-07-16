@@ -19,7 +19,7 @@ const rootReducer = combineReducers({
   currentMeeting: meetingsReducer,
   calendar: calendarReducer,
   auth: authReducer,
-   notifications: notificationsReducer, 
+  notifications: notificationsReducer, 
 });
 
 export default rootReducer;
