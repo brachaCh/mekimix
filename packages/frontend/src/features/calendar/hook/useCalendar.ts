@@ -23,9 +23,7 @@ export const useCalendar = () => {
 
   const daysInCalendar = useMemo(() => {
     const start = startOfWeek(startOfMonth(currentDate), { weekStartsOn: 0 }); 
-    const end = endOfWeek(endOfMonth(currentDate), { weekStartsOn: 0 });
     const days = [];
-    let day = start;
 
     for (let i = 0; i < 35; i++) { 
       const day = addDays(start, i);
