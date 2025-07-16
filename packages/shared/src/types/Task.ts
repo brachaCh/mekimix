@@ -12,6 +12,6 @@ export interface Task {
   comments?: string;
   original_meeting_id?: string;
   completed_at?: string | null;
-  created_at?: string;  
+  created_at?: string;
   updated_at?: string;
 }
