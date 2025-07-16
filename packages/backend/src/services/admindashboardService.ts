@@ -100,3 +100,21 @@ export async function getFamilies(): Promise<Family[]> {
     throw error;
   }
 }
+export const getMentorById = async (id: string): Promise<{
+  id: string;
+  email: string;
+  receive_emails:boolean;
+} | null> => {
+  const { data, error } = await supabase
+    .from('users')
+    .select('id, email, receive_emails')
+    .eq('id', id)
+    .single();
+
+  if (error || !data) {
+    console.error(`⚠️ Error retrieving user${id}:`, error.message);
+    return null;
+  }
+
+  return data;
+};

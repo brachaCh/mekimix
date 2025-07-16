@@ -31,6 +31,92 @@ export const getAllMeetings = async (): Promise<Meeting[]> => {
   return data as Meeting[];
 };
 
+export const createMeeting = async (meet: Meeting) => {
+  const insertObject = {
+    family_id: meet.family_id,
+    mentor_id: meet.mentor_id,
+    meeting_number: meet.meeting_number,
+    date: meet.date,
+    location: meet.location,
+    attendees: meet.attendees,
+    financial_data_id: meet.financial_data_id,
+    next_meeting_date: meet.next_meeting_date || null,
+    pdf_generated: meet.pdf_generated ?? false,
+    email_sent: meet.email_sent ?? false,
+  };
+
+  console.log(":outbox_tray: Insert meeting object prepared:", insertObject);
+
+  const { data, error } = await supabase
+    .from("meetings")
+    .insert([insertObject])
+    .select()
+    .single();
+
+  if (error) {
+    console.error(":x: Supabase insert error:", error);
+    return {
+      status: 500,
+      error: "Failed to create meeting",
+      details: error.details,
+      hint: error.hint,
+      message: error.message,
+    };
+  }
+
+  console.log(":white_check_mark: Meeting created successfully:", data);
+
+  return {
+    data,
+      };
+};
+
+export const getMeetingsForTomorrow = async () => {
+  const now = new Date();
+  const localNow = new Date(now.getTime() + (now.getTimezoneOffset() * 60000));
+  const dayOfWeek = localNow.getDay();
+  const targetDate = new Date(localNow);
+  if (dayOfWeek === 4) {
+    targetDate.setDate(localNow.getDate() + 3);
+  } else {
+    targetDate.setDate(localNow.getDate() + 1);
+  }
+
+  const startOfDay = new Date(targetDate);
+  startOfDay.setHours(0, 0, 0, 0);
+
+  const endOfDay = new Date(targetDate);
+  endOfDay.setHours(23, 59, 59, 999);
+
+  const startUTC = new Date(startOfDay.getTime() - (startOfDay.getTimezoneOffset() * 60000)).toISOString();
+  const endUTC = new Date(endOfDay.getTime() - (endOfDay.getTimezoneOffset() * 60000)).toISOString();
+  console.log("🔍 Checking meetings between:", startUTC, "and", endUTC);
+
+  const { data, error } = await supabase
+    .from("meetings")
+    .select("*")
+    .gte("date", startUTC)
+    .lte("date", endUTC);
+
+  if (error) {
+    throw new Error("Failed to fetch meetings for the next working day: " + error.message);
+  }
+  return data as Meeting[];
+};
+export const getMentorEmailById = async (mentorId: string): Promise<string | null> => {
+  const { data, error } = await supabase
+    .from('users')
+    .select('email')
+    .eq('id', mentorId)
+    .single();
+
+  if (error || !data) {
+    console.error("Error retrieving email for mentor:", error);
+    return null;
+  }
+  return data.email;
+};
+
 function mapMeetingToCamelCase(meeting: any): Meeting {
   return {
    id: meeting.id,
@@ -41,7 +127,6 @@ function mapMeetingToCamelCase(meeting: any): Meeting {
     location: meeting.location,
     attendees: meeting.attendees,
     financial_data_id: meeting.financial_data_id,
-    recommendations: meeting.recommendations,
     next_meeting_date: meeting.next_meeting_date,
     pdf_generated: meeting.pdf_generated,
     email_sent: meeting.email_sent,
@@ -79,16 +164,16 @@ export const updateMeetingAndFinancialData = async (
 
   const meeting = mapMeetingToCamelCase(rawMeeting);
 
-  if (recommendations !== undefined) {
-    const { error: updateMeetingError } = await supabase
-      .from("meetings")
-      .update({ recommendations })
-      .eq("id", meetingId);
+  // if (recommendations !== undefined) {
+  //   const { error: updateMeetingError } = await supabase
+  //     .from("meetings")
+  //     .update({ recommendations })
+  //     .eq("id", meetingId);
 
-    if (updateMeetingError) {
-      throw updateMeetingError;
-    }
-  }
+  //   if (updateMeetingError) {
+  //     throw updateMeetingError;
+  //   }
+  // }
 
   let updatedFinancialData = undefined;
   if (financialData && meeting.financial_data_id) {
@@ -115,11 +200,10 @@ export const updateMeetingAndFinancialData = async (
   return {
     meeting: {
       ...meeting,
-      recommendations: recommendations ?? meeting.recommendations,
     },
     financialData: updatedFinancialData,
   };
-};
+}
 export const deleteMeetingById = async (meetingId: string): Promise<boolean> => {
   const { error } = await supabase
     .from("meetings")

@@ -5,23 +5,18 @@ import { Link } from 'react-router-dom';
 import { CardSimple } from '../components/UI/Card';
 import Button from '../components/UI/Button';
 import InactiveFamiliesList from '../features/families/InactiveFamiliesList';
+import { useSelector } from 'react-redux';
+import { selectCurrentUser } from '../store/slices/authSlice';
 
-const chartData = [
-  {
-    title: 'חלוקת הוצאות משפחתיות',
-    component: <FamilySpendingPie />,
-  },
-  {
-    title: 'הכנסות מול הוצאות',
-    component: <IncomeVsExpenses />,
-  },
-];
 const mockFamilies = [
   { id: '1', name: 'משפחת כהן', lastMeetingDate: '2025-06-01' },
   { id: '2', name: 'משפחת לוי', lastMeetingDate: null },
   { id: '3', name: 'משפחת ישראלי', lastMeetingDate: '2025-05-10' },
 ];
 const MentorDashboard = () => {
+
+   const user = useSelector(selectCurrentUser);
+
   return (
     <div className="p-6 min-h-screen text-right font-sans bg-background text-text-main">
       <header className="text-center mb-8">
@@ -32,9 +27,11 @@ const MentorDashboard = () => {
         <CardSimple className="w-40 h-16 flex items-center justify-center font-semibold">
           התראות
         </CardSimple>
-        <CardSimple className="w-40 h-16 flex items-center justify-center font-semibold">
-          אזור אישי
-        </CardSimple>
+       <Link to={`/profile/${user?.id}`}>
+          <CardSimple className="w-40 h-16 flex items-center justify-center font-semibold hover:bg-muted transition">
+            אזור אישי
+          </CardSimple>
+        </Link>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8 text-center">

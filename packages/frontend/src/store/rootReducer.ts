@@ -10,16 +10,20 @@ import { notificationApi } from '../features/notifications/notificationsAPI';
 import notificationsReducer from './slices/notificationsSlice';
 
 
+console.log('🔍 meetingsReducer imported:', meetingsReducer);
+
 const rootReducer = combineReducers({
   [baseApi.reducerPath]: baseApi.reducer,
    [notificationApi.reducerPath]: notificationApi.reducer,
   [calendarApi.reducerPath]: calendarApi.reducer,
   calendarFilters: calendarFiltersReducer,
   dashboard: dashboardSliceReducer,
-  currentMeeting: meetingsReducer,
+  meetings: meetingsReducer,
   calendar: calendarReducer,
   auth: authReducer,
   notifications: notificationsReducer, 
 });
+
+console.log('🔍 rootReducer created with keys:', Object.keys(rootReducer));
 
 export default rootReducer;
