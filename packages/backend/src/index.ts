@@ -14,6 +14,7 @@ import authRoutes from './routes/authRoutes';
 import admindashboardRoutes from './routes/admindashboardRoutes';
 import familyRoutes from './routes/familyRoutes'
 import cookieParser from 'cookie-parser';
+import { startAppointmentReminderJob } from './Jobs/meetingReminder';
 
 const app = express();
 const PORT = process.env.PORT;
@@ -56,3 +57,4 @@ app.listen(PORT, async () => {
     console.log('📝 Using mock data - Supabase not configured');
   }
 });
+startAppointmentReminderJob()
