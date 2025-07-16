@@ -1,3 +1,5 @@
+import { BaseEntity } from "./BaseEntity";
+
 export interface Meeting extends BaseEntity{
   family_id: string;
   mentor_id:string;
@@ -8,4 +10,5 @@ export interface Meeting extends BaseEntity{
   next_meeting_date?: string;
   pdf_generated?: boolean;
   email_sent?: boolean;
+  financial_data_id:string;
 }

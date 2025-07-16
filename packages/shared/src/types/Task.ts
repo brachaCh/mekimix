@@ -1,3 +1,5 @@
+import { BaseEntity } from "./BaseEntity";
+
 export enum TaskStatus {
   PENDING = 'pending',
   COMPLETED = 'completed',
@@ -6,7 +8,6 @@ export enum TaskStatus {
 export interface Task extends BaseEntity {
   meeting_id: string;
   original_meeting_id?: string;
-  name:string;
   family_id: string;
   description: string;
   status: TaskStatus;

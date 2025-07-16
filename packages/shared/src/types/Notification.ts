@@ -1,3 +1,5 @@
+import { BaseEntity } from "./BaseEntity";
+
 export enum NotificationStatus {
   UNREAD = 'unread',
   READ = 'read'

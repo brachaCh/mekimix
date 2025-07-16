@@ -1,3 +1,5 @@
+import { BaseEntity } from "./BaseEntity";
+
 export enum UserRole {
   MENTOR = 'mentor',
   ADMIN = 'admin',
@@ -11,6 +13,7 @@ export interface User extends BaseEntity{
   phone?: string;
   active: boolean;
   last_login?: string | null;
+  receive_emails?:boolean;
 }
 
 export interface UserToken{

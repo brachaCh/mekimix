@@ -1,3 +1,5 @@
+import { BaseEntity } from "./BaseEntity";
+
 export enum FamilyStatus {
   NEEDS_ATTENTION = "needs_attention",
   OK = "ok",

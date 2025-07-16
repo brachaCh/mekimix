@@ -1,5 +1,5 @@
-interface BaseEntity {
+ export interface BaseEntity {
   id: string;
-  created_at: Date;
-  updated_at: Date;
+  created_at?: Date|null;
+  updated_at?: Date|null;
 }
