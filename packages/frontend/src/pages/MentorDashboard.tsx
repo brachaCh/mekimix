@@ -20,7 +20,7 @@ const MentorDashboard = () => {
   return (
     <div className="p-6 min-h-screen text-right font-sans bg-background text-text-main">
       <header className="text-center mb-8">
-        <h1 className="text-3xl font-bold text-primary">שלום ל- (שם המנטור)</h1>
+        <h1 className="text-3xl font-bold text-primary">שלום ל- {user?.name}</h1>
       </header>
 
       <div className="flex justify-end mb-6">
