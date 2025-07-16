@@ -1,100 +1,74 @@
-import axios from 'axios';
 import React, { useEffect, useState } from 'react';
-const TASK_ID = '6cdd8454-e815-46a1-b1cf-f1cf2926f8d5';
-const MEETING_ID = '0925b0ff-c3de-455b-b5ab-02f1a655e58d';
+import { useSelector } from 'react-redux';
+import { selectCurrentMeeting } from '../store/slices/meetingsSlice';
+import { useCreateTaskMutation, useDeleteTaskMutation, useGetTasksQuery, useUpdateTaskMutation } from '../api/taskApi';
+
+
 const FAMILY_ID = '456e4567-e89b-12d3-a456-426614174000';
-type UiTask = {
-  id: string;
-  name: string;
-  details: string;
-  completed: boolean;
-};
 
 const TaskTable = () => {
+  const currentMeeting = useSelector(selectCurrentMeeting);
+  const meetingId = currentMeeting?.id ?? '0925b0ff-c3de-455b-b5ab-02f1a655e58d';
+
+  const { data: tasks = [], refetch } = useGetTasksQuery({ meetingId });
+
+  const [createTask] = useCreateTaskMutation();
+  const [updateTask] = useUpdateTaskMutation();
+  const [deleteTask] = useDeleteTaskMutation();
+
   const [taskName, setTaskName] = useState('');
   const [taskDetails, setTaskDetails] = useState('');
-  const [tasks, setTasks] = useState<UiTask[]>([]);
-
   const [editingIndex, setEditingIndex] = useState<number | null>(null);
-
   const [editName, setEditName] = useState('');
   const [editDetails, setEditDetails] = useState('');
-
-  const tasksCount = tasks.length;
-  const completedCount = tasks.filter((t) => t.completed).length;
-
-  useEffect(() => {
-    fetchTasks();
-  }, []);
-
-  const fetchTasks = async () => {
-    try {
-      const { data } = await axios.get('http://localhost:3001/api/tasks/getTasks?meetingId=' + MEETING_ID);
-
-      const mapped = data.map((item: any) => ({
-        id: item.id,
-        name: item.description,
-        details: item.comments,
-        completed: item.status === 'הושלם',
-      }));
-
-      setTasks(mapped);
-    } catch (error) {
-      console.error('❌ שגיאה ב־fetchTasks:', error);
-    }
-  };
 
   const handleAddTask = async () => {
     if (!taskName) return;
 
     try {
-      await axios.post('http://localhost:3001/api/tasks/createTask', {
-        meeting_id: MEETING_ID,
-        familyId: FAMILY_ID, // זמני
+      await createTask({
+        meeting_id: meetingId,
+        family_id: FAMILY_ID,
         description: taskName,
-        status: 'הושלם',
         comments: taskDetails,
-        originalMeetingId: null,
-        completedAt: null,
-      });
+      }).unwrap();
 
       setTaskName('');
       setTaskDetails('');
-      fetchTasks();
+      refetch();
     } catch (error) {
-      console.error('❌ שגיאה בהוספת משימה:', error);
+      console.error(' שגיאה בהוספת משימה:', error);
     }
   };
 
   const handleCompleteTask = async (index: number) => {
-  const task = tasks[index];
-  const newStatus = task.completed ? 'בתהליך' : 'הושלם';
+    const task = tasks[index];
+    const newStatus = task.completed ? 'בתהליך' : 'הושלם';
 
-  try {
-    await axios.put(`http://localhost:3001/api/tasks/updateTask/${TASK_ID}`, {
-      meeting_id: MEETING_ID,
-      familyId: FAMILY_ID,
-      description: "1בדיקת יצירת משימה",
-      status: newStatus,
-      comments: "1אין כרגע הערות",
-  originalMeetingId: null,
-  completedAt: null
-});
+    try {
+      await updateTask({
+        id: task.id,
+        meeting_id: meetingId,
+        familyId: FAMILY_ID,
+        description: task.name,
+        comments: task.details,
+        status: newStatus,
+      }).unwrap();
 
-    fetchTasks();
-  } catch (error) {
-    console.error('❌ שגיאה בעדכון משימה:', error);
-  }
-};
+      refetch();
+    } catch (error) {
+      console.error(' שגיאה בעדכון משימה:', error);
+    }
+  };
 
   const handleDeleteTask = async (index: number) => {
     const task = tasks[index];
 
     try {
-      await axios.delete(`http://localhost:3001/api/tasks/${TASK_ID}`);
-      fetchTasks();
+      await deleteTask({ id: task.id }).unwrap();
+      refetch();
     } catch (error) {
-      console.error('❌ שגיאה במחיקת משימה:', error);
+      console.error(' שגיאה במחיקת משימה:', error);
     }
   };
 
@@ -114,24 +88,24 @@ const TaskTable = () => {
     const task = tasks[index];
 
     try {
-      await axios.put(`http://localhost:3001/api/tasks/updateTask/${task.id}`, {
-        meeting_id: MEETING_ID,
-        familyId: MEETING_ID,
+      await updateTask({
+        id: task.id,
+        meeting_id: meetingId,
+        familyId: FAMILY_ID,
         description: editName,
-        status: task.completed ? 'הושלם' : 'pending',
         comments: editDetails,
-        originalMeetingId: null,
-        completedAt: null,
-      });
+        status: task.completed ? 'הושלם' : 'בתהליך',
+      }).unwrap();
 
-      setEditingIndex(null);
-      setEditName('');
-      setEditDetails('');
-      fetchTasks();
+      cancelEditing();
+      refetch();
     } catch (error) {
-      console.error('❌ שגיאה בעדכון משימה:', error);
+      console.error(' שגיאה בשמירת עריכה:', error);
     }
   };
+
+  const tasksCount = tasks.length;
+  const completedCount = tasks.filter((t) => t.completed).length;
 
   return (
     <div className="bg-background min-h-screen flex flex-col items-center justify-start py-8 px-4">
