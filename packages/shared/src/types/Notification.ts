@@ -1,18 +1,4 @@
-export enum UserRole {
-  MENTOR = 'mentor',
-  ADMIN = 'admin'
-}
-
-export enum FamilyStatus {
-  ACTIVE = 'active',
-  INACTIVE = 'inactive',
-  COMPLETED = 'completed'
-}
-
-export enum TaskStatus {
-  PENDING = 'pending',
-  COMPLETED = 'completed'
-}
+import { BaseEntity } from "./BaseEntity";
 
 export enum NotificationStatus {
   UNREAD = 'unread',
@@ -30,24 +16,14 @@ export enum RelatedEntityType {
   TASK = 'task',
   FAMILY = 'family'
 }
-
-interface BaseEntity {
-  _id: string;
-  createdAt: Date;
-  updatedAt: Date;
-}
-
 export interface Notification extends BaseEntity {
-  userId: string;
+  user_id: string;
   type: NotificationType;
   content: string;
-  dateTime: Date;
+  date_time: Date;
   status: NotificationStatus;
-  relatedEntityId: string;
-  relatedEntityType: RelatedEntityType;
+  related_entity_id: string;
+  related_entity_type: RelatedEntityType;
 }
 export type CreateNotificationDTO = Omit<Notification, '_id' | 'createdAt' | 'updatedAt'>;
-
-
-
 

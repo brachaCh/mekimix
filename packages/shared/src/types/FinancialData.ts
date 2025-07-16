@@ -1,12 +1,12 @@
-export interface FinancialData {
-  id: string;
-  totalIncome: number;
-  totalExpenses: number;
-  currentDebtAmount: number;
-  incomeExpenseDifference: number;
-  oneTimeDebtRepayment: number;
-  monthlyDebtRepayment: number;
-  differenceAfterRepayment: number;
-  shortTermSavings: number;
-  longTermSavings: number;
+export interface FinancialData{
+  id:string;
+  total_income: number;
+  total_expenses: number;
+  current_debt_amount: number;
+  income_expense_difference: number;
+  one_time_debt_repayment: number;
+  monthly_debt_repayment: number;
+  difference_after_repayment: number;
+  short_term_savings: number;
+  long_term_savings: number;
 }

@@ -14,7 +14,14 @@ import userRoutes from './routes/userRoute';
 import notificationsRoutes from './routes/notificationRoutes';
 import meetingRoutes from './routes/meetingRoutes';
 import authRoutes from './routes/authRoutes';
+<<<<<<< HEAD
 import familyRoutes from './routes/familyRoutes'; // ← חדש
+=======
+import admindashboardRoutes from './routes/admindashboardRoutes';
+import familyRoutes from './routes/familyRoutes';
+import cookieParser from 'cookie-parser';
+import { startAppointmentReminderJob } from './Jobs/meetingReminder';
+>>>>>>> f2b97a2b44a56e17d77a2aaa4342548cc7eb6b1b
 
 const app = express();
 const PORT = process.env.PORT;
@@ -36,8 +43,14 @@ app.use('/api/calendar', calendarRoutes);
 app.use('/api/user', userRoutes);
 app.use('/api/notifications', notificationsRoutes);
 app.use('/api/meetings', meetingRoutes);
+<<<<<<< HEAD
 app.use('/api/auth', authRoutes);
 app.use('/api/families', familyRoutes); // ← חדש
+=======
+app.use('/api/auth' ,authRoutes);
+app.use('/api/families', familyRoutes);
+app.use('/api/admin',admindashboardRoutes);
+>>>>>>> f2b97a2b44a56e17d77a2aaa4342548cc7eb6b1b
 
 app.listen(PORT, async () => {
   console.log(`🚀 Server running on port ${PORT}`);
@@ -56,3 +69,4 @@ app.listen(PORT, async () => {
     console.log('📝 Using mock data - Supabase not configured');
   }
 });
+startAppointmentReminderJob()

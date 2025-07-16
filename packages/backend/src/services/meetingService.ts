@@ -31,9 +31,96 @@ export const getAllMeetings = async (): Promise<Meeting[]> => {
   return data as Meeting[];
 };
 
+export const createMeeting = async (meet: Meeting) => {
+  const insertObject = {
+    family_id: meet.family_id,
+    mentor_id: meet.mentor_id,
+    meeting_number: meet.meeting_number,
+    date: meet.date,
+    location: meet.location,
+    attendees: meet.attendees,
+    financial_data_id: meet.financial_data_id,
+    recommendations: meet.recommendations || null,
+    next_meeting_date: meet.next_meeting_date || null,
+    pdf_generated: meet.pdf_generated ?? false,
+    email_sent: meet.email_sent ?? false,
+  };
+
+  console.log(":outbox_tray: Insert meeting object prepared:", insertObject);
+
+  const { data, error } = await supabase
+    .from("meetings")
+    .insert([insertObject])
+    .select()
+    .single();
+
+  if (error) {
+    console.error(":x: Supabase insert error:", error);
+    return {
+      status: 500,
+      error: "Failed to create meeting",
+      details: error.details,
+      hint: error.hint,
+      message: error.message,
+    };
+  }
+
+  console.log(":white_check_mark: Meeting created successfully:", data);
+
+  return {
+    data,
+      };
+};
+
+export const getMeetingsForTomorrow = async () => {
+  const now = new Date();
+  const localNow = new Date(now.getTime() + (now.getTimezoneOffset() * 60000));
+  const dayOfWeek = localNow.getDay();
+  const targetDate = new Date(localNow);
+  if (dayOfWeek === 4) {
+    targetDate.setDate(localNow.getDate() + 3);
+  } else {
+    targetDate.setDate(localNow.getDate() + 1);
+  }
+
+  const startOfDay = new Date(targetDate);
+  startOfDay.setHours(0, 0, 0, 0);
+
+  const endOfDay = new Date(targetDate);
+  endOfDay.setHours(23, 59, 59, 999);
+
+  const startUTC = new Date(startOfDay.getTime() - (startOfDay.getTimezoneOffset() * 60000)).toISOString();
+  const endUTC = new Date(endOfDay.getTime() - (endOfDay.getTimezoneOffset() * 60000)).toISOString();
+  console.log("🔍 Checking meetings between:", startUTC, "and", endUTC);
+
+  const { data, error } = await supabase
+    .from("meetings")
+    .select("*")
+    .gte("date", startUTC)
+    .lte("date", endUTC);
+
+  if (error) {
+    throw new Error("Failed to fetch meetings for the next working day: " + error.message);
+  }
+  return data as Meeting[];
+};
+export const getMentorEmailById = async (mentorId: string): Promise<string | null> => {
+  const { data, error } = await supabase
+    .from('users')
+    .select('email')
+    .eq('id', mentorId)
+    .single();
+
+  if (error || !data) {
+    console.error("Error retrieving email for mentor:", error);
+    return null;
+  }
+  return data.email;
+};
+
 function mapMeetingToCamelCase(meeting: any): Meeting {
   return {
-    id: meeting.id,
+   id: meeting.id,
     family_id: meeting.family_id,
     mentor_id: meeting.mentor_id,
     meeting_number: meeting.meeting_number,
@@ -41,7 +128,6 @@ function mapMeetingToCamelCase(meeting: any): Meeting {
     location: meeting.location,
     attendees: meeting.attendees,
     financial_data_id: meeting.financial_data_id,
-    recommendations: meeting.recommendations,
     next_meeting_date: meeting.next_meeting_date,
     pdf_generated: meeting.pdf_generated,
     email_sent: meeting.email_sent,
@@ -52,13 +138,13 @@ function mapMeetingToCamelCase(meeting: any): Meeting {
 
 function toSnakeCaseFinancialData(data: Partial<FinancialData>) {
   return {
-    total_income: data.totalIncome,
-    total_expenses: data.totalExpenses,
-    current_debt_amount: data.currentDebtAmount,
-    one_time_debt_repayment: data.oneTimeDebtRepayment,
-    monthly_debt_repayment: data.monthlyDebtRepayment,
-    short_term_savings: data.shortTermSavings,
-    long_term_savings: data.longTermSavings,
+    total_income: data.total_income,
+    total_expenses: data.total_expenses,
+    current_debt_amount: data.current_debt_amount,
+    one_time_debt_repayment: data.one_time_debt_repayment,
+    monthly_debt_repayment: data.monthly_debt_repayment,
+    short_term_savings: data.short_term_savings,
+    long_term_savings: data.long_term_savings,
   };
 }
 
@@ -115,8 +201,84 @@ export const updateMeetingAndFinancialData = async (
   return {
     meeting: {
       ...meeting,
-      recommendations: recommendations ?? meeting.recommendations,
     },
     financialData: updatedFinancialData,
+  };
+}
+export const deleteMeetingById = async (meetingId: string): Promise<boolean> => {
+  const { error } = await supabase
+    .from("meetings")
+    .delete()
+    .eq("id", meetingId);
+
+  if (error) {
+    console.error("Error deleting meeting:", error);
+    throw error;
+  }
+
+  return true;
+};
+
+export const getMeetingById = async (meetingId: string) => {
+  const { data, error } = await supabase
+    .from('meetings')
+    .select('*')
+    .eq('id', meetingId)
+    .single();
+
+  if (error) {
+    console.error("Error fetching meeting by ID:", error);
+    return null;
+  }
+
+  return data;
+};
+
+export const getMeetingWithFinancialData = async (meetingId: string) => {
+  console.log("Getting meeting with financial data for ID:", meetingId);
+  
+  const { data: meeting, error: meetingError } = await supabase
+    .from('meetings')
+    .select('*')
+    .eq('id', meetingId)
+    .single();
+
+  if (meetingError) {
+    console.error("Error fetching meeting:", meetingError);
+    throw meetingError;
+  }
+
+  let financialData = null;
+  if (meeting.financial_data_id) {
+    const { data: finData, error: finError } = await supabase
+      .from('financial_data')
+      .select('*')
+      .eq('id', meeting.financial_data_id)
+      .single();
+
+    if (finError) {
+      console.error("Error fetching financial data:", finError);
+    } else {
+      // המרה מsnake_case לcamelCase - זה החלק החשוב!
+      financialData = {
+        id: finData.id,
+        totalIncome: finData.total_income || 0,
+        totalExpenses: finData.total_expenses || 0,
+        currentDebtAmount: finData.current_debt_amount || 0,
+        incomeExpenseDifference: (finData.total_income || 0) - (finData.total_expenses || 0),
+        oneTimeDebtRepayment: finData.one_time_debt_repayment || 0,
+        monthlyDebtRepayment: finData.monthly_debt_repayment || 0,
+        differenceAfterRepayment: ((finData.total_income || 0) - (finData.total_expenses || 0)) - (finData.one_time_debt_repayment || 0) - (finData.monthly_debt_repayment || 0),
+        shortTermSavings: finData.short_term_savings || 0,
+        longTermSavings: finData.long_term_savings || 0,
+      };
+    }
+  }
+
+  console.log("Returning meeting with financial data:", { ...meeting, financialData });
+
+  return {
+    ...meeting,
+    financialData
   };
 };

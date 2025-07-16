@@ -1,9 +1,8 @@
-export interface MeetingReminder {
-  id?: string;
-  meetingId: string;
-  userId: string;
+import { BaseEntity } from "./BaseEntity";
+
+export interface MeetingReminder extends BaseEntity{
+  meeting_id: string;
+  user_id: string;
   content: string;
-  isPrivate?: boolean;
-  createdAt?: string;
-  updatedAt?: string;
+  is_private?: boolean;
 }

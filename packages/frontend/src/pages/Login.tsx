@@ -1,6 +1,6 @@
 import { useDispatch } from 'react-redux'
 import { useLoginMutation } from '../api/authAPI'
-import { setUser } from '../features/auth/authSlice'
+import { setUser } from '../store/slices/authSlice'
 import LoginForm from '../components/LoginForm'
 import { loginSchema } from '../features/auth/authSchema'
 import { useState } from 'react'

@@ -1,19 +1,24 @@
+import { BaseEntity } from "./BaseEntity";
+
 export enum UserRole {
   MENTOR = 'mentor',
   ADMIN = 'admin',
 }
 
-export interface User {
-  id?: string;
+export interface User extends BaseEntity{
   name: string;
   email: string;
-  passwordHash: string;
+  password_hash: string;
   role: UserRole;
   phone?: string;
+  address?: string | null;
+   notifications?: {
+    email: boolean;
+    inApp: boolean;
+  };
   active: boolean;
   last_login?: string | null;
-  createdAt?: string;
-  updatedAt?: string;
+  receive_emails?:boolean;
 }
 
 export interface UserToken{
