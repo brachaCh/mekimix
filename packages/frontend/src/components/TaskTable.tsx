@@ -49,7 +49,7 @@ const TaskTable = () => {
       await updateTask({
         id: task.id,
         meeting_id: meetingId,
-        familyId: FAMILY_ID,
+        family_id: FAMILY_ID,
         description: task.name,
         comments: task.details,
         status: newStatus,
@@ -91,7 +91,7 @@ const TaskTable = () => {
       await updateTask({
         id: task.id,
         meeting_id: meetingId,
-        familyId: FAMILY_ID,
+        family_id: FAMILY_ID,
         description: editName,
         comments: editDetails,
         status: task.completed ? 'הושלם' : 'בתהליך',

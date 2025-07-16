@@ -17,7 +17,7 @@ type TransformedTask = {
 export const tasksApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
     getTasks: builder.query<TransformedTask[], { meetingId: string }>({
-      query: ({ meetingId }) => `tasks/getTasks?meetingId=${meetingId}`,
+      query: ({ meetingId }) => `tasks/getTasks?meeting_id=${meetingId}`,
       transformResponse: (response: Task[]): TransformedTask[] =>
         response.map((item) => ({
           id: item.id,
@@ -39,37 +39,65 @@ export const tasksApi = baseApi.injectEndpoints({
         body: {
           ...body,
           status: 'בתהליך',
-          originalMeetingId: null,
-          completedAt: null,
+          original_meeting_id: null,
+          completed_at: null,
         },
       }),
     }),
 
-    updateTask: builder.mutation<void, {
-      id: string;
-      meeting_id: string;
-      familyId: string;
-      description: string;
-      comments?: string;
-      status: 'הושלם' | 'בתהליך' | 'pending';
-    }>({
-      query: ({ id, ...body }) => ({
-        url: `tasks/updateTask/${id}`,
-        method: 'PUT',
-        body: {
-          ...body,
-          originalMeetingId: null,
-          completedAt: null,
-        },
-      }),
-    }),
+//     updateTask: builder.mutation<void, {
+//       id: string;
+//       meeting_id: string;
+//       family_id: string;
+//       description: string;
+//       comments?: string;
+//       status: 'הושלם' | 'בתהליך';
+//     }>({
+//       query: ({ id, ...body }) => ({
+        
+//         url: `tasks/updateTask/${id}`,
+//         method: 'PUT',
+//         body: {
+//           ...body,
+//           original_meeting_id: null,
+//           completed_at: null,
+//         },
+//       }),
+//     }),
 
+updateTask: builder.mutation<void, {
+  id: string;
+  meeting_id: string;
+  family_id: string;
+  description: string;
+  comments?: string;
+  status: 'הושלם' | 'בתהליך';
+}>( {
+  query: ({ id, ...body }) => ({
+    url: `tasks/updateTask/${id}`, // ⬅️ תקין אם baseUrl הוא /api
+    method: 'put',
+    body: {
+      ...body,
+      original_meeting_id: null,
+      completed_at: null,
+    },
+  }),
+}),
+
+
+    // deleteTask: builder.mutation<void, { id: string }>({
+    //   query: ({ id }) => ({
+    //     url: `tasks/${id}`,
+    //     method: 'DELETE',
+    //   }),
+    // }),
     deleteTask: builder.mutation<void, { id: string }>({
-      query: ({ id }) => ({
-        url: `tasks/${id}`,
-        method: 'DELETE',
-      }),
-    }),
+  query: ({ id }) => ({
+    url: `tasks/deleteTask/${id}`, // מתאים לנתיב בשרת
+    method: 'DELETE',
+  }),
+}),
+
   }),
   overrideExisting: false,
 });
