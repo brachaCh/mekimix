@@ -71,6 +71,53 @@ export const createMeeting = async (meet: Meeting) => {
     data,
       };
 };
+
+export const getMeetingsForTomorrow = async () => {
+  const now = new Date();
+  const localNow = new Date(now.getTime() + (now.getTimezoneOffset() * 60000));
+  const dayOfWeek = localNow.getDay();
+  const targetDate = new Date(localNow);
+  if (dayOfWeek === 4) {
+    targetDate.setDate(localNow.getDate() + 3);
+  } else {
+    targetDate.setDate(localNow.getDate() + 1);
+  }
+
+  const startOfDay = new Date(targetDate);
+  startOfDay.setHours(0, 0, 0, 0);
+
+  const endOfDay = new Date(targetDate);
+  endOfDay.setHours(23, 59, 59, 999);
+
+  const startUTC = new Date(startOfDay.getTime() - (startOfDay.getTimezoneOffset() * 60000)).toISOString();
+  const endUTC = new Date(endOfDay.getTime() - (endOfDay.getTimezoneOffset() * 60000)).toISOString();
+  console.log("🔍 Checking meetings between:", startUTC, "and", endUTC);
+
+  const { data, error } = await supabase
+    .from("meetings")
+    .select("*")
+    .gte("date", startUTC)
+    .lte("date", endUTC);
+
+  if (error) {
+    throw new Error("Failed to fetch meetings for the next working day: " + error.message);
+  }
+  return data as Meeting[];
+};
+export const getMentorEmailById = async (mentorId: string): Promise<string | null> => {
+  const { data, error } = await supabase
+    .from('users')
+    .select('email')
+    .eq('id', mentorId)
+    .single();
+
+  if (error || !data) {
+    console.error("Error retrieving email for mentor:", error);
+    return null;
+  }
+  return data.email;
+};
+
 function mapMeetingToCamelCase(meeting: any): Meeting {
   return {
    id: meeting.id,
