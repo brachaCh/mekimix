@@ -4,12 +4,10 @@ import { he } from 'date-fns/locale';
 import { ChevronLeft, ChevronRight, CalendarClock } from 'lucide-react';
 import { useCalendar } from '../hook/useCalendar';
 import { useGetMeetingsByMonthQuery } from '../calendarAPI';
-import { selectMeetingsForMonth } from '../../../store/slices/calendarSlice';
 import DailyMeetingsSidebar from './DailyMeetingsSidebar';
 
 const mentorId = '170532c7-898e-43ca-b4c3-43f210a12353';
 const WEEKDAYS_HEBREW = ['א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ש'];
-const COLORS = ['#90cdf4', '#48bb78', '#63b3ed', '#38a169', '#bee3f8', '#9ae6b4'];
 
 const Calendar = () => {
   const {
@@ -23,7 +21,7 @@ const Calendar = () => {
   const [selectedMeetings, setSelectedMeetings] = useState<any[]>([]);
 
   const monthStr = format(currentDate, 'yyyy-MM');
-  const { data: monthMeetings = [], isLoading } = useGetMeetingsByMonthQuery({ mentorId, month: monthStr });
+  const { data: monthMeetings = [] } = useGetMeetingsByMonthQuery({ mentorId, month: monthStr });
 
   const handleDayClick = (date: Date) => {
     const meetingsForDay = monthMeetings.filter((meeting) =>
