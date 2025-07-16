@@ -5,7 +5,7 @@ const router = express.Router();
 
 router.get('/getTasks', getTasks);
 router.post('/createTask', createTask);
-router.patch('/updateTask/:id', updateTask);
+router.put('/updateTask/:id', updateTask);
 router.delete('/deleteTask/:id', deleteTask);
 
 export default router;
