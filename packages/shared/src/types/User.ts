@@ -11,6 +11,11 @@ export interface User extends BaseEntity{
   password_hash: string;
   role: UserRole;
   phone?: string;
+  address?: string | null;
+   notifications?: {
+    email: boolean;
+    inApp: boolean;
+  };
   active: boolean;
   last_login?: string | null;
   receive_emails?:boolean;

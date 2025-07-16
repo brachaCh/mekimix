@@ -22,3 +22,11 @@ export interface Family extends BaseEntity{
   notes?: string;
   budget_sheet_url?: string;
 }
+
+export interface BaseFamily {
+  id: string;
+  familyName: string;
+  status: string;
+  lastMeetingDate?: string;
+}
+

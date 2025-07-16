@@ -27,6 +27,3 @@ export interface Notification extends BaseEntity {
 }
 export type CreateNotificationDTO = Omit<Notification, '_id' | 'createdAt' | 'updatedAt'>;
 
-
-
-
