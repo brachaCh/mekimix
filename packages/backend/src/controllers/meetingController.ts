@@ -1,6 +1,5 @@
 import { Request, Response } from "express";
-import { Meeting } from "@mekimix/shared/src/types/Meeting";
-import { getMeetingsForFamily, getAllMeetings, updateMeetingAndFinancialData, getMeetingById,getMeetingWithFinancialData, deleteMeetingById, getMeetingsForTomorrow, createMeeting } from "../services/meetingService";
+import { getMeetingsForFamily,getAllMeetings,updateMeetingAndFinancialData,getMeetingById,getMeetingWithFinancialData,createMeeting,deleteMeetingById} from "../services/meetingService";
 
 export const createNewMeeting = async (req: Request, res: Response) => {
   try {
@@ -11,8 +10,6 @@ export const createNewMeeting = async (req: Request, res: Response) => {
     res.status(500).json({ success: false, error: error.message || "Failed to create meeting" });
   }
 };
-
-
 
 export const getPreviousMeetings = async (req: Request, res: Response) => {
   const familyId = req.query.familyId as string;
@@ -61,17 +58,6 @@ export const getMeetingByIdController = async (req: Request, res: Response) => {
   } catch (error) {
     console.error("Error retrieving meeting:", error);
     res.status(500).json({ success: false, error: "Failed to retrieve meeting" });
-  }
-};
-
-export const getMeetingsForTomorrowController = async (): Promise<Meeting[]> => {
-  try {
-    const meetings: Meeting[] = await getMeetingsForTomorrow();
-    console.log("meetings", meetings);
-    return meetings;
-  } catch (error) {
-    console.error("Failed to retrieve meetings for tomorrow:", error);
-    throw new Error("Could not get meetings for tomorrow");
   }
 };
 
@@ -134,24 +120,117 @@ export const updateMeetingController = async (req: Request, res: Response) => {
   }
 };
 
-export const deleteMeetingController = async (req: Request, res: Response) => {
-  const meetingId = req.params.id;
+export const createMeetingController = async (req: Request, res: Response) => {
+  const { meetingData, financialData } = req.body;
 
-  console.log("🔍 בקשת מחיקה התקבלה. מזהה פגישה:", meetingId);
+  console.log("📝 Creating meeting from form button:", { meetingData, financialData });
 
-  if (!meetingId) {
-    console.error("❌ מחיקה נכשלה: מזהה פגישה חסר");
-    return res.status(400).json({ success: false, error: "Missing meeting ID" });
+  if (!meetingData) {
+    return res.status(400).json({
+      success: false,
+      error: "Missing meetingData in request body."
+    });
+  }
+
+  const requiredFields = ['date', 'family_id', 'mentor_id'];
+  const missingFields = requiredFields.filter(field => !meetingData[field]);
+
+  if (missingFields.length > 0) {
+    return res.status(400).json({
+      success: false,
+      error: `Missing required fields: ${missingFields.join(', ')}`
+    });
+  }
+
+  const meetingDate = new Date(meetingData.date);
+  if (isNaN(meetingDate.getTime())) {
+    return res.status(400).json({
+      success: false,
+      error: "Invalid date format"
+    });
+  }
+
+  if (meetingData.meeting_number && meetingData.meeting_number <= 0) {
+    return res.status(400).json({
+      success: false,
+      error: "Meeting number must be positive"
+    });
   }
 
   try {
-    console.log("🛠️ מנסה למחוק פגישה עם מזהה:", meetingId);
-    await deleteMeetingById(meetingId);
-    console.log("✅ הפגישה נמחקה בהצלחה:", meetingId);
-    res.status(200).json({ success: true, message: "Meeting deleted successfully" });
+    console.log("🛠️ Processing meeting creation...");
+
+    const newMeeting = await createMeeting(meetingData, financialData);
+
+    if (!newMeeting) {
+      console.error("❌ Meeting creation failed");
+      return res.status(500).json({
+        success: false,
+        error: "Failed to create meeting due to an internal service error."
+      });
+    }
+
+    console.log("✅ Meeting created successfully:", newMeeting.id);
+
+    try {
+      const fullMeetingDetails = await getMeetingWithFinancialData(newMeeting.id);
+
+      return res.status(201).json({
+        success: true,
+        data: fullMeetingDetails || newMeeting,
+        message: "Meeting created successfully" // הודעה לכפתור
+      });
+    } catch (fetchError) {
+      console.warn("⚠️ Failed to fetch full details, returning basic meeting");
+      return res.status(201).json({
+        success: true,
+        data: newMeeting,
+        message: "Meeting created successfully"
+      });
+    }
+
+  } catch (error: any) {
+    console.error("❗ Error in createMeetingController:", error);
+
+    if (error.code === '23505') { 
+      return res.status(409).json({
+        success: false,
+        error: "פגישה עם הנתונים האלה כבר קיימת"
+      });
+    }
+
+    if (error.code === '23503') { 
+      return res.status(400).json({
+        success: false,
+        error: "מזהה משפחה או מנטור לא תקין"
+      });
+    }
+
+    return res.status(500).json({
+      success: false,
+      error: error.message || "שגיאה בלתי צפויה בעת יצירת הפגישה"
+    });
+  }
+};
+
+export const getLatestMeetingController = async (req: Request, res: Response) => {
+  try {
+    const meetings = await getAllMeetings();
+
+    const sortedMeetings = meetings.sort((a, b) =>
+      new Date(b.created_at || 0).getTime() - new Date(a.created_at || 0).getTime()
+    );
+
+    const latestMeeting = sortedMeetings[0];
+
+    if (latestMeeting) {
+      const fullMeeting = await getMeetingWithFinancialData(latestMeeting.id);
+      res.json({ success: true, data: fullMeeting });
+    } else {
+      res.json({ success: true, data: null, message: "No meetings found" });
+    }
   } catch (error) {
-    console.error("❗ שגיאה בעת ניסיון למחוק את הפגישה:", meetingId);
-    console.error("📋 פרטי שגיאה:", error);
-    res.status(500).json({ success: false, error: "Failed to delete meeting" });
+    console.error("Error getting latest meeting:", error);
+    res.status(500).json({ error: "Failed to retrieve latest meeting" });
   }
 };

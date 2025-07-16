@@ -3,9 +3,8 @@ import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 export const baseApi = createApi({
   reducerPath: 'api',
   baseQuery: fetchBaseQuery({
-    baseUrl: process.env.REACT_APP_API_URL,
-    credentials: 'include',
+    baseUrl: process.env.REACT_APP_API_URL || 'http://localhost:3001/api',
   }),
-  tagTypes: ['User', 'Family', 'Meeting','Mentor'], 
+  tagTypes: ['Family', 'Meeting', 'Task'],
   endpoints: () => ({}),
 });
