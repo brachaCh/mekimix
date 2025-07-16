@@ -7,6 +7,7 @@ import { useGetMeetingsByMonthQuery } from '../calendarAPI';
 import DailyMeetingsSidebar from './DailyMeetingsSidebar';
 
 const mentorId = '170532c7-898e-43ca-b4c3-43f210a12353';
+
 const WEEKDAYS_HEBREW = ['א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ש'];
 
 const Calendar = () => {
