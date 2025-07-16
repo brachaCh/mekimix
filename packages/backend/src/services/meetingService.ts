@@ -128,7 +128,6 @@ function mapMeetingToCamelCase(meeting: any): Meeting {
     location: meeting.location,
     attendees: meeting.attendees,
     financial_data_id: meeting.financial_data_id,
-    recommendations: meeting.recommendations,
     next_meeting_date: meeting.next_meeting_date,
     pdf_generated: meeting.pdf_generated,
     email_sent: meeting.email_sent,
@@ -202,7 +201,6 @@ export const updateMeetingAndFinancialData = async (
   return {
     meeting: {
       ...meeting,
-      recommendations: recommendations ?? meeting.recommendations,
     },
     financialData: updatedFinancialData,
   };
