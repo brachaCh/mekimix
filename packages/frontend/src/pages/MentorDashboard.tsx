@@ -4,6 +4,7 @@ import IncomeVsExpenses from '../charts/IncomeVsExpenses';
 import { Link } from 'react-router-dom';
 import { CardSimple } from '../components/UI/Card';
 import Button from '../components/UI/Button';
+import InactiveFamiliesList from '../features/families/InactiveFamiliesList';
 
 const chartData = [
   {
@@ -15,7 +16,11 @@ const chartData = [
     component: <IncomeVsExpenses />,
   },
 ];
-
+const mockFamilies = [
+  { id: '1', name: 'משפחת כהן', lastMeetingDate: '2025-06-01' },
+  { id: '2', name: 'משפחת לוי', lastMeetingDate: null },
+  { id: '3', name: 'משפחת ישראלי', lastMeetingDate: '2025-05-10' },
+];
 const MentorDashboard = () => {
   return (
     <div className="p-6 min-h-screen text-right font-sans bg-background text-text-main">
@@ -33,9 +38,12 @@ const MentorDashboard = () => {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8 text-center">
-        <CardSimple className="h-32 flex items-center justify-center text-lg font-medium">
-          משפחות שלא נפגשו בחודש האחרון
+        <CardSimple className="h-32 p-0 overflow-hidden rounded-lg">
+          <div className="w-full h-full">
+             <InactiveFamiliesList families={mockFamilies} />
+          </div>
         </CardSimple>
+
         <CardSimple className="h-32 flex items-center justify-center text-lg font-medium">
          מספר משימות פתוחות
         </CardSimple>

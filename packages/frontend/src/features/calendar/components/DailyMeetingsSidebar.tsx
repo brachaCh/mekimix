@@ -106,7 +106,7 @@ const DailyMeetingsSidebar: React.FC<Props> = ({
                 >
                   <div className="flex justify-between items-start mb-3">
                     <h4 className="font-semibold text-text-main text-lg">
-                      פגישה #{meeting.meetingNumber}
+                      פגישה #{meeting.meeting_number}
                     </h4>
                     <span className="bg-primary/10 text-primary px-3 py-1 rounded-full text-sm font-medium">
                       {format(new Date(meeting.date), "HH:mm")}
@@ -153,7 +153,7 @@ const DailyMeetingsSidebar: React.FC<Props> = ({
                         <input
                           type="number"
                           name="meetingNumber"
-                          value={formData.meetingNumber || ""}
+                          value={formData.meeting_number || ""}
                           onChange={handleInputChange}
                           className="w-full border p-1 rounded"
                         />
