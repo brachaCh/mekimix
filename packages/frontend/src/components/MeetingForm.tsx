@@ -1,15 +1,9 @@
-import React, { useCallback } from "react";
+
+import React, { useCallback, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import {
-  selectCurrentMeeting,
-  updateFinancialData,
-  setNewDate,
-  setNewMeetingNumber,
-  setNewLocation,
-  setNewAttendees,
-} from "../store/slices/meetingsSlice";
 import type { RootState, AppDispatch } from "../store";
 import type { FinancialData } from "../../../shared/src/types/FinancialData";
+
 const financialFieldKeys: (keyof FinancialData)[] = [
   "total_income",
   "total_expenses",
@@ -21,17 +15,25 @@ const financialFieldKeys: (keyof FinancialData)[] = [
   "short_term_savings",
   "long_term_savings",
 ];
+
 const MeetingForm: React.FC = () => {
   const dispatch = useDispatch<AppDispatch>();
-  const currentMeeting = useSelector(selectCurrentMeeting);
-  const {
-    newDate,
-    newMeetingNumber,
-    newLocation,
-    newAttendees,
-  } = useSelector((state: RootState) => state.currentMeeting);
-  const [attendeesInput, setAttendeesInput] = React.useState(newAttendees.join(", "));
-  const financialData: FinancialData = currentMeeting?.financialData || {
+
+  const [formData, setFormData] = useState({
+    newDate: '',
+    newMeetingNumber: 0,
+    newLocation: '',
+    newAttendees: [] as string[],
+    newFamilyId: '',
+    newMentorId: '',
+  });
+
+  const [attendeesInput, setAttendeesInput] = useState('');
+  const [saving, setSaving] = useState(false);
+  const [saveError, setSaveError] = useState<string | null>(null);
+  const [saveSuccess, setSaveSuccess] = useState(false);
+
+  const [financialData, setFinancialData] = useState<FinancialData>({
     id: "",
     total_income: 0,
     total_expenses: 0,
@@ -42,54 +44,159 @@ const MeetingForm: React.FC = () => {
     difference_after_repayment: 0,
     short_term_savings: 0,
     long_term_savings: 0,
-  };
+  });
+
   const handleFinancialChange = useCallback(
     (e: React.ChangeEvent<HTMLInputElement>) => {
       const { name, value } = e.target;
       const numericValue = Number(value);
       if (numericValue < 0) return;
+
       const updatedData: FinancialData = {
         ...financialData,
         [name]: numericValue,
       };
+
       updatedData.income_expense_difference =
         updatedData.total_income - updatedData.total_expenses;
       updatedData.difference_after_repayment =
         updatedData.income_expense_difference -
         updatedData.one_time_debt_repayment -
         updatedData.monthly_debt_repayment;
-      dispatch(updateFinancialData(updatedData));
+
+      setFinancialData(updatedData);
     },
-    [dispatch, financialData]
+    [financialData]
   );
+
   const handleBasicChange = (field: string, value: string | number) => {
-    switch (field) {
-      case "newDate":
-        dispatch(setNewDate(value as string));
-        break;
-      case "newMeetingNumber":
-        dispatch(setNewMeetingNumber(Number(value)));
-        break;
-    }
+
+    setFormData(prev => ({
+      ...prev,
+      [field]: value
+    }));
   };
+
+  const tryUpdateAttendees = (raw: string) => {
+    const updated = raw
+      .split(",")
+      .map((s) => s.trim())
+      .filter(Boolean);
+
+    setFormData(prev => ({
+      ...prev,
+      newAttendees: updated
+    }));
+  };
+
   const formatCurrency = (value: number) =>
     new Intl.NumberFormat("he-IL", {
       style: "currency",
       currency: "ILS",
       minimumFractionDigits: 0,
     }).format(value);
-  const tryUpdateAttendees = (raw: string) => {
-    const updated = raw
-      .split(",")
-      .map((s) => s.trim())
-      .filter(Boolean);
-    if (JSON.stringify(updated) !== JSON.stringify(newAttendees)) {
-      dispatch(setNewAttendees(updated));
+
+  const handleSaveMeeting = async () => {
+    setSaving(true);
+    setSaveError(null);
+    setSaveSuccess(false);
+
+    try {
+      if (!formData.newDate || !formData.newFamilyId || !formData.newMentorId) {
+        throw new Error('נא למלא את כל השדות הנדרשים: תאריך, מזהה משפחה ומזהה מנטור');
+      }
+
+      const meetingData = {
+        date: formData.newDate,
+        meeting_number: formData.newMeetingNumber || 1,
+        location: formData.newLocation,
+        attendees: formData.newAttendees,
+        family_id: formData.newFamilyId,
+        mentor_id: formData.newMentorId,
+      };
+
+      const financialDataToSend = {
+        ...financialData,
+        id: undefined,
+      };
+
+      const response = await fetch('http://localhost:3001/api/meetings/dashboard', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          meetingData,
+          financialData: financialDataToSend,
+        }),
+      });
+
+      const responseText = await response.text();
+      console.log('📄 Raw response:', responseText);
+
+      if (!response.ok) {
+        console.error('❌ Server error response:', responseText);
+
+        try {
+          const errorJson = JSON.parse(responseText);
+          const errorMessage = errorJson.error || errorJson.message || `Server error (${response.status})`;
+          throw new Error(errorMessage);
+        } catch (parseError) {
+          throw new Error(`Server error (${response.status}): ${responseText}`);
+        }
+      }
+
+      let result;
+      try {
+        result = JSON.parse(responseText);
+      } catch (parseError) {
+        console.error('❌ Failed to parse success response:', parseError);
+        throw new Error('תגובה לא תקינה מהשרת');
+      }
+
+      console.log('✅ Meeting saved successfully:', result);
+
+      setSaveSuccess(true);
+
+      setTimeout(() => {
+        setFormData({
+          newDate: '',
+          newMeetingNumber: 0,
+          newLocation: '',
+          newAttendees: [],
+          newFamilyId: '',
+          newMentorId: '',
+        });
+        setAttendeesInput('');
+        setFinancialData({
+          id: "",
+          total_income: 0,
+          total_expenses: 0,
+          current_debt_amount: 0,
+          income_expense_difference: 0,
+          one_time_debt_repayment: 0,
+          monthly_debt_repayment: 0,
+          difference_after_repayment: 0,
+          short_term_savings: 0,
+          long_term_savings: 0,
+        });
+        setSaveSuccess(false);
+      }, 2000);
+
+    } catch (error) {
+      console.error('❌ Error saving meeting:', error);
+      setSaveError(error instanceof Error ? error.message : 'שגיאה לא ידועה');
+    } finally {
+      setSaving(false);
     }
   };
+
+  const isFormValid = formData.newDate && formData.newFamilyId && formData.newMentorId;
+
   return (
     <div className="min-h-screen bg-background py-8 px-4">
       <div className="max-w-5xl mx-auto bg-secondary rounded-2xl shadow-card p-8 space-y-12">
+
         <section>
           <h2 className="text-3xl font-semibold text-text-main mb-6">
             נתונים על הפגישה:
@@ -97,27 +204,19 @@ const MeetingForm: React.FC = () => {
           <div className="grid md:grid-cols-2 gap-6">
             <input
               type="date"
-              value={newDate}
+              value={formData.newDate}
               onChange={(e) => handleBasicChange("newDate", e.target.value)}
               className="input"
               placeholder="תאריך פגישה"
+              required
             />
             <input
               type="number"
-              value={newMeetingNumber === 0 ? "" : newMeetingNumber}
-              onChange={(e) =>
-                handleBasicChange("newMeetingNumber", Number(e.target.value))
-              }
+              value={formData.newMeetingNumber === 0 ? "" : formData.newMeetingNumber.toString()}
+              onChange={(e) => handleBasicChange("newMeetingNumber", Number(e.target.value))}
               className="input"
               placeholder="מספר פגישה אוטומטי"
               min={1}
-            />
-            <input
-              type="text"
-              value={newLocation}
-              onChange={(e) => dispatch(setNewLocation(e.target.value))}
-              className="input"
-              placeholder="מקום הפגישה"
             />
             <input
               type="text"
@@ -133,12 +232,13 @@ const MeetingForm: React.FC = () => {
             />
           </div>
         </section>
+
         <section>
           <h2 className="text-3xl font-semibold text-text-main mb-6">
-              נתונים פיננסיים:
+            נתונים פיננסיים:
           </h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {financialFieldKeys.map((field) => (
+            {financialFieldKeys.map((field: keyof FinancialData) => (
               <div key={field}>
                 <label className="block text-sm font-medium text-gray-700 mb-1">
                   {translateField(field)}
@@ -155,6 +255,7 @@ const MeetingForm: React.FC = () => {
             ))}
           </div>
         </section>
+
         <section className="bg-blue-light rounded-xl p-6 shadow-inner">
           <h3 className="text-2xl font-semibold mb-4 text-text-main">סיכום פיננסי:</h3>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
@@ -182,8 +283,8 @@ const MeetingForm: React.FC = () => {
               <div className="text-sm text-gray-500">יתרה נטו</div>
               <div
                 className={`text-lg font-bold ${financialData.difference_after_repayment >= 0
-                    ? "text-success"
-                    : "text-danger"
+                  ? "text-success"
+                  : "text-danger"
                   }`}
               >
                 {formatCurrency(financialData.difference_after_repayment)}
@@ -191,10 +292,42 @@ const MeetingForm: React.FC = () => {
             </div>
           </div>
         </section>
+
+        {saveError && (
+          <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded">
+            ❌ {saveError}
+          </div>
+        )}
+
+        {saveSuccess && (
+          <div className="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded">
+            ✅ הפגישה נשמרה בהצלחה!
+          </div>
+        )}
+
+        <div className="flex justify-center">
+          <button
+            onClick={handleSaveMeeting}
+            disabled={!isFormValid || saving}
+            className={`px-8 py-3 rounded-lg font-semibold text-lg transition-all ${isFormValid && !saving
+              ? 'bg-primary text-white hover:bg-primary-dark shadow-lg hover:shadow-xl'
+              : 'bg-gray-300 text-gray-500 cursor-not-allowed'
+              }`}
+          >
+            {saving ? '💾 שומר...' : '💾 שמור פגישה'}
+          </button>
+        </div>
+
+        {!isFormValid && (
+          <div className="text-center text-gray-600 text-sm">
+            *נדרשים: תאריך פגישה
+          </div>
+        )}
       </div>
     </div>
   );
 };
+
 const translateField = (field: keyof FinancialData): string => {
   const map: Record<keyof FinancialData, string> = {
     id: "מזהה",
@@ -205,11 +338,15 @@ const translateField = (field: keyof FinancialData): string => {
     one_time_debt_repayment: "החזר חוב חד פעמי",
     monthly_debt_repayment: "החזר חוב חודשי",
     difference_after_repayment: "יתרה לאחר החזרת חובות",
-    short_term_savings: "חיסכון קצר מועד",
-    long_term_savings: "חיסכון ארוך מועד",
-    created_at:"",
-    updated_at:""
+    short_term_savings: "חסכון קצר טווח",
+    long_term_savings: "חסכון ארוך טווח",
+    created_at: "נוצר ב",
+    updated_at: "עודכן ב"
   };
   return map[field] || field;
-}
+};
+
 export default MeetingForm;
+
+
+
