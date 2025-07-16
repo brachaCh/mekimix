@@ -40,7 +40,6 @@ export const createMeeting = async (meet: Meeting) => {
     location: meet.location,
     attendees: meet.attendees,
     financial_data_id: meet.financial_data_id,
-    recommendations: meet.recommendations || null,
     next_meeting_date: meet.next_meeting_date || null,
     pdf_generated: meet.pdf_generated ?? false,
     email_sent: meet.email_sent ?? false,
@@ -165,16 +164,16 @@ export const updateMeetingAndFinancialData = async (
 
   const meeting = mapMeetingToCamelCase(rawMeeting);
 
-  if (recommendations !== undefined) {
-    const { error: updateMeetingError } = await supabase
-      .from("meetings")
-      .update({ recommendations })
-      .eq("id", meetingId);
+  // if (recommendations !== undefined) {
+  //   const { error: updateMeetingError } = await supabase
+  //     .from("meetings")
+  //     .update({ recommendations })
+  //     .eq("id", meetingId);
 
-    if (updateMeetingError) {
-      throw updateMeetingError;
-    }
-  }
+  //   if (updateMeetingError) {
+  //     throw updateMeetingError;
+  //   }
+  // }
 
   let updatedFinancialData = undefined;
   if (financialData && meeting.financial_data_id) {
