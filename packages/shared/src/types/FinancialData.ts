@@ -9,6 +9,4 @@ export interface FinancialData{
   difference_after_repayment: number;
   short_term_savings: number;
   long_term_savings: number;
-  // total_savings?:number;
-  // neto_balance?:number;
 }
