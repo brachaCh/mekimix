@@ -6,16 +6,6 @@ import { CardSimple } from '../components/UI/Card';
 import Button from '../components/UI/Button';
 import InactiveFamiliesList from '../features/families/InactiveFamiliesList';
 
-const chartData = [
-  {
-    title: 'חלוקת הוצאות משפחתיות',
-    component: <FamilySpendingPie />,
-  },
-  {
-    title: 'הכנסות מול הוצאות',
-    component: <IncomeVsExpenses />,
-  },
-];
 const mockFamilies = [
   { id: '1', name: 'משפחת כהן', lastMeetingDate: '2025-06-01' },
   { id: '2', name: 'משפחת לוי', lastMeetingDate: null },
