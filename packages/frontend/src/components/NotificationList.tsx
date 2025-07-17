@@ -16,11 +16,12 @@ import {
 import { NotificationItem } from "./NotificationItem";
 import Button from "./UI/Button";
 import { selectCurrentUser } from "../store/slices/authSlice";
-import { NotificationStatus,
+import {
+  NotificationStatus,
   RelatedEntityType,
   Notification,
   NotificationType,
- } from "@mekimix/shared/dist/types/Notification";
+} from "@mekimix/shared/dist/types/Notification";
 
 
 const NotificationList: React.FC = () => {
@@ -97,29 +98,36 @@ const NotificationList: React.FC = () => {
   };
 
   const handleUpdate = async () => {
-  if (!editingId) return;
-  try {
-    const updated = await updateNotification({
-      id: editingId,
-      updates: {
-        content: editContent,
-        date_time: new Date(editDateTime) ,
-      },
-    }).unwrap();
-    dispatch(updateNotificationInSlice(updated));
-    cancelEditing();
-  } catch (err) {
-    alert("שגיאה בעדכון התראה: " + JSON.stringify(err));
-  }
-};
+    if (!editingId) return;
+    try {
+      const updated = await updateNotification({
+        id: editingId,
+        updates: {
+          content: editContent,
+          date_time: new Date(editDateTime),
+        },
+      }).unwrap();
+      dispatch(updateNotificationInSlice(updated));
+      cancelEditing();
+    } catch (err) {
+      alert("שגיאה בעדכון התראה: " + JSON.stringify(err));
+    }
+  };
 
 
   const startEditing = (id: string, content: string, dateTime: string) => {
     const date = new Date(dateTime);
-  date.setMinutes(date.getMinutes() - date.getTimezoneOffset()); 
-  setEditingId(id);
-  setEditContent(content);
-  setEditDateTime(date.toISOString().slice(0, 16)); 
+    date.setMinutes(date.getMinutes() - date.getTimezoneOffset());
+    setEditingId(id);
+    setEditContent(content);
+    setEditDateTime(date.toISOString().slice(0, 16));
+  };
+
+
+  const notificationTypeLabels: Record<NotificationType, string> = {
+    [NotificationType.MEETING_REMINDER]: "תזכורת לפגישה",
+    [NotificationType.TASK_REMINDER]: "תזכורת למשימה",
+    [NotificationType.FAMILY_INACTIVE]: "משפחה לא פעילה",
   };
 
 
@@ -169,7 +177,7 @@ const NotificationList: React.FC = () => {
             >
               {Object.values(NotificationType).map((t) => (
                 <option key={t} value={t}>
-                  {t}
+                  {notificationTypeLabels[t]}
                 </option>
               ))}
             </select>
