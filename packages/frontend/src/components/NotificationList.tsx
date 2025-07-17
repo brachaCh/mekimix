@@ -15,27 +15,20 @@ import {
 } from "../store/slices/notificationsSlice";
 import { NotificationItem } from "./NotificationItem";
 import Button from "./UI/Button";
-// import { DetailedPeerCertificate } from "tls";
-import { NotificationStatus,
-   NotificationType, 
-   RelatedEntityType ,
-    Notification, 
-  } from "@mekimix/shared";
 import { selectCurrentUser } from "../store/slices/authSlice";
-
+import { NotificationStatus,
+  RelatedEntityType,
+  Notification,
+  NotificationType,
+ } from "@mekimix/shared/dist/types/Notification";
 
 
 const NotificationList: React.FC = () => {
   const dispatch = useDispatch();
   const notifications = useSelector(selectAllNotifications);
-  console.log('Notifications without id:', notifications.filter(n => !n.id));
-  
-  console.log("State.notifications?", useSelector((state: any) => state.notifications));
-
   const [addNotification] = useAddNotificationMutation();
   const [deleteNotification] = useDeleteNotificationMutation();
   const [updateNotification] = useUpdateNotificationMutation();
-
   const [isAddOpen, setIsAddOpen] = useState(false);
   const [newContent, setNewContent] = useState("");
   const [newType, setNewType] = useState<NotificationType>(NotificationType.MEETING_REMINDER);
@@ -44,14 +37,10 @@ const NotificationList: React.FC = () => {
   const [editContent, setEditContent] = useState("");
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
   const [deleteId, setDeleteId] = useState<string | null>(null);
-
   const currentUser = useSelector(selectCurrentUser);
   const userId = currentUser?.id;
   const { data: apiNotifications, isLoading, isError } = useGetNotificationsByUserIdQuery(userId!, { skip: !userId });
-  
-  console.log("userId:", userId);
-  console.log('Current User:', currentUser);
-  console.log("apiNotifications:", apiNotifications);
+  const [editDateTime, setEditDateTime] = useState("");
 
   useEffect(() => {
     if (apiNotifications) dispatch(setAllNotifications(apiNotifications));
@@ -70,24 +59,24 @@ const NotificationList: React.FC = () => {
   };
 
   const handleAdd = async () => {
-  if (!userId) return;
-  try {
-  const payload: Partial<Notification> = {
-  user_id: userId,
-  content: newContent,
-  type: newType,
-  date_time: new Date(newDateTime).toISOString() as unknown as Date, // ← זו השורה החשובה
-  status: NotificationStatus.UNREAD,
-  related_entity_id: "00000000-0000-0000-0000-000000000000",
-  related_entity_type: RelatedEntityType.TASK,
-};
-    const result = await addNotification(payload).unwrap();
-    dispatch(addNotificationToSlice(result));
-    resetForm();
-  } catch (err) {
-    alert("שגיאה בהוספת התראה: " + JSON.stringify(err));
-  }
-};
+    if (!userId) return;
+    try {
+      const payload: Partial<Notification> = {
+        user_id: userId,
+        content: newContent,
+        type: newType,
+        date_time: new Date(newDateTime).toISOString() as unknown as Date,
+        status: NotificationStatus.UNREAD,
+        related_entity_id: "00000000-0000-0000-0000-000000000000",
+        related_entity_type: RelatedEntityType.TASK,
+      };
+      const result = await addNotification(payload).unwrap();
+      dispatch(addNotificationToSlice(result));
+      resetForm();
+    } catch (err) {
+      alert("שגיאה בהוספת התראה: " + JSON.stringify(err));
+    }
+  };
 
   const confirmDelete = (id: string) => {
     setDeleteId(id);
@@ -108,23 +97,31 @@ const NotificationList: React.FC = () => {
   };
 
   const handleUpdate = async () => {
-    if (!editingId) return;
-    try {
-      const updated = await updateNotification({
-        id: editingId,
-        updates: { content: editContent },
-      }).unwrap();
-      dispatch(updateNotificationInSlice(updated));
-      cancelEditing();
-    } catch (err) {
-      alert("שגיאה בעדכון התראה: " + JSON.stringify(err));
-    }
+  if (!editingId) return;
+  try {
+    const updated = await updateNotification({
+      id: editingId,
+      updates: {
+        content: editContent,
+        date_time: new Date(editDateTime) ,
+      },
+    }).unwrap();
+    dispatch(updateNotificationInSlice(updated));
+    cancelEditing();
+  } catch (err) {
+    alert("שגיאה בעדכון התראה: " + JSON.stringify(err));
+  }
+};
+
+
+  const startEditing = (id: string, content: string, dateTime: string) => {
+    const date = new Date(dateTime);
+  date.setMinutes(date.getMinutes() - date.getTimezoneOffset()); 
+  setEditingId(id);
+  setEditContent(content);
+  setEditDateTime(date.toISOString().slice(0, 16)); 
   };
 
-  const startEditing = (id: string, content: string) => {
-    setEditingId(id);
-    setEditContent(content);
-  };
 
   const cancelEditing = () => {
     setEditingId(null);
@@ -135,7 +132,6 @@ const NotificationList: React.FC = () => {
   if (isLoading) return <div className="text-center py-4">טוען...</div>;
   if (isError) return <div className="text-center py-4">שגיאה בטעינה</div>;
 
- 
 
   return (
     <div className="max-w-2xl mx-auto p-4 bg-white/50 rounded-lg shadow" dir="rtl">
@@ -163,6 +159,7 @@ const NotificationList: React.FC = () => {
               className="w-full border rounded p-2"
             />
           </div>
+
           <div className="mb-3">
             <label className="block mb-1 font-semibold">סוג:</label>
             <select
@@ -177,6 +174,7 @@ const NotificationList: React.FC = () => {
               ))}
             </select>
           </div>
+
           <div className="mb-3">
             <label className="block mb-1 font-semibold">תאריך ושעה:</label>
             <input
@@ -186,6 +184,7 @@ const NotificationList: React.FC = () => {
               className="w-full border rounded p-2"
             />
           </div>
+
           <div className="flex gap-2">
             <Button onClick={handleAdd}>שמור</Button>
             <Button variant="outline" onClick={resetForm}>
@@ -210,6 +209,12 @@ const NotificationList: React.FC = () => {
                 }}
                 className="w-full border rounded p-2"
               />
+              <input
+                type="datetime-local"
+                value={editDateTime}
+                onChange={(e) => setEditDateTime(e.target.value)}
+                className="w-full border rounded p-2 mt-2"
+              />
               <div className="flex justify-end gap-2 mt-2">
                 <Button size="sm" onClick={handleUpdate}>
                   שמור
@@ -221,13 +226,13 @@ const NotificationList: React.FC = () => {
             </div>
           ) : (
             <NotificationItem
-               key={n.id}
+              key={n.id}
               id={n.id}
               content={n.content}
               date_time={new Date(n.date_time)}
               status={n.status}
               onDelete={() => confirmDelete(n.id)}
-              onUpdate={() => startEditing(n.id, n.content)}
+              onUpdate={() => startEditing(n.id, n.content, new Date(n.date_time).toISOString())}
             />
           )
         )}

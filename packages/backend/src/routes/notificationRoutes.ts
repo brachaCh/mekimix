@@ -15,7 +15,7 @@ router.get(
 
 router.post(
   '/',
-  validateRequest(['user_id', 'type', 'content', 'dateTime'], 'body'),
+  validateRequest(['user_id', 'type', 'content', 'date_time'], 'body'),
   createNotification
 );
 
