@@ -1,5 +1,3 @@
-import { MentorsTable } from "../components/MentorsTable";
-import React from "react";
 import Button from "../components/UI/Button";
 
 const AdminDashboard = () => {
@@ -66,5 +64,5 @@ const AdminDashboard = () => {
   );
 };
 
-export default AdminDashboard;
+export default AdminDashboard
 

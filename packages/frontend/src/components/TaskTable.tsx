@@ -1,16 +1,20 @@
-import React, { useEffect, useState } from 'react';
-import { useSelector } from 'react-redux';
-import { selectCurrentMeeting } from '../store/slices/meetingsSlice';
-import { useCreateTaskMutation, useDeleteTaskMutation, useGetTasksQuery, useUpdateTaskMutation } from '../api/taskApi';
 
 
-const FAMILY_ID = '3c51077d-7da4-444d-891e-49b1e3e7b767';
+import { useEffect, useState } from "react";
+import { selectCurrentMeeting, setMeeting } from "../store/slices/meetingsSlice";
+import { useSelector } from "react-redux";
+import { useCreateTaskMutation, useDeleteTaskMutation, useGetTasksQuery, useUpdateTaskMutation } from "../api/taskApi";
+import { skipToken } from "@reduxjs/toolkit/query";
 
 const TaskTable = () => {
   const currentMeeting = useSelector(selectCurrentMeeting);
-  const meetingId = currentMeeting?.id ?? '1367635a-7f5d-4b03-b11d-5613ccc2ee9b';
 
-  const { data: tasks = [], refetch } = useGetTasksQuery({ meetingId });
+  const meetingId = currentMeeting?.id ?? '';
+  const familyId = currentMeeting?.family_id ?? '';
+
+  const { data: tasks = [], refetch } = useGetTasksQuery(
+    meetingId ? { meetingId } : skipToken
+  );
 
   const [createTask] = useCreateTaskMutation();
   const [updateTask] = useUpdateTaskMutation();
@@ -22,13 +26,17 @@ const TaskTable = () => {
   const [editName, setEditName] = useState('');
   const [editDetails, setEditDetails] = useState('');
 
+  if (!currentMeeting) {
+    return <div className="text-center text-red-600">לא נטענה פגישה נוכחית.</div>;
+  }
+
   const handleAddTask = async () => {
     if (!taskName) return;
 
     try {
       await createTask({
         meeting_id: meetingId,
-        family_id: FAMILY_ID,
+        family_id: familyId,
         description: taskName,
         comments: taskDetails,
       }).unwrap();
@@ -37,7 +45,7 @@ const TaskTable = () => {
       setTaskDetails('');
       refetch();
     } catch (error) {
-      console.error(' שגיאה בהוספת משימה:', error);
+      console.error('שגיאה בהוספת משימה:', error);
     }
   };
 
@@ -49,7 +57,7 @@ const TaskTable = () => {
       await updateTask({
         id: task.id,
         meeting_id: meetingId,
-        family_id: FAMILY_ID,
+        family_id: familyId,
         description: task.name,
         comments: task.details,
         status: newStatus,
@@ -57,10 +65,12 @@ const TaskTable = () => {
 
       refetch();
     } catch (error) {
-      console.error(' שגיאה בעדכון משימה:', error);
+      console.error('שגיאה בעדכון משימה:', error);
     }
   };
 
+
+  
   const handleDeleteTask = async (index: number) => {
     const task = tasks[index];
 
@@ -68,7 +78,7 @@ const TaskTable = () => {
       await deleteTask({ id: task.id }).unwrap();
       refetch();
     } catch (error) {
-      console.error(' שגיאה במחיקת משימה:', error);
+      console.error('שגיאה במחיקת משימה:', error);
     }
   };
 
@@ -91,7 +101,7 @@ const TaskTable = () => {
       await updateTask({
         id: task.id,
         meeting_id: meetingId,
-        family_id: FAMILY_ID,
+        family_id: familyId,
         description: editName,
         comments: editDetails,
         status: task.completed ? 'הושלם' : 'בתהליך',
@@ -100,7 +110,7 @@ const TaskTable = () => {
       cancelEditing();
       refetch();
     } catch (error) {
-      console.error(' שגיאה בשמירת עריכה:', error);
+      console.error('שגיאה בשמירת עריכה:', error);
     }
   };
 
@@ -251,3 +261,4 @@ const TaskTable = () => {
 };
 
 export default TaskTable;
+
