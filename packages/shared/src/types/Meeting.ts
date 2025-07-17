@@ -16,9 +16,4 @@ export interface Meeting {
 }
 
 
-export interface MeetingFormValues {
-  family: string;
-  date: string;
-  location: string;
-  attendees: string; 
-}
+
