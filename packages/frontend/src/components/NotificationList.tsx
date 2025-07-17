@@ -20,7 +20,7 @@ import { NotificationStatus,
    NotificationType, 
    RelatedEntityType ,
     Notification, 
-  } from "@mekimix/shared/dist/types/Notification";
+  } from "@mekimix/shared";
 import { selectCurrentUser } from "../store/slices/authSlice";
 
 
@@ -28,6 +28,9 @@ import { selectCurrentUser } from "../store/slices/authSlice";
 const NotificationList: React.FC = () => {
   const dispatch = useDispatch();
   const notifications = useSelector(selectAllNotifications);
+  console.log('Notifications without id:', notifications.filter(n => !n.id));
+  
+  console.log("State.notifications?", useSelector((state: any) => state.notifications));
 
   const [addNotification] = useAddNotificationMutation();
   const [deleteNotification] = useDeleteNotificationMutation();
@@ -45,6 +48,10 @@ const NotificationList: React.FC = () => {
   const currentUser = useSelector(selectCurrentUser);
   const userId = currentUser?.id;
   const { data: apiNotifications, isLoading, isError } = useGetNotificationsByUserIdQuery(userId!, { skip: !userId });
+  
+  console.log("userId:", userId);
+  console.log('Current User:', currentUser);
+  console.log("apiNotifications:", apiNotifications);
 
   useEffect(() => {
     if (apiNotifications) dispatch(setAllNotifications(apiNotifications));
@@ -128,6 +135,8 @@ const NotificationList: React.FC = () => {
   if (isLoading) return <div className="text-center py-4">טוען...</div>;
   if (isError) return <div className="text-center py-4">שגיאה בטעינה</div>;
 
+ 
+
   return (
     <div className="max-w-2xl mx-auto p-4 bg-white/50 rounded-lg shadow" dir="rtl">
       <h2 className="text-2xl font-bold mb-4 text-center">תזכורות</h2>
@@ -189,8 +198,8 @@ const NotificationList: React.FC = () => {
       <div className="space-y-4">
         {notifications.length === 0 && <div className="text-center text-gray-500">אין תזכורות להצגה</div>}
         {notifications.map((n) =>
-          editingId === n._id ? (
-            <div key={n._id} className="p-4 border rounded bg-gray-50">
+          editingId === n.id ? (
+            <div key={n.id} className="p-4 border rounded bg-gray-50">
               <input
                 type="text"
                 value={editContent}
@@ -212,13 +221,13 @@ const NotificationList: React.FC = () => {
             </div>
           ) : (
             <NotificationItem
-               key={n._id ?? Math.random().toString()}
-              id={n._id}
+               key={n.id}
+              id={n.id}
               content={n.content}
               date_time={new Date(n.date_time)}
               status={n.status}
-              onDelete={() => confirmDelete(n._id)}
-              onUpdate={() => startEditing(n._id, n.content)}
+              onDelete={() => confirmDelete(n.id)}
+              onUpdate={() => startEditing(n.id, n.content)}
             />
           )
         )}

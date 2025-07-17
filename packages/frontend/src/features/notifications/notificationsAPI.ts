@@ -10,7 +10,7 @@ export const notificationApi = createApi({
   tagTypes: ['Notification'],
   endpoints: (builder) => ({
     getNotificationsByUserId: builder.query<Notification[], string>({
-      query: (userId) => `/?userId=${userId}`,
+      query: (userId) => `/?user_id=${userId}`,
     }),
 
     addNotification: builder.mutation<Notification, Partial<Notification>>({

@@ -9,13 +9,13 @@ router.use(authMiddleware);
 
 router.get(
   '/',
-  validateRequest(['userId'], 'query'),
+  validateRequest(['user_id'], 'query'),
   getNotifications
 );
 
 router.post(
   '/',
-  validateRequest(['userId', 'type', 'content', 'dateTime'], 'body'),
+  validateRequest(['user_id', 'type', 'content', 'dateTime'], 'body'),
   createNotification
 );
 
