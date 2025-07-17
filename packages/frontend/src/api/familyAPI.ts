@@ -1,13 +1,25 @@
 import { baseApi } from '../app/baseApi';
-import { Family } from '../../../shared/src/types/Family';
+import { Family } from "@mekimix/shared/dist/types/Family";
 
-export const familiesApi = baseApi.injectEndpoints({
+export const familyAPI = baseApi.injectEndpoints({
   endpoints: (builder) => ({
     getFamilyById: builder.query<Family, string>({
       query: (id) => `/families/${id}`,
       providesTags: ['Family'],
     }),
+     updateFamilyStatus: builder.mutation<void, { id: string; status: string }>({
+      query: ({ id, status }) => ({
+        url: `/families/${id}/status`,
+        method: "PATCH",
+        body: { status },
+      }),
+      invalidatesTags: ["Family"],
+    }),
+     getAllFamilies: builder.query<any[], void>({
+      query: () => "/families",
+      providesTags: ["Family"],
+    }),
   }),
 });
 
-export const { useGetFamilyByIdQuery } = familiesApi;
+export const { useGetFamilyByIdQuery,useUpdateFamilyStatusMutation ,useGetAllFamiliesQuery } = familyAPI;

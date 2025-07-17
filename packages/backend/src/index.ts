@@ -13,6 +13,7 @@ import meetingRoutes from "./routes/meetingRoutes";
 import authRoutes from './routes/authRoutes';
 import admindashboardRoutes from './routes/admindashboardRoutes';
 import cookieParser from 'cookie-parser';
+import familyRoutes from './routes/familyRoutes';
 
 const app = express();
 const PORT = process.env.PORT;
@@ -33,6 +34,9 @@ app.use('/api/notifications', notificationsRoutes);
 app.use('/api/meetings', meetingRoutes);
 app.use('/api/auth' ,authRoutes);
 app.use('/api/dashboard',admindashboardRoutes);
+app.use('/api/families' ,familyRoutes);
+
+
 app.listen(PORT, async () => {
   console.log(`🚀 Server running on port ${PORT}`);
   console.log(`📝 Environment: ${process.env.NODE_ENV || 'development'}`);
