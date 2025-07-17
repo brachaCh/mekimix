@@ -1,6 +1,6 @@
 import { Request, Response } from "express";
-import { getMeetingsForFamily,getAllMeetings,updateMeetingAndFinancialData,getMeetingById,getMeetingWithFinancialData,createMeeting,deleteMeetingById} from "../services/meetingService";
-
+import { getMeetingsForFamily,getAllMeetings,updateMeetingAndFinancialData,getMeetingById,getMeetingWithFinancialData,createMeeting,deleteMeetingById, getMeetingsForTomorrow} from "../services/meetingService";
+import { Meeting } from "@mekimix/shared/src/types/Meeting";
 export const createNewMeeting = async (req: Request, res: Response) => {
   try {
     const newMeeting = await createMeeting(req.body);
@@ -254,3 +254,15 @@ try {
     res.status(500).json({ success: false, error: "Failed to delete meeting" });
 }
 };
+
+export const getMeetingsForTomorrowController = async (): Promise<Meeting[]> => {
+  try {
+    const meetings: Meeting[] = await getMeetingsForTomorrow();
+    console.log("meetings", meetings);
+    return meetings;
+  } catch (error) {
+    console.error("Failed to retrieve meetings for tomorrow:", error);
+    throw new Error("Could not get meetings for tomorrow");
+  }
+};
+

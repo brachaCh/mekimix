@@ -1,22 +1,27 @@
-import { useQuery } from '@tanstack/react-query';
-import axios from 'axios';
+import { baseApi } from '../../app/baseApi';
+import type { Meeting } from '../../../../shared/src/types/Meeting';
 
-const api = axios.create({
-    baseURL: process.env.REACT_APP_API_URL || 'http://localhost:3001/api',
-});
-
-export const usePreviousMeetings = (familyId: string) => {
-    return useQuery({
-        queryKey: ["previousMeetings", familyId],
-        queryFn: async () => {
-            const response = await api.get("/meetings", {
+export const previousMeetingsApi = baseApi.injectEndpoints({
+    endpoints: (builder) => ({
+        getPreviousMeetings: builder.query<Meeting[], { familyId: string; sort?: string }>({
+            query: ({ familyId, sort = "dateDesc" }) => ({
+                url: '/meetings',
                 params: {
                     familyId,
-                    sort: "dateDesc",
+                    sort,
                 },
-            });
-            return response.data.data;
-        },
-        enabled: !!familyId,
-    });
+            }),
+            providesTags: ['Meeting'],
+        }),
+    }),
+    overrideExisting: false,
+});
+
+export const { useGetPreviousMeetingsQuery } = previousMeetingsApi;
+
+export const usePreviousMeetings = (familyId: string) => {
+    return useGetPreviousMeetingsQuery(
+        { familyId, sort: "dateDesc" },
+        { skip: !familyId }
+    );
 };

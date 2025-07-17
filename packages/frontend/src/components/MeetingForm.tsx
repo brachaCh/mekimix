@@ -1,5 +1,6 @@
 import React, { useCallback, useState } from "react";
 import type { FinancialData } from "../../../shared/src/types/FinancialData";
+import { useCreateMeetingMutation } from "../api/MeetingsApi";
 
 const financialFieldKeys: (keyof FinancialData)[] = [
   "total_income",
@@ -14,6 +15,7 @@ const financialFieldKeys: (keyof FinancialData)[] = [
 ];
 
 const MeetingForm: React.FC = () => {
+  const [createMeeting, { isLoading: saving, error: saveError }] = useCreateMeetingMutation();
 
   const [formData, setFormData] = useState({
     newDate: '',
@@ -25,8 +27,6 @@ const MeetingForm: React.FC = () => {
   });
 
   const [attendeesInput, setAttendeesInput] = useState('');
-  const [saving, setSaving] = useState(false);
-  const [saveError, setSaveError] = useState<string | null>(null);
   const [saveSuccess, setSaveSuccess] = useState(false);
 
   const [financialData, setFinancialData] = useState<FinancialData>({
@@ -66,7 +66,6 @@ const MeetingForm: React.FC = () => {
   );
 
   const handleBasicChange = (field: string, value: string | number) => {
-
     setFormData(prev => ({
       ...prev,
       [field]: value
@@ -93,8 +92,6 @@ const MeetingForm: React.FC = () => {
     }).format(value);
 
   const handleSaveMeeting = async () => {
-    setSaving(true);
-    setSaveError(null);
     setSaveSuccess(false);
 
     try {
@@ -116,42 +113,12 @@ const MeetingForm: React.FC = () => {
         id: undefined,
       };
 
-      const response = await fetch('http://localhost:3001/api/meetings/dashboard', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          meetingData,
-          financialData: financialDataToSend,
-        }),
-      });
+      await createMeeting({
+        meetingData,
+        financialData: financialDataToSend,
+      }).unwrap();
 
-      const responseText = await response.text();
-      console.log('📄 Raw response:', responseText);
-
-      if (!response.ok) {
-        console.error('❌ Server error response:', responseText);
-
-        try {
-          const errorJson = JSON.parse(responseText);
-          const errorMessage = errorJson.error || errorJson.message || `Server error (${response.status})`;
-          throw new Error(errorMessage);
-        } catch (parseError) {
-          throw new Error(`Server error (${response.status}): ${responseText}`);
-        }
-      }
-
-      let result;
-      try {
-        result = JSON.parse(responseText);
-      } catch (parseError) {
-        console.error('❌ Failed to parse success response:', parseError);
-        throw new Error('תגובה לא תקינה מהשרת');
-      }
-
-      console.log('✅ Meeting saved successfully:', result);
-
+      console.log('✅ Meeting saved successfully');
       setSaveSuccess(true);
 
       setTimeout(() => {
@@ -181,13 +148,17 @@ const MeetingForm: React.FC = () => {
 
     } catch (error) {
       console.error('❌ Error saving meeting:', error);
-      setSaveError(error instanceof Error ? error.message : 'שגיאה לא ידועה');
-    } finally {
-      setSaving(false);
     }
   };
 
-  const isFormValid = formData.newDate && formData.newFamilyId && formData.newMentorId;
+  const isFormValid = !!(formData.newDate && formData.newFamilyId && formData.newMentorId);
+
+  console.log('🔍 Form validation debug:', {
+    newDate: formData.newDate,
+    newFamilyId: formData.newFamilyId,
+    newMentorId: formData.newMentorId,
+    isFormValid
+  });
 
   return (
     <div className="min-h-screen bg-background py-8 px-4">
@@ -225,6 +196,21 @@ const MeetingForm: React.FC = () => {
               onBlur={() => tryUpdateAttendees(attendeesInput)}
               className="input"
               placeholder="משתתפים (מופרדים בפסיקים)"
+            />
+
+            <input
+              type="text"
+              value={formData.newFamilyId}
+              onChange={(e) => handleBasicChange("newFamilyId", e.target.value)}
+              className="input"
+              placeholder="מזהה משפחה (זמני לבדיקה)"
+            />
+            <input
+              type="text"
+              value={formData.newMentorId}
+              onChange={(e) => handleBasicChange("newMentorId", e.target.value)}
+              className="input"
+              placeholder="מזהה מנטור (זמני לבדיקה)"
             />
           </div>
         </section>
@@ -291,7 +277,7 @@ const MeetingForm: React.FC = () => {
 
         {saveError && (
           <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded">
-            ❌ {saveError}
+            ❌ {saveError.toString()}
           </div>
         )}
 
@@ -300,6 +286,14 @@ const MeetingForm: React.FC = () => {
             ✅ הפגישה נשמרה בהצלחה!
           </div>
         )}
+
+        <div className="bg-gray-100 p-4 rounded text-sm">
+          <strong>Debug Info:</strong><br />
+          תאריך: "{formData.newDate}" |
+          משפחה: "{formData.newFamilyId}" |
+          מנטור: "{formData.newMentorId}" |
+          תקין: {isFormValid ? "כן" : "לא"}
+        </div>
 
         <div className="flex justify-center">
           <button
@@ -316,7 +310,7 @@ const MeetingForm: React.FC = () => {
 
         {!isFormValid && (
           <div className="text-center text-gray-600 text-sm">
-            *נדרשים: תאריך פגישה
+            *נדרשים: תאריך פגישה, מזהה משפחה, מזהה מנטור
           </div>
         )}
       </div>
