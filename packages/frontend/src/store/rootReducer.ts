@@ -6,19 +6,21 @@ import calendarReducer from './slices/calendarSlice';
 import authReducer from '../store/slices/authSlice';
 import { baseApi } from '../app/baseApi';
 import { calendarApi } from '../features/calendar/calendarAPI';
+import { notificationApi } from '../features/notifications/notificationsAPI';
+import notificationsReducer from './slices/notificationsSlice';
 
-console.log('🔍 meetingsReducer imported:', meetingsReducer);
+console.log(':mag: meetingsReducer imported:', meetingsReducer);
 
 const rootReducer = combineReducers({
   [baseApi.reducerPath]: baseApi.reducer,
   [calendarApi.reducerPath]: calendarApi.reducer,
+  [notificationApi.reducerPath]: notificationApi.reducer,
   calendarFilters: calendarFiltersReducer,
   dashboard: dashboardSliceReducer,
   meetings: meetingsReducer,
   calendar: calendarReducer,
   auth: authReducer,
+  notifications: notificationsReducer, 
 });
-
-console.log('🔍 rootReducer created with keys:', Object.keys(rootReducer));
-
+console.log(':mag: rootReducer created with keys:', Object.keys(rootReducer));
 export default rootReducer;
