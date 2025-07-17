@@ -1,5 +1,5 @@
 
-import { createSlice, PayloadAction, createSelector, createAsyncThunk } from "@reduxjs/toolkit";
+import { createSlice, PayloadAction, createAsyncThunk } from "@reduxjs/toolkit";
 import type { Meeting } from "../../../../shared/src/types/Meeting";
 import type { FinancialData } from "../../../../shared/src/types/FinancialData";
 
