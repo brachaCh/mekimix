@@ -6,7 +6,7 @@ import FamilyDashboard from '../pages/FamilyDashboard';
 const App = () => {
   return (
     <BrowserRouter>
-    <FamilyDashboard/>
+      <Router />
     </BrowserRouter>
   );
 };
