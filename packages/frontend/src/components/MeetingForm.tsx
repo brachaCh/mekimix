@@ -1,6 +1,8 @@
 import React, { useCallback, useState } from "react";
 import type { FinancialData } from "../../../shared/src/types/FinancialData";
 import { useCreateMeetingMutation } from "../api/MeetingsApi";
+import PopupModal from "./PopupModal";
+import TaskTable from "./TaskTable";
 
 const financialFieldKeys: (keyof FinancialData)[] = [
   "total_income",
@@ -17,6 +19,7 @@ const financialFieldKeys: (keyof FinancialData)[] = [
 const MeetingForm: React.FC = () => {
   const [createMeeting, { isLoading: saving, error: saveError }] = useCreateMeetingMutation();
 
+const [showPopup, setShowPopup] = useState(false);
   const [formData, setFormData] = useState({
     newDate: '',
     newMeetingNumber: 0,
@@ -41,6 +44,7 @@ const MeetingForm: React.FC = () => {
     short_term_savings: 0,
     long_term_savings: 0,
   });
+
 
   const handleFinancialChange = useCallback(
     (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -313,6 +317,20 @@ const MeetingForm: React.FC = () => {
             *נדרשים: תאריך פגישה, מזהה משפחה, מזהה מנטור
           </div>
         )}
+        {showPopup && (
+  <PopupModal onClose={() => setShowPopup(false)}>
+    <TaskTable />
+  </PopupModal>
+)}
+
+<div className="flex justify-center">
+  <button
+    onClick={() => setShowPopup(true)}
+    className="px-4 py-2 bg-secondary hover:bg-secondary-dark rounded-lg text-text-main font-semibold"
+  >
+    לניהול והוספת משימות
+  </button>
+</div>
       </div>
     </div>
   );
