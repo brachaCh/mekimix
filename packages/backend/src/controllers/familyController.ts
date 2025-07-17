@@ -1,10 +1,7 @@
 import { Request, Response } from 'express';
 import { supabase } from '../services/supabaseClient';
-<<<<<<< HEAD
 import { AuthenticatedRequest } from '../middlewares/authMiddleware';
-=======
 import { format, subMonths, startOfMonth } from 'date-fns';
->>>>>>> f2b97a2b44a56e17d77a2aaa4342548cc7eb6b1b
 
 export const getFamilyProfile = async (req: Request, res: Response) => {
   try {
@@ -33,22 +30,15 @@ export const getFamilyProfile = async (req: Request, res: Response) => {
   }
 };
 
-<<<<<<< HEAD
 export const updateFamily = async (req: AuthenticatedRequest, res: Response) => {
   try {
     const familyId = req.params.id;
     const { name, phone, email, region, maritalStatus, numberOfChildren } = req.body;
-=======
-export const getFinancialSummary = async (req: Request, res: Response) => {
-  try {
-    const familyId = req.params.id;
->>>>>>> f2b97a2b44a56e17d77a2aaa4342548cc7eb6b1b
 
     if (!familyId) {
       return res.status(400).json({ message: 'Family ID is required' });
     }
 
-<<<<<<< HEAD
     const { data, error } = await supabase
       .from('families')
       .update({
@@ -95,7 +85,21 @@ export const deleteFamily = async (req: AuthenticatedRequest, res: Response) => 
     }
 
     return res.json({ message: 'Family deleted successfully' });
-=======
+
+  } catch (error) {
+    console.error(error);
+    return res.status(500).json({ message: 'Server error' });
+  }
+};
+
+export const getFinancialSummary = async (req: Request, res: Response) => {
+  try {
+    const familyId = req.params.id;
+
+    if (!familyId) {
+      return res.status(400).json({ message: 'Family ID is required' });
+    }
+
     const twelveMonthsAgo = subMonths(new Date(), 11);
     const startDate = startOfMonth(twelveMonthsAgo).toISOString();
 
@@ -122,7 +126,6 @@ export const deleteFamily = async (req: AuthenticatedRequest, res: Response) => 
       familyId,
       summary,
     });
->>>>>>> f2b97a2b44a56e17d77a2aaa4342548cc7eb6b1b
 
   } catch (error) {
     console.error(error);
