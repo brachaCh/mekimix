@@ -2,7 +2,9 @@ import { z } from "zod";
 
 export const newMeetingSchema = z.object({
   family: z.string().min(1, "חובה לכתוב שם משפחה"),
-  date: z.string().refine(
+  date: z.string()
+   .min(1, "חובה לבחור תאריך") 
+   .refine(
     (val) => {
       const selectedDate = new Date(val);
       const now = new Date();
@@ -13,9 +15,6 @@ export const newMeetingSchema = z.object({
   ),
   location: z.string().min(1, "יש להזין מיקום"),
   attendees:z.string().min(1,"חובה לכתוב לפחות משתתף אחד"),
-  //  attendees: z.array(z.string().min(1, "שם משתתף לא יכול להיות ריק"))
-  //   .min(1, "חובה לכתוב לפחות משתתף אחד"),
-  // });
 });
 
 export type MeetingFormValues = z.infer<typeof newMeetingSchema>;

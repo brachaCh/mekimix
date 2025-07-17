@@ -3,11 +3,11 @@ import { Routes, Route, Navigate } from 'react-router-dom';
 import IncomeVsExpenses from '../charts/IncomeVsExpenses';
 import MeetingsPage from '../pages/MeetingsPage';
 import UserProfile from '../pages/UserProfile';
-import Calendar from '../features/calendar/components/Calendar';
 import MentorDashboard from '../pages/MentorDashboard';
 import AdminDashboard from '../pages/AdminDashboard';
 import MeetingHistoryPage from '../pages/MeetingHistoryPage';
 import Login from '../pages/Login';
+import Dashboard from '../features/calendar/pages/Dashboard';
 
 const Router = () => {
   return (
@@ -15,7 +15,7 @@ const Router = () => {
       <Route path="/" element={<Navigate to="/login" />} />
       <Route path='/login' element={<Login/>}/>
       <Route path="/profile/:id" element={<UserProfile />} /> 
-      <Route path="/calendar" element={<Calendar />} /> 
+      <Route path="/calendar" element={<Dashboard />} /> 
       <Route path="/admin-dashboard" element={<AdminDashboard />} />
       <Route path="/mentor-dashboard" element={<MentorDashboard />} />
       <Route path="*" element={<Navigate to="/login" />} />

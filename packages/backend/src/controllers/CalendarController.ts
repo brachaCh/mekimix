@@ -77,7 +77,7 @@ export const getMeetingsByMonth = async (req: Request, res: Response) => {
 
 
 export const createMeeting = async (req: Request, res: Response) => {
-  const { date, location } = req.body;
+  const { date, location,attendees } = req.body;
 
   try {
     // מוצא את המספר הגדול ביותר של meeting_number קיים
@@ -99,7 +99,7 @@ export const createMeeting = async (req: Request, res: Response) => {
     // מכניס את הפגישה החדשה עם meeting_number החדש
     const { data, error } = await supabase
       .from('meetings')
-      .insert([{ date, location, meeting_number: newMeetingNumber }])
+      .insert([{ date, location, meeting_number: newMeetingNumber,attendees }])
       .select();
 
     if (error) {
