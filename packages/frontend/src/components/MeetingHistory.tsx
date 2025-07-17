@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { usePreviousMeetings } from "../features/meetings/hooks/usePreviousMeetings";
 import type { Meeting } from "../../../shared/src/types/Meeting";
@@ -9,43 +9,46 @@ interface MeetingHistoryProps {
 
 const MeetingHistory: React.FC<MeetingHistoryProps> = ({ familyId }) => {
   const navigate = useNavigate();
-  const { data, isLoading, isError } = usePreviousMeetings(familyId);
+  const [inputDate, setInputDate] = useState("");
+  const [filterDate, setFilterDate] = useState<string | undefined>(undefined);
+
+  useEffect(() => {
+    if (inputDate.length === 10) {
+      const handler = setTimeout(() => {
+        setFilterDate(inputDate);
+      }, 500);
+      return () => clearTimeout(handler);
+    } else {
+      setFilterDate(undefined);
+    }
+  }, [inputDate]);
+
+  const { data, isLoading, isError } = usePreviousMeetings(familyId, filterDate);
   const meetings = (data ?? []) as Meeting[];
-  const [searchDate, setSearchDate] = useState<string>("");
-
-  const filteredMeetings = searchDate
-    ? meetings.filter((m) =>
-        new Date(m.date).toISOString().slice(0, 10).startsWith(searchDate)
-      )
-    : meetings;
-
-  if (isLoading) {
-    return <p className="text-center text-blue-500 mt-4">טוען פגישות...</p>;
-  }
-  if (isError) {
-    return <p className="text-center text-red-500 mt-4">שגיאה בטעינת הפגישות.</p>;
-  }
-
-  const handleEditMeeting = (meetingId: string) => {
-    navigate(`/edit-meeting/${meetingId}`);
-  };
-
-  const shouldShowNoResults = searchDate && filteredMeetings.length === 0;
+  const shouldShowNoResults = filterDate !== undefined && meetings.length === 0;
+  const shouldShowIncompleteDateMessage = inputDate.length > 0 && inputDate.length < 10;
 
   return (
     <div className="overflow-x-auto mt-6">
       <h2 className="text-xl font-bold mb-4 text-right">היסטוריית פגישות</h2>
-      <input
-        type="date"
-        value={searchDate}
-        onChange={(e) => setSearchDate(e.target.value)}
-        className="w-full max-w-xs rounded-xl px-4 py-2 mb-4 
-             bg-white text-text-main text-base font-sans 
-             border border-border shadow-sm 
-             focus:outline-none focus:ring-2 focus:ring-primary"
-      />
+      <div className="flex gap-4 items-center mb-4">
+        <input
+          type="date"
+          value={inputDate}
+          onChange={(e) => setInputDate(e.target.value)}
+          className="rounded-xl px-4 py-2 bg-white text-text-main text-base font-sans border border-border shadow-sm focus:outline-none focus:ring-2 focus:ring-primary"
+        />
+      </div>
 
-      {shouldShowNoResults ? (
+      {shouldShowIncompleteDateMessage && (
+        <p className="text-center text-gray-500 mt-2">אנא השלם את התאריך</p>
+      )}
+
+      {isLoading ? (
+        <p className="text-center text-blue-500 mt-4">טוען פגישות...</p>
+      ) : isError ? (
+        <p className="text-center text-red-500 mt-4">שגיאה בטעינת הפגישות.</p>
+      ) : shouldShowNoResults ? (
         <p className="text-center text-gray-500 mt-4">לא נמצאו פגישות בתאריך הזה.</p>
       ) : (
         <table className="min-w-full bg-white border border-gray-300 rounded-md shadow">
@@ -58,15 +61,18 @@ const MeetingHistory: React.FC<MeetingHistoryProps> = ({ familyId }) => {
             </tr>
           </thead>
           <tbody>
-            {filteredMeetings.length === 0 ? (
+            {meetings.length === 0 ? (
               <tr>
                 <td colSpan={4} className="text-center py-4 text-gray-500">
                   לא נמצאו פגישות קודמות.
                 </td>
               </tr>
             ) : (
-              filteredMeetings.map((meeting) => (
-                <tr key={meeting.id} className="border-t hover:bg-gray-50 transition">
+              meetings.map((meeting) => (
+                <tr
+                  key={meeting.id}
+                  className="border-t hover:bg-gray-50 transition"
+                >
                   <td className="px-4 py-2 text-center">{meeting.meeting_number}</td>
                   <td className="px-4 py-2 text-center">
                     {new Date(meeting.date).toLocaleDateString("he-IL")}
@@ -80,7 +86,7 @@ const MeetingHistory: React.FC<MeetingHistoryProps> = ({ familyId }) => {
                       צפייה
                     </button>
                     <button
-                      onClick={() => handleEditMeeting(meeting.id)}
+                      onClick={() => alert("עריכה טרם מומשה")}
                       className="bg-yellow-500 text-white px-3 py-1 rounded hover:bg-yellow-600 transition"
                     >
                       עריכה

@@ -1,5 +1,5 @@
 import React from "react";
-import { cn } from "../utils/cn"; // Assuming you have a utility function for class names
+import { cn } from "../utils/cn";
 
 interface MeetingDateSearchProps {
   onDateSelect: (date: string) => void;
@@ -8,7 +8,16 @@ interface MeetingDateSearchProps {
 
 const MeetingDateSearch: React.FC<MeetingDateSearchProps> = ({ onDateSelect, value }) => {
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    onDateSelect(e.target.value);
+    const selectedDate = e.target.value;
+    if (selectedDate.length === 10) {
+      onDateSelect(selectedDate);
+    } else {
+      onDateSelect("");
+    }
+  };
+
+  const handleReset = () => {
+    onDateSelect("");
   };
 
   return (
@@ -25,6 +34,15 @@ const MeetingDateSearch: React.FC<MeetingDateSearchProps> = ({ onDateSelect, val
             "focus:outline-none focus:ring-2 focus:ring-primary"
           )}
         />
+        {value && (
+          <button
+            type="button"
+            onClick={handleReset}
+            className="text-sm text-gray-600 underline hover:text-gray-800"
+          >
+            איפוס
+          </button>
+        )}
       </label>
     </div>
   );
