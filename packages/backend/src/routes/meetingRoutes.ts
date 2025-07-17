@@ -10,7 +10,7 @@ import {
    getLatestMeetingController,
    createNewMeeting,
   deleteMeetingController,
-  getMeetingsForTomorrowController
+  
 } from "../controllers/meetingController";
 import { createMeeting } from "../controllers/CalendarController";
 
@@ -20,7 +20,6 @@ router.get("/", getPreviousMeetings);
 router.get("/all", getAllMeetingsController);
 router.get("/:id", getMeetingByIdController);
 router.get("/latest", getLatestMeetingController);
-router.get("/tomorrow", getMeetingsForTomorrowController);
 router.get('/:id/full', getMeetingWithFinancialDataController);
 router.post("/calendar", createMeeting);
 router.post("/dashboard", createMeetingController);
