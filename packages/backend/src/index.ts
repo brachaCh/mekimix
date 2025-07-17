@@ -13,7 +13,9 @@ import meetingRoutes from "./routes/meetingRoutes";
 import authRoutes from './routes/authRoutes';
 import admindashboardRoutes from './routes/admindashboardRoutes';
 import familyRoutes from './routes/familyRoutes';
-import cookieParser from 'cookie-parser';
+import cookieParser from 'cookie-parser'; 
+import pdfRoutes from './routes/pdfRoutes'; 
+
 import { startAppointmentReminderJob } from './Jobs/meetingReminder';
 
 const app = express();
@@ -36,6 +38,7 @@ app.use('/api/meetings', meetingRoutes);
 app.use('/api/auth' ,authRoutes);
 app.use('/api/families', familyRoutes);
 app.use('/api/admin',admindashboardRoutes);
+app.use('/api/pdf', pdfRoutes);
 
 app.listen(PORT, async () => {
   console.log(`🚀 Server running on port ${PORT}`);
