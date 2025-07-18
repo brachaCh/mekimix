@@ -1,6 +1,3 @@
-import React from 'react';
-import FamilySpendingPie from '../charts/FamilySpendingPie';
-import IncomeVsExpenses from '../charts/IncomeVsExpenses';
 import { Link } from 'react-router-dom';
 import { CardSimple } from '../components/UI/Card';
 import Button from '../components/UI/Button';
