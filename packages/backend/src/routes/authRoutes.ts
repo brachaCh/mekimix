@@ -1,7 +1,7 @@
-import express from 'express';
+import { Router } from 'express';
 import { login } from '../controllers/authController';
 
-const router = express.Router();
+const router: Router = Router();
 
 router.post('/login',login);
 

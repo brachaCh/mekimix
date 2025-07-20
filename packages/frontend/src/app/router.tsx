@@ -12,6 +12,7 @@ import MeetingHistoryPage from '../pages/MeetingHistoryPage';
 import Login from '../pages/Login';
 import NewMeetingButton from '../components/NewMeetingButton';
 import MeetingForm from '../components/MeetingForm';
+import NotificationList from '../components/NotificationList';
 
 const Router = () => {
   return (
@@ -30,6 +31,7 @@ const Router = () => {
       <Route path="/meeting-history/:familyId" element={<MeetingHistoryPage />} />
       <Route path="/meeting-form" element={<MeetingForm />} />
       <Route path="/new-meeting" element={<NewMeetingButton />} />
+      <Route path="/notification" element={<NotificationList />} />
     </Routes>
   );
 };
