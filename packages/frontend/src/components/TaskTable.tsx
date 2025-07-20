@@ -1,7 +1,7 @@
 
 
-import { useEffect, useState } from "react";
-import { selectCurrentMeeting, setMeeting } from "../store/slices/meetingsSlice";
+import { useState } from "react";
+import { selectCurrentMeeting } from "../store/slices/meetingsSlice";
 import { useSelector } from "react-redux";
 import { useCreateTaskMutation, useDeleteTaskMutation, useGetTasksQuery, useUpdateTaskMutation } from "../api/taskApi";
 import { skipToken } from "@reduxjs/toolkit/query";
