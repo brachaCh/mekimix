@@ -3,8 +3,6 @@ import { supabase } from "../services/supabaseClient";
 import {
   Notification,
   NotificationStatus,
-  NotificationType,
-  RelatedEntityType,
   CreateNotificationDTO,
 } from "../../../shared/src/types/Notification";
 

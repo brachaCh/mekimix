@@ -5,6 +5,8 @@ import { Link } from 'react-router-dom';
 import { CardSimple } from '../components/UI/Card';
 import Button from '../components/UI/Button';
 import InactiveFamiliesList from '../features/families/InactiveFamiliesList';
+import { useSelector } from 'react-redux';
+import { selectAllNotifications } from '../store/slices/notificationsSlice';
 
 const chartData = [
   {
@@ -22,6 +24,9 @@ const mockFamilies = [
   { id: '3', name: 'משפחת ישראלי', lastMeetingDate: '2025-05-10' },
 ];
 const MentorDashboard = () => {
+  
+  const notificationsCount = useSelector(selectAllNotifications);
+  
   return (
     <div className="p-6 min-h-screen text-right font-sans bg-background text-text-main">
       <header className="text-center mb-8">
@@ -31,6 +36,7 @@ const MentorDashboard = () => {
       <div className="flex justify-end mb-6">
         <CardSimple className="w-40 h-16 flex items-center justify-center font-semibold">
           התראות
+          <map name=""></map>
         </CardSimple>
         <CardSimple className="w-40 h-16 flex items-center justify-center font-semibold">
           אזור אישי
