@@ -11,8 +11,8 @@ import calendarRoutes from './routes/calendarRoutes';
 import userRoutes from './routes/userRoute';
 import notificationsRoutes from './routes/notificationRoutes';
 import meetingRoutes from './routes/meetingRoutes';
-import authRoutes from './routes/authRoutes';
-import familyRoutes from './routes/familyRoutes'; // ← חדש
+import authRoutes from './routes/authRoutes'
+import familyRoutes from './routes/familyRoutes';
 import cookieParser from 'cookie-parser';
 import { startAppointmentReminderJob } from './Jobs/meetingReminder';
 
@@ -28,9 +28,8 @@ app.use(cors({
 app.use(express.json());
 app.use(cookieParser());
 
-// ראוטים
 app.use('/api/dashboard', dashboardRoutes);
-app.use('/api/admin-dashboard', admindashboardRoutes); // ← תיקון
+app.use('/api/admin-dashboard', admindashboardRoutes);
 app.use('/api/tasks', taskRouter);
 app.use('/api/calendar', calendarRoutes);
 app.use('/api/user', userRoutes);
