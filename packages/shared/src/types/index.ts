@@ -6,3 +6,4 @@ export * from './User';
 export * from './Task';
 export * from './Mentor';
 export * from './calendarEvent';
+export * from './Notification';

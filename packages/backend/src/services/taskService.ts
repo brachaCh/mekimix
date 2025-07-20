@@ -1,6 +1,8 @@
 import { supabase } from "./supabaseClient";
 import type { Task } from "../../../shared/src/types/Task"
 
+type CreateTaskDTO = Omit<Task, 'id'>;
+
 export const getTasksService = async (meetingId: string): Promise<Task[] | null> => {
   const { data, error } = await supabase
     .from('tasks')
@@ -33,7 +35,7 @@ export const getTaskByIdService = async (id: string): Promise<Task | null> => {
 
   return data as Task;
 };
-export const createTaskService = async (task: Task): Promise<Task | null> => {
+export const createTaskService = async (task:CreateTaskDTO): Promise<Task | null> => {
   const { data, error } = await supabase
     .from("tasks")
     .insert([task])

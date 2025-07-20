@@ -5,17 +5,14 @@ export const notificationApi = createApi({
   reducerPath: 'notificationApi',
   baseQuery: fetchBaseQuery({
     baseUrl: 'http://localhost:3001/api/notifications',
+   credentials: 'include', 
   }),
   tagTypes: ['Notification'],
   endpoints: (builder) => ({
-    getAllNotifications: builder.query<Notification[], void>({
-      query: () => '/',
-      providesTags: ['Notification'],
+    getNotificationsByUserId: builder.query<Notification[], string>({
+      query: (userId) => `/?user_id=${userId}`,
     }),
-    getNotificationById: builder.query<Notification, string>({
-      query: (id) => `/${id}`,
-      providesTags: (result, error, id) => [{ type: 'Notification', id }],
-    }),
+
     addNotification: builder.mutation<Notification, Partial<Notification>>({
       query: (newNotification) => ({
         url: '/',
@@ -42,8 +39,7 @@ export const notificationApi = createApi({
   }),
 });
 export const {
-  useGetAllNotificationsQuery,
-  useGetNotificationByIdQuery,
+  useGetNotificationsByUserIdQuery,
   useAddNotificationMutation,
   useUpdateNotificationMutation,
   useDeleteNotificationMutation,

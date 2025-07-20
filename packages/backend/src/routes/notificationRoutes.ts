@@ -8,14 +8,14 @@ const router = express.Router();
 router.use(authMiddleware);
 
 router.get(
-  '/notifications',
-  validateRequest(['userId'], 'query'),
+  '/',
+  validateRequest(['user_id'], 'query'),
   getNotifications
 );
 
 router.post(
-  '/notifications',
-  validateRequest(['userId', 'type', 'content', 'dateTime'], 'body'),
+  '/',
+  validateRequest(['user_id', 'type', 'content', 'date_time'], 'body'),
   createNotification
 );
 
