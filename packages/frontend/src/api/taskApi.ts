@@ -27,7 +27,7 @@ export const tasksApi = baseApi.injectEndpoints({
         })),
     }),
 
-    // ← פונקציה חדשה
+    
     getOpenTasksByFamily: builder.query<TransformedTask[], { familyId: string }>({
       query: ({ familyId }) => `tasks/getOpenTasksByFamily?family_id=${familyId}`,
       transformResponse: (response: Task[]): TransformedTask[] =>
@@ -37,7 +37,7 @@ export const tasksApi = baseApi.injectEndpoints({
           details: item.comments,
           completed: item.status === 'הושלם',
         })),
-      providesTags: ['Task'], // נוסיף tag חדש
+      providesTags: ['Task'], 
     }),
 
     createTask: builder.mutation<void, {
@@ -56,7 +56,7 @@ export const tasksApi = baseApi.injectEndpoints({
           completed_at: null,
         },
       }),
-      invalidatesTags: ['Task'], // נוסיף invalidation
+      invalidatesTags: ['Task'], 
     }),
 
     updateTask: builder.mutation<void, {
@@ -76,7 +76,7 @@ export const tasksApi = baseApi.injectEndpoints({
           completed_at: null,
         },
       }),
-      invalidatesTags: ['Task'], // נוסיף invalidation
+      invalidatesTags: ['Task'],
     }),
 
     deleteTask: builder.mutation<void, { id: string }>({
@@ -84,7 +84,7 @@ export const tasksApi = baseApi.injectEndpoints({
         url: `tasks/deleteTask/${id}`,
         method: 'DELETE',
       }),
-      invalidatesTags: ['Task'], // נוסיף invalidation
+      invalidatesTags: ['Task'], 
     }),
 
   }),

@@ -25,8 +25,8 @@ export const getOpenTasksByFamilyService = async (familyId: string): Promise<Tas
     .from('tasks')
     .select('*')
     .eq('family_id', familyId)
-    .neq('status', 'הושלם') // רק משימות שלא הושלמו
-    .order('created_at', { ascending: false }); // החדשות ביותר קודם
+    .neq('status', 'הושלם') 
+    .order('created_at', { ascending: false }); 
 
   if (error) {
     if (error.code === "PGRST116" || error.code === "406") {

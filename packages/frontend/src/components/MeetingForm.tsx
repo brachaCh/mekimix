@@ -3,7 +3,7 @@ import type { FinancialData } from "../../../shared/src/types/FinancialData";
 import PopupModal from "./PopupModal";
 import TaskTable from "./TaskTable";
 import OpenTasksList from "./OpenTasksList";
-import { useGetFamilyByIdQuery } from "../api/familyAPI"; // ← הוספה לטעינה אוטומטית
+import { useGetFamilyByIdQuery } from "../api/familyAPI"; 
 
 const financialFieldKeys: (keyof FinancialData)[] = [
   "total_income",
