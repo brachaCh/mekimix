@@ -1,4 +1,4 @@
-import express from "express";
+import { Router } from 'express';
 import {
   getPreviousMeetings,
   getAllMeetingsController,
@@ -12,7 +12,7 @@ import {
 } from "../controllers/meetingController";
 import { createMeeting } from "../controllers/CalendarController";
 
-const router = express.Router();
+const router: Router = Router();
 
 router.get("/", getPreviousMeetings);
 router.get("/all", getAllMeetingsController);
