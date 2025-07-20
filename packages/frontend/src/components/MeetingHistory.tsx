@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { usePreviousMeetings } from "../features/meetings/hooks/usePreviousMeetings";
 import type { Meeting } from "../../../shared/src/types/Meeting";
+import MeetingDateSearch from "../components/MeetingDateSearch"; // ודא שהנתיב נכון
 
 interface MeetingHistoryProps {
   familyId: string;
@@ -31,14 +32,12 @@ const MeetingHistory: React.FC<MeetingHistoryProps> = ({ familyId }) => {
   return (
     <div className="overflow-x-auto mt-6">
       <h2 className="text-xl font-bold mb-4 text-right">היסטוריית פגישות</h2>
-      <div className="flex gap-4 items-center mb-4">
-        <input
-          type="date"
-          value={inputDate}
-          onChange={(e) => setInputDate(e.target.value)}
-          className="rounded-xl px-4 py-2 bg-white text-text-main text-base font-sans border border-border shadow-sm focus:outline-none focus:ring-2 focus:ring-primary"
-        />
-      </div>
+
+      {/* קומפוננטת חיפוש לפי תאריך */}
+      <MeetingDateSearch
+        value={inputDate}
+        onDateSelect={setInputDate}
+      />
 
       {shouldShowIncompleteDateMessage && (
         <p className="text-center text-gray-500 mt-2">אנא השלם את התאריך</p>

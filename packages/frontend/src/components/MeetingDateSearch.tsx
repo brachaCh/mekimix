@@ -1,5 +1,6 @@
 import React from "react";
 import { cn } from "../utils/cn";
+import  Button  from "../components/UI/Button";
 
 interface MeetingDateSearchProps {
   onDateSelect: (date: string) => void;
@@ -21,9 +22,9 @@ const MeetingDateSearch: React.FC<MeetingDateSearchProps> = ({ onDateSelect, val
   };
 
   return (
-    <div className="flex justify-end mb-4">
-      <label className="flex items-center gap-3 text-sm font-medium text-text-main">
-        <span>חיפוש לפי תאריך:</span>
+    <div className="flex justify-start mb-6">
+      <div className="flex items-center gap-3 ml-auto">
+        <span className="text-sm font-medium text-text-main">חיפוש לפי תאריך:</span>
         <input
           type="date"
           value={value}
@@ -35,15 +36,17 @@ const MeetingDateSearch: React.FC<MeetingDateSearchProps> = ({ onDateSelect, val
           )}
         />
         {value && (
-          <button
+          <Button
             type="button"
             onClick={handleReset}
-            className="text-sm text-gray-600 underline hover:text-gray-800"
+            variant="ghost"
+            size="sm"
+            className="text-sm underline text-gray-600 hover:text-gray-800 px-2 py-0"
           >
             איפוס
-          </button>
+          </Button>
         )}
-      </label>
+      </div>
     </div>
   );
 };
