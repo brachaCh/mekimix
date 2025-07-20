@@ -1,5 +1,18 @@
 import { Request, Response } from "express";
-import { getMeetingsForFamily, getAllMeetings, updateMeetingAndFinancialData, getMeetingById,getMeetingWithFinancialData, deleteMeetingById } from "../services/meetingService";
+import { Meeting } from "@mekimix/shared/src/types/Meeting";
+import { getMeetingsForFamily, getAllMeetings, updateMeetingAndFinancialData, getMeetingById,getMeetingWithFinancialData, deleteMeetingById, getMeetingsForTomorrow, createMeeting } from "../services/meetingService";
+
+export const createNewMeeting = async (req: Request, res: Response) => {
+  try {
+    const newMeeting = await createMeeting(req.body);
+    res.status(201).json({ success: true, data: newMeeting });
+  } catch (error: any) {
+    console.error("Error creating meeting:", error);
+    res.status(500).json({ success: false, error: error.message || "Failed to create meeting" });
+  }
+};
+
+
 
 export const getPreviousMeetings = async (req: Request, res: Response) => {
   const familyId = req.query.familyId as string;
@@ -31,7 +44,6 @@ export const getAllMeetingsController = async (req: Request, res: Response) => {
   }
 };
 
-
 export const getMeetingByIdController = async (req: Request, res: Response) => {
   const meetingId = req.params.id;
 
@@ -49,6 +61,17 @@ export const getMeetingByIdController = async (req: Request, res: Response) => {
   } catch (error) {
     console.error("Error retrieving meeting:", error);
     res.status(500).json({ success: false, error: "Failed to retrieve meeting" });
+  }
+};
+
+export const getMeetingsForTomorrowController = async (): Promise<Meeting[]> => {
+  try {
+    const meetings: Meeting[] = await getMeetingsForTomorrow();
+    console.log("meetings", meetings);
+    return meetings;
+  } catch (error) {
+    console.error("Failed to retrieve meetings for tomorrow:", error);
+    throw new Error("Could not get meetings for tomorrow");
   }
 };
 

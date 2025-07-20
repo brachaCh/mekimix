@@ -7,7 +7,7 @@ import {
 } from "../../../shared/src/types/Notification";
 
 const mapDbToNotification = (dbRow: any): Notification => ({
-  _id: dbRow._id,
+  id: dbRow.id,
   created_at: new Date(dbRow.created_at),
   updated_at: new Date(dbRow.updated_at),
   user_id: dbRow.user_id,
@@ -20,9 +20,9 @@ const mapDbToNotification = (dbRow: any): Notification => ({
 });
 
 export const getNotifications = async (req: Request, res: Response) => {
-  const { userId } = req.query;
+  const { user_id } = req.query;
 
-  if (typeof userId !== "string") {
+  if (typeof user_id !== "string") {
     return res
       .status(400)
       .json({ error: "Missing or invalid userId in query" });
@@ -31,7 +31,7 @@ export const getNotifications = async (req: Request, res: Response) => {
   const { data, error } = await supabase
     .from("notifications")
     .select("*")
-    .eq("user_id", userId)
+    .eq("user_id", user_id)
     .order("date_time", { ascending: false });
 
   if (error) {
