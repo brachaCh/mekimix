@@ -11,7 +11,7 @@ const FamilyDashboard = () => {
         <h1 className="text-3xl font-bold text-primary">לוח משפחה</h1>
       </header>
 
-      {/* פרטי משפחה + גרף */}
+      
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8 items-start">
         <CardSimple className="flex flex-col items-center text-center p-6">
           <div className="mb-4">
@@ -47,9 +47,9 @@ const FamilyDashboard = () => {
         </div>
       </div>
 
-      {/* היסטוריות */}
+      
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {/* היסטוריית משימות */}
+        
         <CardSimple className="p-4">
           <h2 className="text-lg font-semibold mb-2">היסטורית משימות</h2>
           <Input placeholder="חיפוש לפי משימה..." className="mb-4" />
@@ -80,7 +80,7 @@ const FamilyDashboard = () => {
           </table>
         </CardSimple>
 
-        {/* היסטורית פגישות */}
+        
         <CardSimple className="p-4">
           <h2 className="text-lg font-semibold mb-2">היסטורית פגישות</h2>
           <div className="flex gap-2 mb-4">
