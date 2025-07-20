@@ -4,6 +4,7 @@ import Button from '../components/UI/Button';
 import InactiveFamiliesList from '../features/families/InactiveFamiliesList';
 import { useSelector } from 'react-redux';
 import { selectCurrentUser } from '../store/slices/authSlice';
+import {useNavigate} from 'react-router-dom';
 
 const mockFamilies = [
   { id: '1', name: 'משפחת כהן', lastMeetingDate: '2025-06-01' },
@@ -13,6 +14,7 @@ const mockFamilies = [
 const MentorDashboard = () => {
 
    const user = useSelector(selectCurrentUser);
+   const Navigate = useNavigate ();
 
   return (
     <div className="p-6 min-h-screen text-right font-sans bg-background text-text-main">
@@ -69,7 +71,7 @@ const MentorDashboard = () => {
         <CardSimple className="w-full md:w-2/3 h-12 flex items-center justify-center text-base font-medium">
           חיפוש משפחה...
         </CardSimple>
-        <Button size="md" variant="primary-dark" className="h-12 w-40">
+        <Button size="md" variant="primary-dark" className="h-12 w-40"  onClick={()=>Navigate('/add-family')}>
           יצירת משפחה חדשה
         </Button>
       </div>
