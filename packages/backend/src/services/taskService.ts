@@ -19,6 +19,25 @@ export const getTasksService = async (meetingId: string): Promise<Task[] | null>
   return data as Task[];
 
 }
+
+export const getOpenTasksByFamilyService = async (familyId: string): Promise<Task[]> => {
+  const { data, error } = await supabase
+    .from('tasks')
+    .select('*')
+    .eq('family_id', familyId)
+    .neq('status', 'הושלם') // רק משימות שלא הושלמו
+    .order('created_at', { ascending: false }); // החדשות ביותר קודם
+
+  if (error) {
+    if (error.code === "PGRST116" || error.code === "406") {
+      return []; 
+    }
+    throw error;
+  }
+
+  return data as Task[];
+};
+
 export const getTaskByIdService = async (id: string): Promise<Task | null> => {
   const { data, error } = await supabase
     .from("tasks")

@@ -1,7 +1,9 @@
-import React, { useCallback, useState } from "react";
+import React, { useCallback, useState, useEffect } from "react";
 import type { FinancialData } from "../../../shared/src/types/FinancialData";
 import PopupModal from "./PopupModal";
 import TaskTable from "./TaskTable";
+import OpenTasksList from "./OpenTasksList";
+import { useGetFamilyByIdQuery } from "../api/familyAPI"; // ← הוספה לטעינה אוטומטית
 
 const financialFieldKeys: (keyof FinancialData)[] = [
   "total_income",
@@ -15,9 +17,17 @@ const financialFieldKeys: (keyof FinancialData)[] = [
   "long_term_savings",
 ];
 
-const MeetingForm: React.FC = () => {
+interface MeetingFormProps {
+  userId?: string;
+  autoFamilyId?: string;
+}
 
-const [showPopup, setShowPopup] = useState(false);
+const MeetingForm: React.FC<MeetingFormProps> = ({ 
+  userId, 
+  autoFamilyId 
+}) => {
+
+  const [showPopup, setShowPopup] = useState(false);
   const [formData, setFormData] = useState({
     newDate: '',
     newMeetingNumber: 0,
@@ -26,6 +36,25 @@ const [showPopup, setShowPopup] = useState(false);
     newFamilyId: '',
     newMentorId: '',
   });
+
+  const { data: family, isLoading: familyLoading } = useGetFamilyByIdQuery(
+    userId || '', 
+    { skip: !userId }
+  );
+
+  useEffect(() => {
+    if (autoFamilyId) {
+      setFormData(prev => ({
+        ...prev,
+        newFamilyId: autoFamilyId
+      }));
+    } else if (family?.id) {
+      setFormData(prev => ({
+        ...prev,
+        newFamilyId: family.id
+      }));
+    }
+  }, [autoFamilyId, family?.id]);
 
   const [attendeesInput, setAttendeesInput] = useState('');
   const [saving, setSaving] = useState(false);
@@ -44,7 +73,6 @@ const [showPopup, setShowPopup] = useState(false);
     short_term_savings: 0,
     long_term_savings: 0,
   });
-
 
   const handleFinancialChange = useCallback(
     (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -70,7 +98,6 @@ const [showPopup, setShowPopup] = useState(false);
   );
 
   const handleBasicChange = (field: string, value: string | number) => {
-
     setFormData(prev => ({
       ...prev,
       [field]: value
@@ -164,7 +191,7 @@ const [showPopup, setShowPopup] = useState(false);
           newMeetingNumber: 0,
           newLocation: '',
           newAttendees: [],
-          newFamilyId: '',
+          newFamilyId: autoFamilyId || family?.id || '', // שמירה על הערך האוטומטי
           newMentorId: '',
         });
         setAttendeesInput('');
@@ -192,6 +219,8 @@ const [showPopup, setShowPopup] = useState(false);
   };
 
   const isFormValid = formData.newDate && formData.newFamilyId && formData.newMentorId;
+
+  const isFamilyIdReadOnly = !!(userId || autoFamilyId);
 
   return (
     <div className="min-h-screen bg-background py-8 px-4">
@@ -230,7 +259,54 @@ const [showPopup, setShowPopup] = useState(false);
               className="input"
               placeholder="משתתפים (מופרדים בפסיקים)"
             />
+            
+            <div className="relative">
+              <input
+                type="text"
+                value={formData.newFamilyId}
+                onChange={(e) => handleBasicChange("newFamilyId", e.target.value)}
+                className={`input ${isFamilyIdReadOnly ? 'bg-gray-100 text-gray-600' : ''}`}
+                placeholder="מזהה משפחה (Family ID)"
+                readOnly={isFamilyIdReadOnly}
+                required
+              />
+              {familyLoading && (
+                <div className="absolute left-3 top-1/2 transform -translate-y-1/2">
+                  <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-blue-500"></div>
+                </div>
+              )}
+              {isFamilyIdReadOnly && (
+                <div className="absolute left-3 top-1/2 transform -translate-y-1/2 text-green-500">
+                  🔒
+                </div>
+              )}
+            </div>
+
+            <input
+              type="text"
+              value={formData.newMentorId}
+              onChange={(e) => handleBasicChange("newMentorId", e.target.value)}
+              className="input"
+              placeholder="מזהה מנטור (Mentor ID)"
+              required
+            />
+            <input
+              type="text"
+              value={formData.newLocation}
+              onChange={(e) => handleBasicChange("newLocation", e.target.value)}
+              className="input"
+              placeholder="מיקום פגישה"
+            />
           </div>
+
+          {(userId || autoFamilyId) && (
+            <div className="mt-4 p-3 bg-blue-50 border border-blue-200 rounded-lg">
+              <p className="text-blue-700 text-sm text-right">
+                {userId && "🔄 מזהה המשפחה נטען אוטומטית מהמערכת"}
+                {autoFamilyId && "✅ מזהה המשפחה הועבר אוטומטית"}
+              </p>
+            </div>
+          )}
         </section>
 
         <section>
@@ -293,6 +369,13 @@ const [showPopup, setShowPopup] = useState(false);
           </div>
         </section>
 
+        {/* ← הקומפוננטה עברה לכאן - אחרי הנתונים הפיננסיים */}
+        {formData.newFamilyId && (
+          <section>
+            <OpenTasksList familyId={formData.newFamilyId} />
+          </section>
+        )}
+
         {saveError && (
           <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded">
             ❌ {saveError}
@@ -304,7 +387,6 @@ const [showPopup, setShowPopup] = useState(false);
             ✅ הפגישה נשמרה בהצלחה!
           </div>
         )}
-
 
         <div className="flex justify-center">
           <button
@@ -321,23 +403,24 @@ const [showPopup, setShowPopup] = useState(false);
 
         {!isFormValid && (
           <div className="text-center text-gray-600 text-sm">
-            *נדרשים: תאריך פגישה
+            *נדרשים: תאריך פגישה, מזהה משפחה, מזהה מנטור
           </div>
         )}
+        
         {showPopup && (
-  <PopupModal onClose={() => setShowPopup(false)}>
-    <TaskTable />
-  </PopupModal>
-)}
+          <PopupModal onClose={() => setShowPopup(false)}>
+            <TaskTable />
+          </PopupModal>
+        )}
 
-<div className="flex justify-center">
-  <button
-    onClick={() => setShowPopup(true)}
-    className="px-4 py-2 bg-secondary hover:bg-secondary-dark rounded-lg text-text-main font-semibold"
-  >
-    לניהול והוספת משימות
-  </button>
-</div>
+        <div className="flex justify-center">
+          <button
+            onClick={() => setShowPopup(true)}
+            className="px-4 py-2 bg-secondary hover:bg-secondary-dark rounded-lg text-text-main font-semibold"
+          >
+            לניהול והוספת משימות
+          </button>
+        </div>
       </div>
     </div>
   );
@@ -360,6 +443,3 @@ const translateField = (field: keyof FinancialData): string => {
 };
 
 export default MeetingForm;
-
-
-
