@@ -1,4 +1,4 @@
-import { createSlice, PayloadAction } from "@reduxjs/toolkit";
+import { createSlice, PayloadAction, createSelector, createAsyncThunk } from "@reduxjs/toolkit";
 import type { Meeting } from "../../../../shared/src/types/Meeting";
 import type { FinancialData } from "../../../../shared/src/types/FinancialData";
 import type { RootState } from "../../store";
@@ -26,6 +26,54 @@ const initialState: CurrentMeetingState = {
   newLocation: '',
   newAttendees: [],
 };
+
+export const saveMeeting = createAsyncThunk(
+  'meetings/saveMeeting',
+  async (meetingData: {
+    date: string;
+    familyId: string;
+    mentorId: string;
+    meetingNumber: number;
+    location: string;
+    attendees: string[];
+    financialData?: Partial<FinancialData>;
+  }, { rejectWithValue }) => {
+    try {
+      console.log("🚀 Sending meeting data to backend:", meetingData);
+
+      const response = await fetch('/api/meetings/dashboard', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          meetingData: {
+            date: meetingData.date,
+            family_id: meetingData.familyId,
+            mentor_id: meetingData.mentorId,
+            meeting_number: meetingData.meetingNumber,
+            location: meetingData.location,
+            attendees: meetingData.attendees,
+          },
+          financialData: meetingData.financialData,
+        }),
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        console.error("❌ Backend error:", result);
+        throw new Error(`${result.error || `HTTP ${response.status}`}`);
+      }
+
+      console.log("✅ Meeting saved successfully:", result);
+      return result.data;
+    } catch (error) {
+      console.error("❗ Save meeting error:", error);
+      return rejectWithValue(error instanceof Error ? error.message : 'Unknown error');
+    }
+  }
+);
 
 const meetingsSlice = createSlice({
   name: 'currentMeeting',
@@ -140,28 +188,28 @@ export default meetingsSlice.reducer;
 
 // Selectors
 export const selectCurrentMeeting = (state: RootState) =>
-  state.currentMeeting?.currentMeeting ?? null;
+  state.meetings?.currentMeeting ?? null;
 
 export const selectMeetingLoading = (state: RootState) =>
-  state.currentMeeting?.loading ?? false;
+  state.meetings?.loading ?? false;
 
 export const selectMeetingError = (state: RootState) =>
-  state.currentMeeting?.error ?? null;
+  state.meetings?.error ?? null;
 
 export const selectNewDate = (state: RootState) =>
-  state.currentMeeting.newDate;
+  state.meetings.newDate;
 
 export const selectNewFamilyId = (state: RootState) =>
-  state.currentMeeting.newFamilyId;
+  state.meetings.newFamilyId;
 
 export const selectNewMentorId = (state: RootState) =>
-  state.currentMeeting.newMentorId;
+  state.meetings.newMentorId;
 
 export const selectNewMeetingNumber = (state: RootState) =>
-  state.currentMeeting.newMeetingNumber;
+  state.meetings.newMeetingNumber;
 
 export const selectNewLocation = (state: RootState) =>
-  state.currentMeeting.newLocation;
+  state.meetings.newLocation;
 
 export const selectNewAttendees = (state: RootState) =>
-  state.currentMeeting.newAttendees;
+  state.meetings.newAttendees;

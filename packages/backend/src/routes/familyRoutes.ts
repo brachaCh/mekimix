@@ -22,5 +22,5 @@ router.get('/:id',authMiddleware, getFamilyProfile);
 router.post('/',authMiddleware,authorizeRoles('mentor'),createFamilyProfile)
 
 router.patch('/:id/status', updateFamilyStatus);
-export default router;
 
+export default router;
