@@ -1,7 +1,7 @@
 import cron from "node-cron";
 import type { Meeting } from "@mekimix/shared/src/types/Meeting";
 import { getMeetingsForTomorrowController } from "../controllers/meetingController";
-import { getMentorById } from "../services/admindashboardService";
+import { getMentorById } from "../services/adminService";
 import { sendEmail } from "../services/emailService";
 
 const formatTime = (dateStr: string) => {
