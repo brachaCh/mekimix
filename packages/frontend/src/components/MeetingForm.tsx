@@ -1,7 +1,7 @@
 import React, { useCallback, useState, useEffect } from "react";
 import type { FinancialData } from "../../../shared/src/types/FinancialData";
 import { useCreateMeetingMutation } from "../api/MeetingsApi";
-import { useGetFamilyByIdQuery } from "../api/FamiliesApi";
+import { useGetFamilyByIdQuery } from "../api/familyAPI";
 import PopupModal from "./PopupModal";
 import TaskTable from "./TaskTable";
 import OpenTasksList from "./OpenTasksList";
