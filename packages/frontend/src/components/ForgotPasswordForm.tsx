@@ -23,11 +23,11 @@ const ForgotPasswordForm = () => {
   const onSubmit = async (data: forgotPasswordInput) => {
     try {
       const res = await forgotPassword(data).unwrap();
-      setMessage(res.message || 'אם המייל שהזנת תקין – נשלח אליך מייל עם קישור לאיפוס סיסמה');
+      setMessage(res.message || "אם כתובת האימייל שהזנת קיימת במערכת, נשלח אליך מייל עם קישור לאיפוס הסיסמה. הקישור תקף למשך שעה אחת מרגע שליחתו.");
       setError('');
     } catch (err:any) {
       setMessage('');
-      const errorMessage = 'data' in err ? (err.data?.message || 'עדכון הסיסמא נכשל') : 'אירעה שגיאה';
+      const errorMessage = (err.data?.message || 'עדכון הסיסמא נכשל') 
       setError(errorMessage);
     }
   };

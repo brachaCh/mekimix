@@ -66,13 +66,13 @@ export const forgotPassword = async (req: Request, res: Response) => {
     .single();
 
   if (error || !user) {
-    return res.json({ message:" אם המייל שהזת תקין בדקות אלו נשלח אליך מייל עם קישור לאיפוס סיסמא. הקישור יהיה תקף לשעה" });
+    return res.json({ message:"אם כתובת האימייל שהזנת קיימת במערכת, נשלח אליך מייל עם קישור לאיפוס הסיסמה. הקישור תקף למשך שעה אחת מרגע שליחתו." });
   }
 
   const resetToken = jwt.sign({ userId: user.id }, ACCESS_TOKEN_SECRET, { expiresIn: "1h" });
 
   await emailService.sendResetPasswordEmail(email, resetToken);
-  res.json({ message:" אם המייל שהזת תקין בדקות אלו נשלח אליך מייל עם קישור לאיפוס סיסמא. הקישור יהיה תקף לשעה"  });
+  res.json({ message:"אם כתובת האימייל שהזנת קיימת במערכת, נשלח אליך מייל עם קישור לאיפוס הסיסמה. הקישור תקף למשך שעה אחת מרגע שליחתו." });
 };
 
 export const resetPassword = async (req: Request, res: Response) => {

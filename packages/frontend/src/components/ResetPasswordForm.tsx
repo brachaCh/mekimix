@@ -32,9 +32,9 @@ const ResetPasswordForm = () => {
                 password: data.password,
                 confirmPassword: data.confirmPassword,
             }).unwrap();
-            setMessage(`${res.message} בשניות הקרובות תועבר לדף הלוגין` || "הסיסמא עודכנה בהצלחה")
+            setMessage("הסיסמה אופסה בהצלחה! תועבר/י לדף ההתחברות בעוד מספר שניות.")
             setError("")
-            setTimeout(() => { setMessage(""); navigate('/login') }, 2000)
+            setTimeout(() => { setMessage(""); navigate('/login') },3000)
         }
         catch (err: any) {
             setMessage("")
@@ -68,7 +68,7 @@ const ResetPasswordForm = () => {
                     />
 
                     <Button type="submit" isLoading={isLoading} fullWidth>
-                        עדכן סיסמה
+                        איפוס סיסמא
                     </Button>
 
                     {message && <p className="text-success text-center text-sm font-medium">{message}</p>}
