@@ -18,8 +18,7 @@ const financialFieldKeys: (keyof FinancialData)[] = [
 
 const MeetingForm: React.FC = () => {
   const [createMeeting, { isLoading: saving, error: saveError }] = useCreateMeetingMutation();
-
-const [showPopup, setShowPopup] = useState(false);
+  const [showPopup, setShowPopup] = useState(false);
   const [formData, setFormData] = useState({
     newDate: '',
     newMeetingNumber: 0,
@@ -28,10 +27,8 @@ const [showPopup, setShowPopup] = useState(false);
     newFamilyId: '',
     newMentorId: '',
   });
-
   const [attendeesInput, setAttendeesInput] = useState('');
   const [saveSuccess, setSaveSuccess] = useState(false);
-
   const [financialData, setFinancialData] = useState<FinancialData>({
     id: "",
     total_income: 0,
@@ -44,7 +41,6 @@ const [showPopup, setShowPopup] = useState(false);
     short_term_savings: 0,
     long_term_savings: 0,
   });
-
 
   const handleFinancialChange = useCallback(
     (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -149,7 +145,6 @@ const [showPopup, setShowPopup] = useState(false);
         });
         setSaveSuccess(false);
       }, 2000);
-
     } catch (error) {
       console.error('❌ Error saving meeting:', error);
     }
@@ -167,7 +162,6 @@ const [showPopup, setShowPopup] = useState(false);
   return (
     <div className="min-h-screen bg-background py-8 px-4">
       <div className="max-w-5xl mx-auto bg-secondary rounded-2xl shadow-card p-8 space-y-12">
-
         <section>
           <h2 className="text-3xl font-semibold text-text-main mb-6">
             נתונים על הפגישה:
@@ -201,7 +195,6 @@ const [showPopup, setShowPopup] = useState(false);
               className="input"
               placeholder="משתתפים (מופרדים בפסיקים)"
             />
-
             <input
               type="text"
               value={formData.newFamilyId}
@@ -290,6 +283,7 @@ const [showPopup, setShowPopup] = useState(false);
             ✅ הפגישה נשמרה בהצלחה!
           </div>
         )}
+
         <div className="flex justify-center">
           <button
             onClick={handleSaveMeeting}
@@ -308,20 +302,21 @@ const [showPopup, setShowPopup] = useState(false);
             *נדרשים: תאריך פגישה, מזהה משפחה, מזהה מנטור
           </div>
         )}
-        {showPopup && (
-  <PopupModal onClose={() => setShowPopup(false)}>
-    <TaskTable />
-  </PopupModal>
-)}
 
-<div className="flex justify-center">
-  <button
-    onClick={() => setShowPopup(true)}
-    className="px-4 py-2 bg-secondary hover:bg-secondary-dark rounded-lg text-text-main font-semibold"
-  >
-    לניהול והוספת משימות
-  </button>
-</div>
+        {showPopup && (
+          <PopupModal onClose={() => setShowPopup(false)}>
+            <TaskTable />
+          </PopupModal>
+        )}
+
+        <div className="flex justify-center">
+          <button
+            onClick={() => setShowPopup(true)}
+            className="px-4 py-2 bg-secondary hover:bg-secondary-dark rounded-lg text-text-main font-semibold"
+          >
+            לניהול והוספת משימות
+          </button>
+        </div>
       </div>
     </div>
   );
