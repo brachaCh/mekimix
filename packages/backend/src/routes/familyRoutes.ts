@@ -1,7 +1,6 @@
 import express from 'express';
 import {
   getAllFamilies,
-  getFamilyProfile,
   updateFamilyStatus,
 } from '../controllers/familyController';
 import {Router} from 'express';
