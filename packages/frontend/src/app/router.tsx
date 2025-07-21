@@ -14,6 +14,7 @@ import NewMeetingButton from '../components/NewMeetingButton';
 import MeetingForm from '../components/MeetingForm';
 import NotificationList from '../components/NotificationList';
 import AddFamilySection from '../components/AddFamilySection';
+import MentorSearch from '../components/MentorSearch';
 
 const Router = () => {
   return (
@@ -34,6 +35,7 @@ const Router = () => {
       <Route path="/new-meeting" element={<NewMeetingButton />} />
       <Route path="/notification" element={<NotificationList />} />
       <Route path='/add-family' element={<AddFamilySection/>} />
+      <Route path="/search" element={<MentorSearch />} />
     </Routes>
   );
 };
