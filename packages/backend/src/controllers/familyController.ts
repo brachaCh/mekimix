@@ -1,8 +1,10 @@
 import { Request, Response } from 'express';
 import { supabase } from '../services/supabaseClient';
 import { format, subMonths, startOfMonth } from 'date-fns';
+import { AuthenticatedRequest } from '../middlewares/authMiddleware';
 
 export const getFamilyProfile = async (req: Request, res: Response) => {
+    console.log("getFamilyProfile called with id:", req.params.id);
   try {
     const familyId = req.params.id;
     
@@ -26,6 +28,39 @@ export const getFamilyProfile = async (req: Request, res: Response) => {
   } catch (error) {
     console.error(error);
     return res.status(500).json({ message: 'Server error' });
+  }
+};
+
+
+
+export const updateFamilyStatus = async (req: Request, res: Response) => {
+  const { id } = req.params;
+  const { status } = req.body; 
+  const { error } = await supabase
+    .from("families")
+    .update({ status })
+    .eq("id", id);
+
+  if (error) {
+    return res.status(500).json({ error: error.message });
+  }
+
+  res.status(200).json({ message: "סטטוס עודכן בהצלחה" });
+};
+
+export const getAllFamilies = async (req: Request, res: Response) => {
+  try {
+    const { data, error } = await supabase
+      .from('families')
+      .select('*');
+
+    if (error) {
+      return res.status(500).json({ error: error.message });
+    }
+
+    res.status(200).json(data);
+  } catch (err) {
+    res.status(500).json({ error: 'Server error' });
   }
 };
 
@@ -69,3 +104,56 @@ export const getFinancialSummary = async (req: Request, res: Response) => {
     return res.status(500).json({ message: 'Server error' });
   }
 };
+
+export const createFamilyProfile = async (req:AuthenticatedRequest, res: Response) => {
+  const user=req.user!
+
+  const {
+    family,
+    name_a,
+    name_b,
+    residence_location,
+    phone,
+    email,
+    status,
+    num_of_children
+  } = req.body
+
+  if (!family || !name_a || !name_b || !residence_location || !phone || !email ||!status || !num_of_children)
+    return res.status(400).json({ message: "שדות חובה חסרים" })
+
+  const insertObject = {
+    family,
+    name_a,
+    name_b,
+    residence_location,
+    phone,
+    email,
+    status,
+    num_of_children,
+    mentor_id:user.id
+  }
+
+  try {
+    const { error } = await supabase
+      .from('families')
+      .insert([insertObject])
+      .select()
+      .single()
+
+    if (error) {
+      return res.status(500).json({
+        message: error.message || 'שגיאה בשמירת המשפחה',
+        error: error
+      })
+    }
+
+    return res.status(201).json({ message: `משפחת ${family} נוספה בהצלחה` })
+  } catch (error: any) {
+    console.error(error?.message)
+    return res.status(500).json({
+      message: 'שגיאה בשמירת המשפחה',
+      error: error
+    })
+  }
+}

@@ -1,18 +1,17 @@
 import React, { useCallback, useState, useEffect } from "react";
 import type { FinancialData } from "../../../shared/src/types/FinancialData";
+import { useCreateMeetingMutation } from "../api/MeetingsApi";
+import { useGetFamilyByIdQuery } from "../api/FamiliesApi";
 import PopupModal from "./PopupModal";
 import TaskTable from "./TaskTable";
 import OpenTasksList from "./OpenTasksList";
-import { useGetFamilyByIdQuery } from "../api/familyAPI"; 
 
 const financialFieldKeys: (keyof FinancialData)[] = [
   "total_income",
   "total_expenses",
-  "income_expense_difference",
   "current_debt_amount",
   "one_time_debt_repayment",
   "monthly_debt_repayment",
-  "difference_after_repayment",
   "short_term_savings",
   "long_term_savings",
 ];
@@ -22,11 +21,11 @@ interface MeetingFormProps {
   autoFamilyId?: string;
 }
 
-const MeetingForm: React.FC<MeetingFormProps> = ({ 
-  userId, 
-  autoFamilyId 
+const MeetingForm: React.FC<MeetingFormProps> = ({
+  userId,
+  autoFamilyId
 }) => {
-
+  const [createMeeting, { isLoading: saving, error: saveError }] = useCreateMeetingMutation();
   const [showPopup, setShowPopup] = useState(false);
   const [formData, setFormData] = useState({
     newDate: '',
@@ -38,7 +37,7 @@ const MeetingForm: React.FC<MeetingFormProps> = ({
   });
 
   const { data: family, isLoading: familyLoading } = useGetFamilyByIdQuery(
-    userId || '', 
+    userId || '',
     { skip: !userId }
   );
 
@@ -57,10 +56,7 @@ const MeetingForm: React.FC<MeetingFormProps> = ({
   }, [autoFamilyId, family?.id]);
 
   const [attendeesInput, setAttendeesInput] = useState('');
-  const [saving, setSaving] = useState(false);
-  const [saveError, setSaveError] = useState<string | null>(null);
   const [saveSuccess, setSaveSuccess] = useState(false);
-
   const [financialData, setFinancialData] = useState<FinancialData>({
     id: "",
     total_income: 0,
@@ -80,21 +76,23 @@ const MeetingForm: React.FC<MeetingFormProps> = ({
       const numericValue = Number(value);
       if (numericValue < 0) return;
 
-      const updatedData: FinancialData = {
-        ...financialData,
-        [name]: numericValue,
-      };
+      setFinancialData(prev => {
+        const updatedData: FinancialData = {
+          ...prev,
+          [name]: numericValue,
+        };
 
-      updatedData.income_expense_difference =
-        updatedData.total_income - updatedData.total_expenses;
-      updatedData.difference_after_repayment =
-        updatedData.income_expense_difference -
-        updatedData.one_time_debt_repayment -
-        updatedData.monthly_debt_repayment;
+        updatedData.income_expense_difference =
+          updatedData.total_income - updatedData.total_expenses;
+        updatedData.difference_after_repayment =
+          updatedData.income_expense_difference -
+          updatedData.one_time_debt_repayment -
+          updatedData.monthly_debt_repayment;
 
-      setFinancialData(updatedData);
+        return updatedData;
+      });
     },
-    [financialData]
+    []
   );
 
   const handleBasicChange = (field: string, value: string | number) => {
@@ -124,8 +122,6 @@ const MeetingForm: React.FC<MeetingFormProps> = ({
     }).format(value);
 
   const handleSaveMeeting = async () => {
-    setSaving(true);
-    setSaveError(null);
     setSaveSuccess(false);
 
     try {
@@ -147,42 +143,12 @@ const MeetingForm: React.FC<MeetingFormProps> = ({
         id: undefined,
       };
 
-      const response = await fetch('http://localhost:3001/api/meetings/dashboard', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          meetingData,
-          financialData: financialDataToSend,
-        }),
-      });
+      await createMeeting({
+        meetingData,
+        financialData: financialDataToSend,
+      }).unwrap();
 
-      const responseText = await response.text();
-      console.log('📄 Raw response:', responseText);
-
-      if (!response.ok) {
-        console.error('❌ Server error response:', responseText);
-
-        try {
-          const errorJson = JSON.parse(responseText);
-          const errorMessage = errorJson.error || errorJson.message || `Server error (${response.status})`;
-          throw new Error(errorMessage);
-        } catch (parseError) {
-          throw new Error(`Server error (${response.status}): ${responseText}`);
-        }
-      }
-
-      let result;
-      try {
-        result = JSON.parse(responseText);
-      } catch (parseError) {
-        console.error('❌ Failed to parse success response:', parseError);
-        throw new Error('תגובה לא תקינה מהשרת');
-      }
-
-      console.log('✅ Meeting saved successfully:', result);
-
+      console.log('✅ Meeting saved successfully');
       setSaveSuccess(true);
 
       setTimeout(() => {
@@ -191,7 +157,7 @@ const MeetingForm: React.FC<MeetingFormProps> = ({
           newMeetingNumber: 0,
           newLocation: '',
           newAttendees: [],
-          newFamilyId: autoFamilyId || family?.id || '', // שמירה על הערך האוטומטי
+          newFamilyId: autoFamilyId || family?.id || '',
           newMentorId: '',
         });
         setAttendeesInput('');
@@ -209,23 +175,17 @@ const MeetingForm: React.FC<MeetingFormProps> = ({
         });
         setSaveSuccess(false);
       }, 2000);
-
     } catch (error) {
       console.error('❌ Error saving meeting:', error);
-      setSaveError(error instanceof Error ? error.message : 'שגיאה לא ידועה');
-    } finally {
-      setSaving(false);
     }
   };
 
-  const isFormValid = formData.newDate && formData.newFamilyId && formData.newMentorId;
-
+  const isFormValid = !!(formData.newDate && formData.newFamilyId && formData.newMentorId);
   const isFamilyIdReadOnly = !!(userId || autoFamilyId);
 
   return (
     <div className="min-h-screen bg-background py-8 px-4">
       <div className="max-w-5xl mx-auto bg-secondary rounded-2xl shadow-card p-8 space-y-12">
-
         <section>
           <h2 className="text-3xl font-semibold text-text-main mb-6">
             נתונים על הפגישה:
@@ -249,6 +209,13 @@ const MeetingForm: React.FC<MeetingFormProps> = ({
             />
             <input
               type="text"
+              value={formData.newLocation}
+              onChange={(e) => handleBasicChange("newLocation", e.target.value)}
+              className="input"
+              placeholder="מיקום פגישה"
+            />
+            <input
+              type="text"
               value={attendeesInput}
               onChange={(e) => {
                 const raw = e.target.value;
@@ -259,7 +226,6 @@ const MeetingForm: React.FC<MeetingFormProps> = ({
               className="input"
               placeholder="משתתפים (מופרדים בפסיקים)"
             />
-            
             <div className="relative">
               <input
                 type="text"
@@ -281,7 +247,6 @@ const MeetingForm: React.FC<MeetingFormProps> = ({
                 </div>
               )}
             </div>
-
             <input
               type="text"
               value={formData.newMentorId}
@@ -290,15 +255,7 @@ const MeetingForm: React.FC<MeetingFormProps> = ({
               placeholder="מזהה מנטור (Mentor ID)"
               required
             />
-            <input
-              type="text"
-              value={formData.newLocation}
-              onChange={(e) => handleBasicChange("newLocation", e.target.value)}
-              className="input"
-              placeholder="מיקום פגישה"
-            />
           </div>
-
           {(userId || autoFamilyId) && (
             <div className="mt-4 p-3 bg-blue-50 border border-blue-200 rounded-lg">
               <p className="text-blue-700 text-sm text-right">
@@ -369,7 +326,6 @@ const MeetingForm: React.FC<MeetingFormProps> = ({
           </div>
         </section>
 
-        {/* ← הקומפוננטה עברה לכאן - אחרי הנתונים הפיננסיים */}
         {formData.newFamilyId && (
           <section>
             <OpenTasksList familyId={formData.newFamilyId} />
@@ -378,7 +334,7 @@ const MeetingForm: React.FC<MeetingFormProps> = ({
 
         {saveError && (
           <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded">
-            ❌ {saveError}
+            ❌ {saveError.toString()}
           </div>
         )}
 
@@ -406,7 +362,7 @@ const MeetingForm: React.FC<MeetingFormProps> = ({
             *נדרשים: תאריך פגישה, מזהה משפחה, מזהה מנטור
           </div>
         )}
-        
+
         {showPopup && (
           <PopupModal onClose={() => setShowPopup(false)}>
             <TaskTable />
@@ -426,7 +382,7 @@ const MeetingForm: React.FC<MeetingFormProps> = ({
   );
 };
 
-const translateField = (field: keyof FinancialData): string => {
+function translateField(field: keyof FinancialData): string {
   const map: Record<keyof FinancialData, string> = {
     id: "מזהה",
     total_income: "סך הכנסות",
@@ -437,9 +393,8 @@ const translateField = (field: keyof FinancialData): string => {
     monthly_debt_repayment: "החזר חוב חודשי",
     difference_after_repayment: "יתרה לאחר החזרת חובות",
     short_term_savings: "חיסכון קצר מועד",
-    long_term_savings: "חיסכון ארוך מועד",
+    long_term_savings: "חיסכון ארוך מועד"
   };
   return map[field] || field;
-};
-
+}
 export default MeetingForm;
