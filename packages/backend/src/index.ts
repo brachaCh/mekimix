@@ -11,7 +11,7 @@ import userRoutes from './routes/userRoute';
 import notificationsRoutes from './routes/notificationRoutes';
 import meetingRoutes from "./routes/meetingRoutes";
 import authRoutes from './routes/authRoutes';
-import admindashboardRoutes from './routes/admindashboardRoutes';
+import admindashboardRoutes from './routes/adminRoutes';
 import familyRoutes from './routes/familyRoutes';
 import cookieParser from 'cookie-parser';
 import { startAppointmentReminderJob } from './Jobs/meetingReminder';

@@ -1,8 +1,10 @@
 import { baseApi } from '../app/baseApi';
 import { Family } from "@mekimix/shared/dist/types/Family";
+import { addFamilyInput } from '../features/families/familySchema';
 
 export const familyAPI = baseApi.injectEndpoints({
   endpoints: (builder) => ({
+
     getFamilyById: builder.query<Family, string>({
       query: (id) => `/families/${id}`,
       providesTags: ['Family'],
@@ -19,7 +21,14 @@ export const familyAPI = baseApi.injectEndpoints({
       query: () => "/families",
       providesTags: ["Family"],
     }),
+     addFamily: builder.mutation<{ message: string }, addFamilyInput>({
+      query: (familyData) => ({
+        url: 'families',
+        method: 'POST',
+        body: familyData,
+      }),
+    }),
   }),
 });
 
-export const { useGetFamilyByIdQuery,useUpdateFamilyStatusMutation ,useGetAllFamiliesQuery } = familyAPI;
+export const { useGetFamilyByIdQuery,useUpdateFamilyStatusMutation ,useGetAllFamiliesQuery,useAddFamilyMutation } = familyAPI;
