@@ -32,6 +32,21 @@ Body: מספר הפגישה: ${meeting.meeting_number}
 תאריך: ${new Date(meeting.date).toLocaleString('he-IL')}
 מיקום: ${meeting.location}`
 );
- }
+ },
+
+ sendResetPasswordEmail: async (to: string, resetToken: string) => {
+    const resetLink = `${process.env.RESET_PASSWORD_URL}?token=${resetToken}`;
+    const html = `
+      <div dir="rtl" style="font-family: Arial, sans-serif; color: #333;">
+        <h2>שחזור סיסמה</h2>
+        <p>שלום,</p>
+        <p>כדי לאפס את הסיסמה שלך, לחצ/י על הקישור הבא:</p>
+        <a href="${resetLink}">${resetLink}</a>
+        <p>אם לא ביקשת איפוס סיסמה, פשוט התעלם/י מהמייל הזה.</p>
+        <p>בברכה,<br/>עמותת מקימי</p>
+      </div>
+    `;
+    await sendEmail(to, "שחזור סיסמה", html);
+  }
 };
 
