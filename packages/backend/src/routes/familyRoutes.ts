@@ -20,4 +20,3 @@ router.post('/',authMiddleware,checkRoleMiddleware('mentor'),createFamilyProfile
 router.patch('/:id/status', updateFamilyStatus);
 
 export default router;
-export default router;
