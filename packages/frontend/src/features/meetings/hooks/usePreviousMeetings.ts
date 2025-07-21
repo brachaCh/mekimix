@@ -1,18 +1,19 @@
 import { useQuery } from "@tanstack/react-query";
 import axios from "axios";
 
-export const usePreviousMeetings = (familyId: string) => {
-return useQuery({
-    queryKey: ["previousMeetings", familyId],
+export const usePreviousMeetings = (familyId: string, dateFilter?: string) => {
+  return useQuery({
+    queryKey: ["previousMeetings", familyId, dateFilter],
     queryFn: async () => {
-        const response = await axios.get("/api/meetings",{
-            params: {
-                familyId,
-                sort: "dateDesc", 
-            },
-        });
-        return response.data.data;
+      const response = await axios.get("/api/meetings", {
+        params: {
+          familyId,
+          sort: "dateDesc",
+          ...(dateFilter && { date: dateFilter }),
+        },
+      });
+      return response.data.data;
     },
-    enabled: !!familyId, 
+    enabled: !!familyId,
   });
 };

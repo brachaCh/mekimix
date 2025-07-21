@@ -1,8 +1,21 @@
 import { Request, Response } from 'express';
 import type { Task } from '../../../shared/src/types/Task';
-import { deleteTaskById, getTaskByIdService, getTasksService, createTaskService, updateTaskService, getTasksServiceByFamilyId } from '../services/taskService';
+import {
+  deleteTaskById,
+  getTaskByIdService,
+  getTasksService,
+  createTaskService,
+  updateTaskService,
+  getTasksServiceByFamilyId,
+  getOpenTasksByFamilyService
+} from '../services/taskService';
 
 type CreateTaskDTO = Omit<Task, 'id'>;
+
+const checkIdValidity = (id: string): boolean => {
+  const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+  return uuidRegex.test(id);
+};
 
 export const getTasks = async (req: Request, res: Response) => {
   const { meeting_id } = req.query;
@@ -18,14 +31,12 @@ export const getTasks = async (req: Request, res: Response) => {
 
   try {
     const tasks = await getTasksService(meeting_id);
-   if (!tasks) {
+    if (!tasks) {
       console.warn("Task not found for id:", meeting_id);
       return res.status(404).json({ error: "Task not found" });
     }
 
     return res.status(200).json(tasks);
-
-
   } catch (e) {
     console.error("Unexpected error in getTasks:", e);
     return res.status(500).json({ error: 'Unexpected server error' });
@@ -40,30 +51,49 @@ export const getTasksByFamilyId = async (req: Request, res: Response) => {
     return res.status(400).json({ error: 'Missing or invalid familyId (not a string)' });
   }
   if (!checkIdValidity(family_id)) {
-    console.error(" familyId is not a valid UUID format:", family_id);
+    console.error("familyId is not a valid UUID format:", family_id);
     return res.status(400).json({ error: 'Invalid familyId format (must be UUID)' });
   }
 
   try {
     const tasks = await getTasksServiceByFamilyId(family_id);
-   if (!tasks) {
+    if (!tasks) {
       console.warn("Task not found for id:", family_id);
       return res.status(404).json({ error: "Task not found" });
     }
 
     return res.status(200).json(tasks);
-
-
   } catch (e) {
-    console.error("Unexpected error in getTasks:", e);
+    console.error("Unexpected error in getTasksByFamilyId:", e);
     return res.status(500).json({ error: 'Unexpected server error' });
   }
 };
 
+export const getOpenTasksByFamily = async (req: Request, res: Response) => {
+  const { family_id } = req.query;
+
+  if (!family_id || typeof family_id !== 'string') {
+    console.error("❌ family_id missing or not a string:", family_id);
+    return res.status(400).json({ error: 'Missing or invalid family_id (not a string)' });
+  }
+
+  if (!checkIdValidity(family_id)) {
+    console.error("❌ family_id is not a valid UUID format:", family_id);
+    return res.status(400).json({ error: 'Invalid family_id format (must be UUID)' });
+  }
+
+  try {
+    const openTasks = await getOpenTasksByFamilyService(family_id);
+    console.log(`✅ Found ${openTasks.length} open tasks for family ${family_id}`);
+    return res.status(200).json(openTasks);
+  } catch (e) {
+    console.error("❌ Unexpected error in getOpenTasksByFamily:", e);
+    return res.status(500).json({ error: 'Unexpected server error' });
+  }
+};
 
 export const getTaskById = async (req: Request, res: Response) => {
   const { id } = req.params;
-  console.log("Received task id:", id);
 
   if (!id || typeof id !== 'string') {
     console.error("Missing or invalid task id parameter");
@@ -77,7 +107,6 @@ export const getTaskById = async (req: Request, res: Response) => {
 
   try {
     const task = await getTaskByIdService(id);
-
     if (!task) {
       console.warn("Task not found for id:", id);
       return res.status(404).json({ error: "Task not found" });
@@ -104,38 +133,43 @@ export const createTask = async (req: Request, res: Response) => {
     completed_at
   } = req.body;
 
-  const insertObject: CreateTaskDTO= {
-    meeting_id: meeting_id,
-    family_id: family_id,
+  const insertObject: CreateTaskDTO = {
+    meeting_id,
+    family_id,
     description,
     status,
     comments,
-    original_meeting_id: original_meeting_id,
+    original_meeting_id,
     completed_at: completed_at ?? null
   };
 
   console.log("Insert object:", insertObject);
 
   try {
-    const insertedTask = await createTaskService(insertObject);
+    const newTask = await createTaskService(insertObject);
 
-    if (!insertedTask) {
-      return res.status(400).json({ error: "Task insertion failed (maybe constraint violation)" });
+    if (!newTask) {
+      console.error("❌ Failed to create task");
+      return res.status(500).json({ error: "Failed to create task" });
     }
 
-    return res.status(201).json(insertedTask);
-
+    console.log("✅ Task created successfully:", newTask);
+    return res.status(201).json(newTask);
   } catch (error: any) {
     console.error("Unexpected error while inserting task:", error);
     return res.status(500).json({
-      error: "Internal server error", errorMessage: error.message
+      error: "Internal server error",
+      errorMessage: error.message
     });
   }
 };
 
 export const updateTask = async (req: Request, res: Response) => {
   const { id } = req.params;
-  console.log("Received task id:", id);
+  const taskData = req.body;
+
+  console.log("📥 Received update for task id:", id);
+  console.log("📥 Update data:", taskData);
 
   if (!id || typeof id !== 'string') {
     console.error("Missing or invalid task id parameter");
@@ -147,76 +181,65 @@ export const updateTask = async (req: Request, res: Response) => {
     return res.status(400).json({ error: 'Task id must be a valid UUID' });
   }
 
-  const {
-    description,
-    status,
-    comments,
-    completed_at
-  } = req.body;
   const taskOriginal = await getTaskByIdService(id);
   if (!taskOriginal) {
     console.error("Task not found for id:", id);
     return res.status(404).json({ error: "Task not found" });
   }
+
   const updateObject: Task = {
     id: taskOriginal.id,
     meeting_id: taskOriginal.meeting_id,
     family_id: taskOriginal.family_id,
-    description: description ?? taskOriginal?.description,
-    status: status ?? taskOriginal?.status,
-    comments: comments ?? taskOriginal?.comments,
-    original_meeting_id: taskOriginal?.original_meeting_id,
-    completed_at: completed_at ?? taskOriginal?.completed_at,
+    description: taskData.description ?? taskOriginal.description,
+    status: taskData.status ?? taskOriginal.status,
+    comments: taskData.comments ?? taskOriginal.comments,
+    original_meeting_id: taskOriginal.original_meeting_id,
+    completed_at: taskData.completed_at ?? taskOriginal.completed_at,
     updated_at: new Date()
   };
-
 
   try {
     const updatedTask = await updateTaskService(updateObject);
 
     if (!updatedTask) {
-      return res.status(400).json({ error: "Task update failed (maybe constraint violation)" });
+      console.warn("⚠️ Task not found for update, id:", id);
+      return res.status(404).json({ error: "Task not found" });
     }
 
+    console.log("✅ Task updated successfully:", updatedTask);
     return res.status(200).json(updatedTask);
-
-  } catch (error: any) {
-    return res.status(500).json({
-      error: 'Unexpected server error',
-    });
+  } catch (e) {
+    console.error("❌ Unexpected error in updateTask:", e);
+    return res.status(500).json({ error: 'Unexpected server error' });
   }
 };
 
 export const deleteTask = async (req: Request, res: Response) => {
   const { id } = req.params;
-  const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
-  try {
-    if (!id || typeof id !== 'string') {
-      console.error("Missing or invalid task id parameter");
-      return res.status(400).json({ error: 'Missing or invalid task id parameter' });
-    }
-    if (!uuidRegex.test(id)) {
-      console.error(" Task id is not a valid UUID:", id);
-      return res.status(400).json({ error: 'Task id must be a valid UUID' });
-    }
 
+  if (!id || typeof id !== 'string') {
+    console.error("Missing or invalid task id parameter");
+    return res.status(400).json({ error: 'Missing or invalid task id parameter' });
+  }
+
+  if (!checkIdValidity(id)) {
+    console.error("Task id is not a valid UUID:", id);
+    return res.status(400).json({ error: 'Task id must be a valid UUID' });
+  }
+
+  try {
     const deletedId = await deleteTaskById(id);
 
     if (!deletedId) {
-      console.error(" Task not found for deletion:", id);
-      return res.status(404).json({ error: 'Task not found' });
+      console.warn("Task not found for deletion, id:", id);
+      return res.status(404).json({ error: "Task not found" });
     }
 
-    console.log("Task deleted successfully:", deletedId);
-    return res.status(204).send(); 
-  } catch (error: any) {
-    console.error("Unexpected error while deleting task:", error.message);
-    return res.status(500).json({ error: 'Internal server error' });
+    console.log("✅ Task deleted successfully, id:", deletedId);
+    return res.status(200).json({ message: "Task deleted successfully", id: deletedId });
+  } catch (e) {
+    console.error("❌ Unexpected error in deleteTask:", e);
+    return res.status(500).json({ error: 'Unexpected server error' });
   }
-};
-
-
-const checkIdValidity = (id: string): boolean => {
-  const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
-  return uuidRegex.test(id);
 };

@@ -1,9 +1,9 @@
-import express, { Request, Response } from "express";
-import { getMeetingsByDay, getMeetingsByMonth } from "../controllers/CalendarController"
+import { Router } from 'express';
+import { getMeetingsByDay, getMeetingsByMonth } from "../controllers/calendarController"
 import { validateRequest } from "../middlewares/validateRequest";
 import { authMiddleware } from "../middlewares/authMiddleware";
 
-const router = express.Router();
+const router: Router = Router();
 
 router.use(authMiddleware);
 router.get('/day', validateRequest(['mentorId','date'], 'query'), getMeetingsByDay);
