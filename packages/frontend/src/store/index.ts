@@ -13,7 +13,7 @@ export const store = configureStore({
     [calendarApi.reducerPath]: calendarApi.reducer,
     calendarFilters: calendarFiltersReducer,
     dashboard: dashboardSliceReducer,
-    meetings: meetingsReducer,
+    currentMeeting: meetingsReducer,
     calendar: calendarReducer,
   },
   middleware: (getDefaultMiddleware) =>

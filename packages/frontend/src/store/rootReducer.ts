@@ -17,7 +17,7 @@ const rootReducer = combineReducers({
   [notificationApi.reducerPath]: notificationApi.reducer,
   calendarFilters: calendarFiltersReducer,
   dashboard: dashboardSliceReducer,
-  meetings: meetingsReducer,
+  currentMeeting: meetingsReducer,
   calendar: calendarReducer,
   auth: authReducer,
   notifications: notificationsReducer, 
