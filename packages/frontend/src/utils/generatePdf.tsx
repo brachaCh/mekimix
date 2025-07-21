@@ -1,207 +1,248 @@
 
-import React from 'react';
-import jsPDF from 'jspdf';
-import { useGetPdfDataQuery } from '../api/PDFApi';
-import Button from '../components/UI/Button';
-import AlefNormal from './AlefFont';
-
-interface PdfDataProps {
-  meetingId: string;
-  familyId: string;
-}
-
-const reverseHebrewText = (str: string) => str.split('').reverse().join('');
-
-const PdfGenerator: React.FC<PdfDataProps> = ({ meetingId, familyId }) => {
-  const { data, error, isLoading } = useGetPdfDataQuery({ meetingId, familyId });
-
-  const generatePdf = () => {
-    if (!data) return;
-
-    const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
-    doc.addFileToVFS('Alef.ttf', AlefNormal);
-    doc.addFont('Alef.ttf', 'Alef', 'normal');
-    doc.setFont('Alef', 'normal');
-
-    const pageWidth = doc.internal.pageSize.getWidth();
-    let y = 20;
-    const lineHeight = 10;
-
-    doc.setFontSize(18);
-    doc.text(reverseHebrewText('סיכום פגישה'), pageWidth - 10, y, { align: 'right' });
-    y += lineHeight * 2;
-
-    doc.setFontSize(12);
-    doc.text(reverseHebrewText(`תאריך: ${new Date(data.meeting.date).toLocaleDateString('he-IL')}`), pageWidth - 10, y, { align: 'right' });
-    y += lineHeight;
-doc.text(`${data.meeting.location} :מיקום`, pageWidth - 10, y, { align: 'right' });
-
-    // doc.text(reverseHebrewText(`מיקום: ${data.meeting.location}`), pageWidth - 10, y, { align: 'right' });
-    y += lineHeight;
-
-    doc.text(reverseHebrewText(`משתתפים: ${data.meeting.attendees.join(', ')}`), pageWidth - 10, y, { align: 'right' });
-    y += lineHeight;
-
-    // doc.text(reverseHebrewText(`פגישה הבאה: ${new Date(data.meeting.next_meeting_date.).toLocaleDateString('he-IL')}`), pageWidth - 10, y, { align: 'right' });
-    y += lineHeight * 2;
-
-    doc.setFontSize(14);
-    doc.text(reverseHebrewText('משימות:'), pageWidth - 10, y, { align: 'right' });
-    y += lineHeight;
-
-    doc.setFontSize(12);
-    data.tasks.forEach((task, i) => {
-      const text = `${i + 1}. ${task.description} - ${task.status}`;
-      doc.text(reverseHebrewText(text), pageWidth - 10, y, { align: 'right' });
-      y += lineHeight;
-      if (task.comments) {
-        doc.text(reverseHebrewText(`הערות: ${task.comments}`), pageWidth - 10, y, { align: 'right' });
-        y += lineHeight;
-      }
-    });
-
-    y += lineHeight;
-    doc.setFontSize(14);
-    doc.text(reverseHebrewText('נתונים פיננסיים:'), pageWidth - 10, y, { align: 'right' });
-    y += lineHeight;
-
-    const f = data.financialData;
-    const finRows = [
-      `הכנסות כוללות: ${f.total_income} ש"ח`,
-      `הוצאות כוללות: ${f.total_expenses} ש"ח`,
-      `פער הכנסות/הוצאות: ${f.income_expense_difference} ש"ח`,
-      `חוב נוכחי: ${f.current_debt_amount} ש"ח`,
-      `החזר חוב חד פעמי: ${f.one_time_debt_repayment} ש"ח`,
-      `החזר חוב חודשי: ${f.monthly_debt_repayment} ש"ח`,
-      `פער לאחר החזר חוב: ${f.difference_after_repayment} ש"ח`,
-      `חסכונות קצרי טווח: ${f.short_term_savings} ש"ח`,
-      `חסכונות ארוכי טווח: ${f.long_term_savings} ש"ח`,
-      // `סה"כ חסכונות: ${f.total_savings} ש"ח`,
-      // `מאזן נטו: ${f.neto_balance} ש"ח`
-    ];
-
-    finRows.forEach(line => {
-      doc.text(reverseHebrewText(line), pageWidth - 10, y, { align: 'right' });
-      y += lineHeight;
-    });
-
-    doc.save(`meeting_${meetingId}.pdf`);
-  };
-
-  if (isLoading) return <p>טוען נתונים...</p>;
-  if (error) return <p>שגיאה בטעינת נתונים</p>;
-
-  return (
-    <div>
-      <Button onClick={generatePdf}>
-        הורד PDF
-      </Button>
-    </div>
-  );
-};
-
-export default PdfGenerator;
-
-
-
-// import React from 'react';
-// import jsPDF from 'jspdf';
-// import { useSelector } from 'react-redux';
-// import { useGetPdfDataQuery } from '../api/PDFApi';
-// import Button from '../components/UI/Button';
-// import AlefNormal from './AlefFont';
+// import React, { useEffect } from 'react';
+// import { useDispatch, useSelector } from 'react-redux';
+// import { setMeeting, selectCurrentMeeting } from '../store/slices/meetingsSlice';
 // import { skipToken } from '@reduxjs/toolkit/query';
-// import { selectNewDate, selectNewFamilyId } from '../store/slices/meetingsSlice';
+// import { useGetPdfDataQuery } from '../api/PDFApi';
+// import { jsPDF } from 'jspdf';
+// import AlefNormal from './AlefFont';
 
-// const reverseHebrewText = (str: string) => str.split('').reverse().join('');
+// const MOCK_MEETING = {
+//   id: '6fa7e54d-9a32-4f35-8161-829d1e6b8920',
+//   family_id: '14a29511-bf01-40d2-b4ed-5896c3bc0a65',
+//   date: new Date('2025-07-20').toISOString(),
+//   mentor_id: '8e9f11e2-7a6a-4365-af96-bde41b505c69',
+//   meeting_number: 1,
+//   location: 'Jerusalem',
+//   attendees: ['שושי דניאל', 'שמשון גולדברג'],
+//   created_at: new Date(),
+//   updated_at: new Date(),
+//   financialData: {
+//     id: '82389740-adda-43f6-ab3f-8b43e5b07687',
+//     total_income: 0,
+//     total_expenses: 0,
+//     income_expense_difference: 0,
+//     current_debt_amount: 0,
+//     one_time_debt_repayment: 0,
+//     monthly_debt_repayment: 0,
+//     difference_after_repayment: 0,
+//     short_term_savings: 0,
+//     long_term_savings: 0,
+//   }
+// };
 
-// const PdfGenerator: React.FC = () => {
-//   // שליפת מזהי פגישה ומשפחה מהסטייט
-//   const newDate = useSelector(selectNewDate);
-//   const newFamilyId = useSelector(selectNewFamilyId);
+// const PdfDownloader: React.FC = () => {
+//   const dispatch = useDispatch();
 
-//   // קריאה לשרת עם RTK Query
-//   const { data, error, isLoading } = useGetPdfDataQuery(
-//     newDate && newFamilyId
-//       ? { meetingId: newDate, familyId: newFamilyId }
-//       : skipToken
+//   useEffect(() => {
+//     dispatch(setMeeting(MOCK_MEETING));
+//   }, [dispatch]);
+
+//   const currentMeeting = useSelector(selectCurrentMeeting);
+//   const meetingId = currentMeeting?.id;
+//   const familyId = currentMeeting?.family_id;
+
+//   const { data, isLoading, error } = useGetPdfDataQuery(
+//     meetingId && familyId ? { meetingId, familyId } : skipToken
 //   );
 
-//   const generatePdf = () => {
+//   const rtl = (text: string) => text.split('').reverse().join('');
+
+//   const handleDownload = () => {
 //     if (!data) return;
 
-//     const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
-//     doc.addFileToVFS('Alef.ttf', AlefNormal);
-//     doc.addFont('Alef.ttf', 'Alef', 'normal');
-//     doc.setFont('Alef', 'normal');
+//     const doc = new jsPDF();
 
-//     const pageWidth = doc.internal.pageSize.getWidth();
-//     let y = 20;
-//     const lineHeight = 10;
-
-//     doc.setFontSize(18);
-//     doc.text(reverseHebrewText('סיכום פגישה'), pageWidth - 10, y, { align: 'right' });
-//     y += lineHeight * 2;
-
+//     doc.addFileToVFS('Alef-Regular.ttf', AlefNormal);
+//     doc.addFont('Alef-Regular.ttf', 'Alef', 'normal');
+//     doc.setFont('Alef');
 //     doc.setFontSize(12);
-//     doc.text(reverseHebrewText(`תאריך: ${new Date(data.meeting.date).toLocaleDateString('he-IL')}`), pageWidth - 10, y, { align: 'right' });
-//     y += lineHeight;
-//     doc.text(`${data.meeting.location} :מיקום`, pageWidth - 10, y, { align: 'right' });
-//     y += lineHeight;
-//     doc.text(reverseHebrewText(`משתתפים: ${data.meeting.attendees.join(', ')}`), pageWidth - 10, y, { align: 'right' });
-//     y += lineHeight * 2;
+//     let y =20;
+//      doc.text(rtl(`מספר פגישה: ${data.meeting.meeting_number}`), 180, y, { align: 'right' });
+//   y += 10;
+//   doc.text(rtl(`תאריך: ${new Date(data.meeting.date).toLocaleDateString('he-IL')}`), 180, y, { align: 'right' });
+//   y += 10;
+//   doc.text(rtl(`מיקום: ${data.meeting.location}`), 180, y, { align: 'right' });
+//   y += 10;
 
-//     doc.setFontSize(14);
-//     doc.text(reverseHebrewText('משימות:'), pageWidth - 10, y, { align: 'right' });
-//     y += lineHeight;
+//   data.meeting.attendees.forEach((attendee: string) => {
+//     doc.text(rtl(`נוכח: ${attendee}`), 180, y, { align: 'right' });
+//     y += 10;
+//   });
 
-//     doc.setFontSize(12);
-//     data.tasks.forEach((task, i) => {
-//       const text = `${i + 1}. ${task.description} - ${task.status}`;
-//       doc.text(reverseHebrewText(text), pageWidth - 10, y, { align: 'right' });
-//       y += lineHeight;
-//       if (task.comments) {
-//         doc.text(reverseHebrewText(`הערות: ${task.comments}`), pageWidth - 10, y, { align: 'right' });
-//         y += lineHeight;
-//       }
-//     });
+//   doc.text(rtl(`סך הכנסות: ${data.financialData.total_income}`), 180, y, { align: 'right' });
+//   y += 10;
+//   doc.text(rtl(`סך הוצאות: ${data.financialData.total_expenses}`), 180, y, { align: 'right' });
+//   y += 10;
+//   doc.text(rtl(`יתרה: ${data.financialData.income_expense_difference}`), 180, y, { align: 'right' });
+//   y += 10;
 
-//     y += lineHeight;
-//     doc.setFontSize(14);
-//     doc.text(reverseHebrewText('נתונים פיננסיים:'), pageWidth - 10, y, { align: 'right' });
-//     y += lineHeight;
+//   doc.text(rtl(`חוב נוכחי: ${data.financialData.current_debt_amount}`), 180, y, { align: 'right' });
+//   y += 10;
+//   doc.text(rtl(`החזר חד פעמי: ${data.financialData.one_time_debt_repayment}`), 180, y, { align: 'right' });
+//   y += 10;
+//   doc.text(rtl(`החזר חודשי: ${data.financialData.monthly_debt_repayment}`), 180, y, { align: 'right' });
+//   y += 10;
 
-//     const f = data.financialData;
-//     const finRows = [
-//       `הכנסות כוללות: ${f.total_income} ש"ח`,
-//       `הוצאות כוללות: ${f.total_expenses} ש"ח`,
-//       `פער הכנסות/הוצאות: ${f.income_expense_difference} ש"ח`,
-//       `חוב נוכחי: ${f.current_debt_amount} ש"ח`,
-//       `החזר חוב חד פעמי: ${f.one_time_debt_repayment} ש"ח`,
-//       `החזר חוב חודשי: ${f.monthly_debt_repayment} ש"ח`,
-//       `פער לאחר החזר חוב: ${f.difference_after_repayment} ש"ח`,
-//       `חסכונות קצרי טווח: ${f.short_term_savings} ש"ח`,
-//       `חסכונות ארוכי טווח: ${f.long_term_savings} ש"ח`,
-//     ];
+//   if (data.tasks && data.tasks.length > 0) {
+    
+//   y += 10;
+//   doc.text(rtl('משימות:'), 180, y, { align: 'right' });
+//   y += 10;
 
-//     finRows.forEach(line => {
-//       doc.text(reverseHebrewText(line), pageWidth - 10, y, { align: 'right' });
-//       y += lineHeight;
-//     });
+// data.tasks.forEach((task) => {
+//   console.log(" כל האובייקט של המשימה:");
+//   console.log(data.tasks); 
+//   console.log("שדות נבחרים:");
+//   console.log("Description:", task.description);
+//   console.log("Status:", task.status);
+//   console.log("Comments:", task.comments);
+// });
+//   data.tasks.forEach((task: any, index: number) => {
+    
+//     doc.text(rtl(`${index + 1}. סטטוס: ${task.status || 'אין מידע'}`), 180, y, { align: 'right' });
+//     y += 10;
+//     doc.text(rtl(`   תיאור: ${task.description || 'אין מידע'}`), 180, y, { align: 'right' });
+//     y += 10;
+//     doc.text(rtl(`   הערות: ${task.comments || 'אין מידע'}`), 180, y, { align: 'right' });
+//     y += 15;
 
-//     doc.save(`meeting_${newDate}.pdf`);
+//     if (y > 280) {
+//          doc.addPage();
+//       y = 20;
+//     }
+    
+//   });
+// }
+//     doc.save(`meeting-${meetingId}.pdf`);
 //   };
 
-//   if (isLoading) return <p>טוען נתונים...</p>;
-//   if (error) return <p>שגיאה בטעינת נתונים</p>;
+//   if (isLoading) return <div>טוען נתונים...</div>;
+//   if (error) return <div>שגיאה בטעינה</div>;
 
 //   return (
-//     <div>
-//       <Button onClick={generatePdf}>
+//     <div className="p-4 border rounded shadow">
+//       <h2 className="text-xl font-bold mb-2">הורדת דוח פגישה</h2>
+//       <button
+//         onClick={handleDownload}
+//         className="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600"
+//       >
 //         הורד PDF
-//       </Button>
+//       </button>
 //     </div>
 //   );
 // };
 
-// export default PdfGenerator;
+// export default PdfDownloader;
+
+
+
+
+
+
+
+
+import React from 'react';
+import { useSelector } from 'react-redux';
+import { selectCurrentMeeting } from '../store/slices/meetingsSlice';
+import { skipToken } from '@reduxjs/toolkit/query';
+import { useGetPdfDataQuery } from '../api/PDFApi';
+import { jsPDF } from 'jspdf';
+import AlefNormal from './AlefFont';
+
+const PdfDownloader: React.FC = () => {
+  const currentMeeting = useSelector(selectCurrentMeeting);
+  const meetingId = currentMeeting?.id;
+  const familyId = currentMeeting?.family_id;
+
+  const { data, isLoading, error } = useGetPdfDataQuery(
+    meetingId && familyId ? { meetingId, familyId } : skipToken
+  );
+
+  const rtl = (text: string) => text.split('').reverse().join('');
+
+  const handleDownload = () => {
+    if (!data) return;
+
+    const doc = new jsPDF();
+
+    doc.addFileToVFS('Alef-Regular.ttf', AlefNormal);
+    doc.addFont('Alef-Regular.ttf', 'Alef', 'normal');
+    doc.setFont('Alef');
+    doc.setFontSize(12);
+
+    let y = 20;
+
+    doc.text(rtl(`מספר פגישה: ${data.meeting.meeting_number}`), 180, y, { align: 'right' });
+    y += 10;
+    doc.text(rtl(`תאריך: ${new Date(data.meeting.date).toLocaleDateString('he-IL')}`), 180, y, { align: 'right' });
+    y += 10;
+    doc.text(rtl(`מיקום: ${data.meeting.location}`), 180, y, { align: 'right' });
+    y += 10;
+
+    data.meeting.attendees.forEach((attendee: string) => {
+      doc.text(rtl(`נוכח: ${attendee}`), 180, y, { align: 'right' });
+      y += 10;
+    });
+
+    doc.text(rtl(`סך הכנסות: ${data.financialData.total_income}`), 180, y, { align: 'right' });
+    y += 10;
+    doc.text(rtl(`סך הוצאות: ${data.financialData.total_expenses}`), 180, y, { align: 'right' });
+    y += 10;
+    doc.text(rtl(`יתרה: ${data.financialData.income_expense_difference}`), 180, y, { align: 'right' });
+    y += 10;
+    doc.text(rtl(`חוב נוכחי: ${data.financialData.current_debt_amount}`), 180, y, { align: 'right' });
+    y += 10;
+    doc.text(rtl(`החזר חד פעמי: ${data.financialData.one_time_debt_repayment}`), 180, y, { align: 'right' });
+    y += 10;
+    doc.text(rtl(`החזר חודשי: ${data.financialData.monthly_debt_repayment}`), 180, y, { align: 'right' });
+    y += 10;
+
+    if (data.tasks && data.tasks.length > 0) {
+      y += 10;
+      doc.text(rtl('משימות:'), 180, y, { align: 'right' });
+      y += 10;
+
+      data.tasks.forEach((task, index) => {
+        console.log("🔹 כל האובייקט של המשימה:");
+        console.log(task);
+
+        console.log("🔸 שדות נבחרים:");
+        console.log("Description:", task.description);
+        console.log("Status:", task.status);
+        console.log("Comments:", task.comments);
+
+        doc.text(rtl(`${index + 1}. סטטוס: ${task.status || 'אין מידע'}`), 180, y, { align: 'right' });
+        y += 10;
+        doc.text(rtl(`   תיאור: ${task.description || 'אין מידע'}`), 180, y, { align: 'right' });
+        y += 10;
+        doc.text(rtl(`   הערות: ${task.comments || 'אין מידע'}`), 180, y, { align: 'right' });
+        y += 15;
+
+        if (y > 280) {
+          doc.addPage();
+          y = 20;
+        }
+      });
+    }
+
+    doc.save(`meeting-${meetingId}.pdf`);
+  };
+
+  if (isLoading) return <div>טוען נתונים...</div>;
+  if (error) return <div>שגיאה בטעינה</div>;
+
+  return (
+    <div className="p-4 border rounded shadow">
+      <h2 className="text-xl font-bold mb-2">הורדת דוח פגישה</h2>
+      <button
+        onClick={handleDownload}
+        className="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600"
+      >
+        הורד PDF
+      </button>
+    </div>
+  );
+};
+
+export default PdfDownloader;
