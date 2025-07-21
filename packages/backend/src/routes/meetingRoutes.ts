@@ -10,7 +10,7 @@ import {
   getMeetingsForTomorrowController,
   createNewMeeting
 } from "../controllers/meetingController";
-import { createMeeting } from "../controllers/CalendarController";
+import { createMeeting } from "../controllers/calendarController";
 
 const router: Router = Router();
 
