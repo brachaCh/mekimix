@@ -290,15 +290,6 @@ const [showPopup, setShowPopup] = useState(false);
             ✅ הפגישה נשמרה בהצלחה!
           </div>
         )}
-
-        <div className="bg-gray-100 p-4 rounded text-sm">
-          <strong>Debug Info:</strong><br />
-          תאריך: "{formData.newDate}" |
-          משפחה: "{formData.newFamilyId}" |
-          מנטור: "{formData.newMentorId}" |
-          תקין: {isFormValid ? "כן" : "לא"}
-        </div>
-
         <div className="flex justify-center">
           <button
             onClick={handleSaveMeeting}
