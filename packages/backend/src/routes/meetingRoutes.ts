@@ -1,20 +1,20 @@
-import express from "express";
-import { 
-  getPreviousMeetings, 
-  getAllMeetingsController, 
-  updateMeetingController, 
+import { Router } from 'express';
+import {
+  getPreviousMeetings,
+  getAllMeetingsController,
+  updateMeetingController,
+  getMeetingByIdHandler,
+  deleteMeetingController,
   getMeetingByIdController,
   getMeetingWithFinancialDataController,
-  getMeetingByIdHandler,
+  getMeetingsForTomorrowController,
+  createNewMeeting,
+  getLatestMeetingController,
   createMeetingController,
-   getLatestMeetingController,
-   createNewMeeting,
-  deleteMeetingController,
   
 } from "../controllers/meetingController";
-import { createMeeting } from "../controllers/CalendarController";
-
-const router = express.Router();
+import { createMeeting } from "../controllers/calendarController";
+import router from './dashboardRoutes';
 
 
 router.get("/", getPreviousMeetings);
@@ -24,9 +24,11 @@ router.get("/latest", getLatestMeetingController);
 router.get('/:id/full', getMeetingWithFinancialDataController);
 router.post("/calendar", createMeeting);
 router.post("/dashboard", createMeetingController);
+router.get("/tomorrow", getMeetingsForTomorrowController);
 router.post("/", createMeeting);
-router.post('/createNewMeeting', createNewMeeting);
+router.post("/createNewMeeting", createNewMeeting);
 router.patch("/:id", updateMeetingController);
-router.get('/:id', getMeetingByIdHandler);
+router.get("/:id", getMeetingByIdHandler);
 router.delete("/:id", deleteMeetingController);
+
 export default router;
