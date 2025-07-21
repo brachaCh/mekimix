@@ -14,20 +14,29 @@ export const createNewMeeting = async (req: Request, res: Response) => {
 export const getPreviousMeetings = async (req: Request, res: Response) => {
   const familyId = req.query.familyId as string;
   const sort = req.query.sort as string;
+  const date = req.query.date as string;
   if (!familyId) {
-    return res.status(400).json({ success: false, error: "Missing familyId parameter" });
+    return res.status(400).json({
+      success: false,
+      error: "Missing familyId parameter",
+    });
   }
   const validSortOptions = ["dateDesc"];
   if (sort && !validSortOptions.includes(sort)) {
-    return res.status(400).json({ success: false, error: "Invalid sort parameter" });
+    return res.status(400).json({
+      success: false,
+      error: "Invalid sort parameter",
+    });
   }
   try {
-
-    const meetings = await getMeetingsForFamily(familyId, sort);
+    const meetings = await getMeetingsForFamily(familyId, sort, date);
     res.status(200).json({ success: true, data: meetings });
   } catch (error) {
-    console.error(error);
-    res.status(500).json({ success: false, error: "Failed to retrieve meetings" });
+    console.error("Error retrieving meetings:", error);
+    res.status(500).json({
+      success: false,
+      error: "Failed to retrieve meetings",
+    });
   }
 };
 

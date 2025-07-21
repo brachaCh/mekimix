@@ -4,20 +4,25 @@ import type { FinancialData } from "../../../shared/src/types/FinancialData";
 
 export const getMeetingsForFamily = async (
   familyId: string,
-  sort?: string
+  sort?: string,
+  date?: string
 ): Promise<Meeting[]> => {
   let query = supabase
     .from("meetings")
     .select("*")
     .eq("family_id", familyId)
     .lt("date", new Date().toISOString());
+  if (date) {
+    const startOfDay = new Date(date);
+    const endOfDay = new Date(date);
+    endOfDay.setDate(endOfDay.getDate() + 1);
+    query = query.gte("date", startOfDay.toISOString()).lt("date", endOfDay.toISOString());
+  }
   if (sort === "dateDesc") {
     query = query.order("date", { ascending: false });
   }
   const { data, error } = await query;
-  if (error) {
-    throw error;
-  }
+  if (error) throw error;
   return data as Meeting[];
 };
 
@@ -188,7 +193,7 @@ export const getMeetingById = async (meetingId: string) => {
 
 export const getMeetingWithFinancialData = async (meetingId: string) => {
   console.log("Getting meeting with financial data for ID:", meetingId);
-  
+
   const { data: meeting, error: meetingError } = await supabase
     .from('meetings')
     .select('*')
