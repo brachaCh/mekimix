@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import meetingAPI from "../features/meetings/meetingAPI";
+import { useDeleteMeetingMutation } from '../api/MeetingsApi';
 import { Meeting } from '../../../shared/src/types/Meeting';
 
 interface PreviousMeetingsProps {
@@ -15,16 +15,16 @@ const PreviousMeetings: React.FC<PreviousMeetingsProps> = ({
 }) => {
   const [editingMeetingId, setEditingMeetingId] = useState<string | null>(null);
   const [formData, setFormData] = useState<Partial<Meeting>>({});
+  const [deleteMeeting, { isLoading: isDeleting }] = useDeleteMeetingMutation();
 
   const handleDelete = async (id: string) => {
-  try {
-    await meetingAPI.deleteMeeting(id);
-    await refreshMeetings();
-  } catch (error: any) {
-    console.error("שגיאה במחיקת הפגישה:", error.response || error.message || error);
-    alert("שגיאה במחיקת הפגישה: " + (error.response?.data?.message || error.message));
-  }
-};
+    try {
+      await deleteMeeting(id).unwrap();
+    } catch (error: any) {
+      console.error("שגיאה במחיקת הפגישה:", error);
+      alert("שגיאה במחיקת הפגישה: " + (error.response?.data?.message || error.message));
+    }
+  };
 
 
   const handleEditClick = (meeting: Meeting) => {
@@ -55,7 +55,7 @@ const PreviousMeetings: React.FC<PreviousMeetingsProps> = ({
   };
 
   return (
-    
+
     <table>
       <thead>
         <tr>
@@ -71,7 +71,7 @@ const PreviousMeetings: React.FC<PreviousMeetingsProps> = ({
           const isEditing = editingMeetingId === meeting.id;
 
           return (
-            
+
             <tr key={meeting.id}>
 
               <td>{meeting.meeting_number}</td>
