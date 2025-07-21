@@ -7,6 +7,6 @@ export const baseApi = createApi({
   baseQuery: fetchBaseQuery({
     baseUrl: API_BASE_URL,
   }),
-  tagTypes: ['Meeting', 'Family', 'Task', 'Notification', 'Mentor'],
+  tagTypes: ['Meeting', 'Family', 'Task', 'Notification', 'Mentor', 'User'],
   endpoints: () => ({}),
 });

@@ -1,22 +1,30 @@
-import React, { useCallback, useState } from "react";
+import React, { useCallback, useState, useEffect } from "react";
 import type { FinancialData } from "../../../shared/src/types/FinancialData";
 import { useCreateMeetingMutation } from "../api/MeetingsApi";
+import { useGetFamilyByIdQuery } from "../api/familyAPI";
 import PopupModal from "./PopupModal";
 import TaskTable from "./TaskTable";
+import OpenTasksList from "./OpenTasksList";
 
 const financialFieldKeys: (keyof FinancialData)[] = [
   "total_income",
   "total_expenses",
-  "income_expense_difference",
   "current_debt_amount",
   "one_time_debt_repayment",
   "monthly_debt_repayment",
-  "difference_after_repayment",
   "short_term_savings",
   "long_term_savings",
 ];
 
-const MeetingForm: React.FC = () => {
+interface MeetingFormProps {
+  userId?: string;
+  autoFamilyId?: string;
+}
+
+const MeetingForm: React.FC<MeetingFormProps> = ({
+  userId,
+  autoFamilyId
+}) => {
   const [createMeeting, { isLoading: saving, error: saveError }] = useCreateMeetingMutation();
   const [showPopup, setShowPopup] = useState(false);
   const [formData, setFormData] = useState({
@@ -27,6 +35,26 @@ const MeetingForm: React.FC = () => {
     newFamilyId: '',
     newMentorId: '',
   });
+
+  const { data: family, isLoading: familyLoading } = useGetFamilyByIdQuery(
+    userId || '',
+    { skip: !userId }
+  );
+
+  useEffect(() => {
+    if (autoFamilyId) {
+      setFormData(prev => ({
+        ...prev,
+        newFamilyId: autoFamilyId
+      }));
+    } else if (family?.id) {
+      setFormData(prev => ({
+        ...prev,
+        newFamilyId: family.id
+      }));
+    }
+  }, [autoFamilyId, family?.id]);
+
   const [attendeesInput, setAttendeesInput] = useState('');
   const [saveSuccess, setSaveSuccess] = useState(false);
   const [financialData, setFinancialData] = useState<FinancialData>({
@@ -48,21 +76,23 @@ const MeetingForm: React.FC = () => {
       const numericValue = Number(value);
       if (numericValue < 0) return;
 
-      const updatedData: FinancialData = {
-        ...financialData,
-        [name]: numericValue,
-      };
+      setFinancialData(prev => {
+        const updatedData: FinancialData = {
+          ...prev,
+          [name]: numericValue,
+        };
 
-      updatedData.income_expense_difference =
-        updatedData.total_income - updatedData.total_expenses;
-      updatedData.difference_after_repayment =
-        updatedData.income_expense_difference -
-        updatedData.one_time_debt_repayment -
-        updatedData.monthly_debt_repayment;
+        updatedData.income_expense_difference =
+          updatedData.total_income - updatedData.total_expenses;
+        updatedData.difference_after_repayment =
+          updatedData.income_expense_difference -
+          updatedData.one_time_debt_repayment -
+          updatedData.monthly_debt_repayment;
 
-      setFinancialData(updatedData);
+        return updatedData;
+      });
     },
-    [financialData]
+    []
   );
 
   const handleBasicChange = (field: string, value: string | number) => {
@@ -127,7 +157,7 @@ const MeetingForm: React.FC = () => {
           newMeetingNumber: 0,
           newLocation: '',
           newAttendees: [],
-          newFamilyId: '',
+          newFamilyId: autoFamilyId || family?.id || '',
           newMentorId: '',
         });
         setAttendeesInput('');
@@ -151,6 +181,7 @@ const MeetingForm: React.FC = () => {
   };
 
   const isFormValid = !!(formData.newDate && formData.newFamilyId && formData.newMentorId);
+  const isFamilyIdReadOnly = !!(userId || autoFamilyId);
 
   console.log('🔍 Form validation debug:', {
     newDate: formData.newDate,
@@ -185,6 +216,13 @@ const MeetingForm: React.FC = () => {
             />
             <input
               type="text"
+              value={formData.newLocation}
+              onChange={(e) => handleBasicChange("newLocation", e.target.value)}
+              className="input"
+              placeholder="מיקום פגישה"
+            />
+            <input
+              type="text"
               value={attendeesInput}
               onChange={(e) => {
                 const raw = e.target.value;
@@ -195,21 +233,44 @@ const MeetingForm: React.FC = () => {
               className="input"
               placeholder="משתתפים (מופרדים בפסיקים)"
             />
-            <input
-              type="text"
-              value={formData.newFamilyId}
-              onChange={(e) => handleBasicChange("newFamilyId", e.target.value)}
-              className="input"
-              placeholder="מזהה משפחה (זמני לבדיקה)"
-            />
+            <div className="relative">
+              <input
+                type="text"
+                value={formData.newFamilyId}
+                onChange={(e) => handleBasicChange("newFamilyId", e.target.value)}
+                className={`input ${isFamilyIdReadOnly ? 'bg-gray-100 text-gray-600' : ''}`}
+                placeholder="מזהה משפחה (Family ID)"
+                readOnly={isFamilyIdReadOnly}
+                required
+              />
+              {familyLoading && (
+                <div className="absolute left-3 top-1/2 transform -translate-y-1/2">
+                  <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-blue-500"></div>
+                </div>
+              )}
+              {isFamilyIdReadOnly && (
+                <div className="absolute left-3 top-1/2 transform -translate-y-1/2 text-green-500">
+                  🔒
+                </div>
+              )}
+            </div>
             <input
               type="text"
               value={formData.newMentorId}
               onChange={(e) => handleBasicChange("newMentorId", e.target.value)}
               className="input"
-              placeholder="מזהה מנטור (זמני לבדיקה)"
+              placeholder="מזהה מנטור (Mentor ID)"
+              required
             />
           </div>
+          {(userId || autoFamilyId) && (
+            <div className="mt-4 p-3 bg-blue-50 border border-blue-200 rounded-lg">
+              <p className="text-blue-700 text-sm text-right">
+                {userId && "🔄 מזהה המשפחה נטען אוטומטית מהמערכת"}
+                {autoFamilyId && "✅ מזהה המשפחה הועבר אוטומטית"}
+              </p>
+            </div>
+          )}
         </section>
 
         <section>
@@ -272,6 +333,12 @@ const MeetingForm: React.FC = () => {
           </div>
         </section>
 
+        {formData.newFamilyId && (
+          <section>
+            <OpenTasksList familyId={formData.newFamilyId} />
+          </section>
+        )}
+
         {saveError && (
           <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded">
             ❌ {saveError.toString()}
@@ -322,7 +389,7 @@ const MeetingForm: React.FC = () => {
   );
 };
 
-const translateField = (field: keyof FinancialData): string => {
+function translateField(field: keyof FinancialData): string {
   const map: Record<keyof FinancialData, string> = {
     id: "מזהה",
     total_income: "סך הכנסות",
