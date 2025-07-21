@@ -1,52 +1,48 @@
-import React from 'react';
-import FamilySpendingPie from '../charts/FamilySpendingPie';
-import IncomeVsExpenses from '../charts/IncomeVsExpenses';
 import { Link } from 'react-router-dom';
 import { CardSimple } from '../components/UI/Card';
 import Button from '../components/UI/Button';
 import InactiveFamiliesList from '../features/families/InactiveFamiliesList';
+import { useSelector } from 'react-redux';
+import { selectCurrentUser } from '../store/slices/authSlice';
+import OpenTasksCounter from '../components/OpenTasksCounter';
 
-const chartData = [
-  {
-    title: 'חלוקת הוצאות משפחתיות',
-    component: <FamilySpendingPie />,
-  },
-  {
-    title: 'הכנסות מול הוצאות',
-    component: <IncomeVsExpenses />,
-  },
-];
 const mockFamilies = [
   { id: '1', name: 'משפחת כהן', lastMeetingDate: '2025-06-01' },
   { id: '2', name: 'משפחת לוי', lastMeetingDate: null },
   { id: '3', name: 'משפחת ישראלי', lastMeetingDate: '2025-05-10' },
 ];
 const MentorDashboard = () => {
+
+  const user = useSelector(selectCurrentUser);
+
   return (
     <div className="p-6 min-h-screen text-right font-sans bg-background text-text-main">
       <header className="text-center mb-8">
-        <h1 className="text-3xl font-bold text-primary">שלום ל- (שם המנטור)</h1>
+        <h1 className="text-3xl font-bold text-primary">שלום ל- {user?.name}</h1>
       </header>
 
       <div className="flex justify-end mb-6">
         <CardSimple className="w-40 h-16 flex items-center justify-center font-semibold">
           התראות
         </CardSimple>
-        <CardSimple className="w-40 h-16 flex items-center justify-center font-semibold">
-          אזור אישי
-        </CardSimple>
+        <Link to={`/profile/${user?.id}`}>
+          <CardSimple className="w-40 h-16 flex items-center justify-center font-semibold hover:bg-muted transition">
+            אזור אישי
+          </CardSimple>
+        </Link>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8 text-center">
         <CardSimple className="h-32 p-0 overflow-hidden rounded-lg">
           <div className="w-full h-full">
-             <InactiveFamiliesList families={mockFamilies} />
+            <InactiveFamiliesList families={mockFamilies} />
           </div>
         </CardSimple>
 
-        <CardSimple className="h-32 flex items-center justify-center text-lg font-medium">
-         מספר משימות פתוחות
+        <CardSimple className="h-32 flex flex-col items-center justify-center text-center gap-2">
+          <OpenTasksCounter />
         </CardSimple>
+        
         <CardSimple className="h-32 flex items-center justify-center text-lg font-medium">
           תזכורות אישיות
         </CardSimple>
