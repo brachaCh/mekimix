@@ -206,9 +206,7 @@ function translateField(field: keyof FinancialData): string {
     monthly_debt_repayment: "החזר חוב חודשי",
     difference_after_repayment: "יתרה לאחר החזרת חובות",
     short_term_savings: "חיסכון קצר מועד",
-    long_term_savings: "חיסכון ארוך מועד",
-    created_at:"",
-    updated_at:""
+    long_term_savings: "חיסכון ארוך מועד"
   };
   return map[field] || field;
 }
