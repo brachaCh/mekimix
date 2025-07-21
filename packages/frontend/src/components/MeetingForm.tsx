@@ -183,6 +183,13 @@ const MeetingForm: React.FC<MeetingFormProps> = ({
   const isFormValid = !!(formData.newDate && formData.newFamilyId && formData.newMentorId);
   const isFamilyIdReadOnly = !!(userId || autoFamilyId);
 
+  console.log('🔍 Form validation debug:', {
+    newDate: formData.newDate,
+    newFamilyId: formData.newFamilyId,
+    newMentorId: formData.newMentorId,
+    isFormValid
+  });
+
   return (
     <div className="min-h-screen bg-background py-8 px-4">
       <div className="max-w-5xl mx-auto bg-secondary rounded-2xl shadow-card p-8 space-y-12">
@@ -392,9 +399,10 @@ function translateField(field: keyof FinancialData): string {
     one_time_debt_repayment: "החזר חוב חד פעמי",
     monthly_debt_repayment: "החזר חוב חודשי",
     difference_after_repayment: "יתרה לאחר החזרת חובות",
-    short_term_savings: "חיסכון קצר מועד",
-    long_term_savings: "חיסכון ארוך מועד"
+    short_term_savings: "חסכון קצר טווח",
+    long_term_savings: "חסכון ארוך טווח",
   };
   return map[field] || field;
-}
+};
+
 export default MeetingForm;
