@@ -5,14 +5,14 @@ import express from 'express';
 import cors from 'cors';
 import { databaseService } from './services/database';
 import dashboardRoutes from './routes/dashboardRoutes';
-import admindashboardRoutes from './routes/admindashboardRoutes';
+import admindashboardRoutes from './routes/authRoutes';
 import taskRouter from './routes/taskRouter';
 import calendarRoutes from './routes/calendarRoutes';
 import userRoutes from './routes/userRoute';
 import notificationsRoutes from './routes/notificationRoutes';
-import meetingRoutes from './routes/meetingRoutes';
 import authRoutes from './routes/authRoutes'
-import familyRoutes from './routes/familyRoutes';
+import meetingRoutes from "./routes/meetingRoutes";
+import familyRoutes  from './routes/familyRoutes';
 import cookieParser from 'cookie-parser';
 import { startAppointmentReminderJob } from './Jobs/meetingReminder';
 
@@ -36,6 +36,7 @@ app.use('/api/user', userRoutes);
 app.use('/api/notifications', notificationsRoutes);
 app.use('/api/meetings', meetingRoutes);
 app.use('/api/auth' ,authRoutes);
+app.use('/api/dashboard',admindashboardRoutes);
 app.use('/api/families', familyRoutes);
 app.use('/api/admin',admindashboardRoutes);
 app.use('/api/families',familyRoutes);

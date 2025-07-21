@@ -11,6 +11,7 @@ export interface UserPayload extends JwtPayload {
   email: string;
   role: string;
   phone: string;
+  id:string;
 }
 
 export interface AuthenticatedRequest extends Request {

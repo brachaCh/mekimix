@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import { getMentorDashboardData } from '../controllers/dashboardController';
 
-const router = Router();
+const router: Router = Router();
 
 router.get('/mentor', getMentorDashboardData);
 

@@ -1,19 +1,26 @@
-
-import express, { Router } from 'express';
+import express from 'express';
 import {
+  getAllFamilies,
+  updateFamilyStatus,
   getFamilyProfile,
   updateFamily,
   deleteFamily,
+  createFamilyProfile
 } from '../controllers/familyController';
-import {
-  authMiddleware,
-  authorizeRoles,
-} from '../middlewares/authMiddleware';
+import {Router} from 'express';
+import { authMiddleware,  authorizeRoles,} from '../middlewares/authMiddleware';
+import { getFinancialSummary } from '../controllers/familyController';
 
-const router: Router = Router();
-router.get('/family/:id', authMiddleware, getFamilyProfile);
-router.put('/family/:id', authMiddleware, authorizeRoles('mentor', 'admin'), updateFamily);
-router.delete('/family/:id', authMiddleware, authorizeRoles('admin'), deleteFamily);
-router.get('/:id', authMiddleware, getFamilyProfile);
+
+const router:Router = Router();
+
+router.get('/', getAllFamilies);
+
+router.get('/families/:id',authMiddleware, getFamilyProfile);
+router.get('/:id/financial-summary', getFinancialSummary);
+router.get('/:id',authMiddleware, getFamilyProfile);
+router.post('/',authMiddleware,authorizeRoles('mentor'),createFamilyProfile)
+
+router.patch('/:id/status', updateFamilyStatus);
 export default router;
 

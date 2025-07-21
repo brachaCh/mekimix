@@ -1,12 +1,11 @@
-import React from 'react';
-import FamilySpendingPie from '../charts/FamilySpendingPie';
-import IncomeVsExpenses from '../charts/IncomeVsExpenses';
 import { Link } from 'react-router-dom';
 import { CardSimple } from '../components/UI/Card';
 import Button from '../components/UI/Button';
 import InactiveFamiliesList from '../features/families/InactiveFamiliesList';
 import { useSelector } from 'react-redux';
 import { selectCurrentUser } from '../store/slices/authSlice';
+import {useNavigate} from 'react-router-dom';
+import OpenTasksCounter from '../components/OpenTasksCounter';
 
 const mockFamilies = [
   { id: '1', name: 'משפחת כהן', lastMeetingDate: '2025-06-01' },
@@ -16,18 +15,19 @@ const mockFamilies = [
 const MentorDashboard = () => {
 
    const user = useSelector(selectCurrentUser);
+   const Navigate = useNavigate ();
 
   return (
     <div className="p-6 min-h-screen text-right font-sans bg-background text-text-main">
       <header className="text-center mb-8">
-        <h1 className="text-3xl font-bold text-primary">שלום ל- (שם המנטור)</h1>
+        <h1 className="text-3xl font-bold text-primary">שלום ל- {user?.name}</h1>
       </header>
 
       <div className="flex justify-end mb-6">
         <CardSimple className="w-40 h-16 flex items-center justify-center font-semibold">
           התראות
         </CardSimple>
-       <Link to={`/profile/${user?.id}`}>
+        <Link to={`/profile/${user?.id}`}>
           <CardSimple className="w-40 h-16 flex items-center justify-center font-semibold hover:bg-muted transition">
             אזור אישי
           </CardSimple>
@@ -37,13 +37,14 @@ const MentorDashboard = () => {
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8 text-center">
         <CardSimple className="h-32 p-0 overflow-hidden rounded-lg">
           <div className="w-full h-full">
-             <InactiveFamiliesList families={mockFamilies} />
+            <InactiveFamiliesList families={mockFamilies} />
           </div>
         </CardSimple>
 
-        <CardSimple className="h-32 flex items-center justify-center text-lg font-medium">
-         מספר משימות פתוחות
+        <CardSimple className="h-32 flex flex-col items-center justify-center text-center gap-2">
+          <OpenTasksCounter />
         </CardSimple>
+        
         <CardSimple className="h-32 flex items-center justify-center text-lg font-medium">
           תזכורות אישיות
         </CardSimple>
@@ -72,7 +73,7 @@ const MentorDashboard = () => {
         <CardSimple className="w-full md:w-2/3 h-12 flex items-center justify-center text-base font-medium">
           חיפוש משפחה...
         </CardSimple>
-        <Button size="md" variant="primary-dark" className="h-12 w-40">
+        <Button size="md" variant="primary-dark" className="h-12 w-40"  onClick={()=>Navigate('/add-family')}>
           יצירת משפחה חדשה
         </Button>
       </div>

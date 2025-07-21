@@ -195,7 +195,7 @@ const MeetingForm: React.FC = () => {
     </div>
   );
 };
-const translateField = (field: keyof FinancialData): string => {
+function translateField(field: keyof FinancialData): string {
   const map: Record<keyof FinancialData, string> = {
     id: "מזהה",
     total_income: "סך הכנסות",
@@ -206,7 +206,7 @@ const translateField = (field: keyof FinancialData): string => {
     monthly_debt_repayment: "החזר חוב חודשי",
     difference_after_repayment: "יתרה לאחר החזרת חובות",
     short_term_savings: "חיסכון קצר מועד",
-    long_term_savings: "חיסכון ארוך מועד",
+    long_term_savings: "חיסכון ארוך מועד"
   };
   return map[field] || field;
 }
