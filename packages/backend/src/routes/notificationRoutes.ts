@@ -1,21 +1,20 @@
-import express from 'express';
-import { getNotifications, createNotification, deleteNotification, updateNotification } from '../controllers/notificationController';
+import { Router } from 'express';import { getNotifications, createNotification, deleteNotification, updateNotification } from '../controllers/notificationController';
 import { validateRequest } from '../middlewares/validateRequest';
 import { authMiddleware } from '../middlewares/authMiddleware';
 
-const router = express.Router();
+const router: Router = Router();
 
 router.use(authMiddleware);
 
 router.get(
-  '/notifications',
-  validateRequest(['userId'], 'query'),
+  '/',
+  validateRequest(['user_id'], 'query'),
   getNotifications
 );
 
 router.post(
-  '/notifications',
-  validateRequest(['userId', 'type', 'content', 'dateTime'], 'body'),
+  '/',
+  validateRequest(['user_id', 'type', 'content', 'date_time'], 'body'),
   createNotification
 );
 
