@@ -31,7 +31,7 @@ export default function FamilyTable() {
     }
   };
   const openFamilyCard = (id: string) => {
-    navigate(`/FamilyCard/`);
+    navigate(`/FamilyCard/${id}`);
   };
 
   const openMeetingForm = (id: string) => {

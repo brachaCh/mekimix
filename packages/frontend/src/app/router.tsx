@@ -8,6 +8,7 @@ import MentorDashboard from '../pages/MentorDashboard';
 import AdminDashboard from '../pages/AdminDashboard';
 import MeetingHistoryPage from '../pages/MeetingHistoryPage';
 import Login from '../pages/Login';
+import FamilyTable from '../pages/FamilyTable';
 
 const Router = () => {
   return (
@@ -22,6 +23,8 @@ const Router = () => {
       <Route path="/income-vs-expenses" element={<IncomeVsExpenses />} /> 
       <Route path="/meetings" element={<MeetingsPage />} /> 
       <Route path="/meeting-history/:familyId" element={<MeetingHistoryPage />} />
+            <Route path="/FamilyTable" element={<FamilyTable />} /> 
+
     </Routes>
   );
 };
