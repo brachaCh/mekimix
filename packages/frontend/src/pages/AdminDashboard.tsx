@@ -1,10 +1,13 @@
+import { useSelector } from "react-redux";
 import Button from "../components/UI/Button";
+import { selectCurrentUser } from "../store/slices/authSlice";
 
 const AdminDashboard = () => {
+     const user = useSelector(selectCurrentUser);
   return (
     <div className="p-6 min-h-screen font-sans bg-background text-text-main text-right">
       <header className="text-center mb-10">
-        <h1 className="text-3xl font-bold text-primary">שלום ל- (שם המנהל)</h1>
+        <h1 className="text-3xl font-bold text-primary">שלום ל- {user?.name}</h1>
       </header>
       <div className="flex justify-end gap-4 mb-10">
         <div className="w-40 h-16 bg-background border border-border shadow-card rounded-xl flex items-center justify-center font-semibold">

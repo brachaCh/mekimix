@@ -4,7 +4,7 @@ import Router from './router';
 const App = () => {
   return (
     <BrowserRouter>
-      <Router />
+      <Router/>
     </BrowserRouter>
   );
 };
