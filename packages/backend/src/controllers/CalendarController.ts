@@ -27,7 +27,6 @@ const { data, error } = await supabase
   res.json(data);
 };
 
-
 export const getMeetingsByMonth = async (req: Request, res: Response) => {
   const { mentorId, month } = req.query; 
   const startDate = new Date(`${month}-01`);
