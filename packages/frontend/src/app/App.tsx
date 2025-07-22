@@ -7,7 +7,7 @@ import MeetingForm from '../components/MeetingForm';
 const App = () => {
   return (
     <BrowserRouter>
-      <PdfGenerator />
+      <Router />
     </BrowserRouter>
   );
 };
