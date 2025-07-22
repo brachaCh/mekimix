@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
 import { supabase } from '../services/supabaseClient';
-import { emailService } from '../services/emailService'; 
+import { emailService } from '../services/emailService';
 
 export const getMeetingsByDay = async (req: Request, res: Response) => {
   const { mentorId, date } = req.query;

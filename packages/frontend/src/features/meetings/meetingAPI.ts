@@ -1,12 +1,18 @@
-import axios from 'axios';
+export {
+  useDeleteMeetingMutation,
+  useUpdateMeetingMutation,
+  useCreateMeetingMutation
+} from '../../api/MeetingsApi';
 
 const meetingAPI = {
-  deleteMeeting: (id: string) => {
-    return axios.delete(`/api/meetings/${id}`);
+  deleteMeeting: () => {
+    console.warn('This method is deprecated. Use useDeleteMeetingMutation hook instead.');
   },
-
-  updateMeeting: (id: string, updatedData: any) => {
-    return axios.put(`/api/meetings/${id}`, updatedData);
+  updateMeeting: () => {
+    console.warn('This method is deprecated. Use useUpdateMeetingMutation hook instead.');
+  },
+  createMeeting: () => {
+    console.warn('This method is deprecated. Use useCreateMeetingMutation hook instead.');
   }
 };
 

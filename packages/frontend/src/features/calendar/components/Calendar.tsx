@@ -1,11 +1,12 @@
+
 import React, { useState } from 'react';
 import { format, getDate } from 'date-fns';
 import { he } from 'date-fns/locale';
 import { ChevronLeft, ChevronRight, CalendarClock } from 'lucide-react';
 import { useCalendar } from '../hook/useCalendar';
 import { useGetMeetingsByMonthQuery } from '../calendarAPI';
-import { selectMeetingsForMonth } from '../../../store/slices/calendarSlice';
 import DailyMeetingsSidebar from './DailyMeetingsSidebar';
+import UpcomingMeetingsList from './UpcomingMeetingsList'; 
 
 const mentorId = '170532c7-898e-43ca-b4c3-43f210a12353';
 const WEEKDAYS_HEBREW = ['א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ש'];
@@ -40,8 +41,9 @@ const Calendar = () => {
 
   return (
     <div className="min-h-screen bg-background p-4 font-sans">
-      <div className="max-w-4xl mx-auto">
-        <div className="bg-secondary shadow-card rounded-2xl overflow-hidden border border-border">
+      <div className="max-w-6xl mx-auto flex gap-6"> 
+        
+        <div className="flex-1 bg-secondary shadow-card rounded-2xl overflow-hidden border border-border">
           <div className="bg-gradient-to-r from-primary to-highlight p-6">
             <div className="flex items-center justify-between">
               <button
@@ -127,6 +129,10 @@ const Calendar = () => {
           </div>
         </div>
 
+        <div className="w-96">
+          <UpcomingMeetingsList mentorId={mentorId} />
+        </div>
+
         {selectedDate && (
           <DailyMeetingsSidebar
             date={selectedDate}
@@ -135,9 +141,13 @@ const Calendar = () => {
               throw new Error('Function not implemented.');
             } }          />
         )}
+
       </div>
     </div>
   );
 };
 
 export default Calendar;
+
+
+
