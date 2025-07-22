@@ -27,7 +27,7 @@ const ResetPasswordForm = () => {
 
     const onSubmit = async (data: resetPasswordInput) => {
         try {
-            const res = await resetPassword({
+            await resetPassword({
                 token,
                 password: data.password,
                 confirmPassword: data.confirmPassword,
