@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import { CardSimple } from "../components/UI/Card";
-import Button from "../components/UI/Button";
 import Input from "../components/UI/Input";
 import { UserIcon, MailIcon, PhoneIcon, MapPinIcon } from "lucide-react";
 import MeetingDateSearch from "../components/MeetingDateSearch";
