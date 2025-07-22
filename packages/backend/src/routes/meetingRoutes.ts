@@ -13,7 +13,7 @@ import {
   createMeetingController,
   
 } from "../controllers/meetingController";
-import { createMeeting } from "../controllers/calendarController1";
+import { createMeeting } from "../controllers/calendarController";
 import router from './dashboardRoutes';
 
 
