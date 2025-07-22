@@ -63,12 +63,12 @@ export const createMeeting = async (req: Request, res: Response) => {
 
   if (data && data.length > 0) {
     const meeting = data[0];
-try {
-  console.log('Sending confirmation email for meeting:', meeting);
-  await emailService.sendMeetingConfirmation(meeting);
-} catch (emailError) {
-  console.error('Failed to send confirmation email:', emailError);
-}
+    try {
+      console.log('Sending confirmation email for meeting:', meeting);
+      await emailService.sendMeetingConfirmation(meeting);
+    } catch (emailError) {
+      console.error('Failed to send confirmation email:', emailError);
+    }
   }
   res.status(201).json(data);
 };
