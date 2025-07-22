@@ -6,6 +6,7 @@ import { skipToken } from '@reduxjs/toolkit/query';
 import { useGetPdfDataQuery } from '../api/PDFApi';
 import { jsPDF } from 'jspdf';
 import AlefNormal from './AlefFont';
+import ImgMekimi from './ImgMekimi';
 
 const PdfDownloader: React.FC = () => {
   const currentMeeting = useSelector(selectCurrentMeeting);
@@ -19,72 +20,102 @@ const PdfDownloader: React.FC = () => {
   const rtl = (text: string) => text.split('').reverse().join('');
 
   const handleDownload = () => {
-    if (!data) return;
+  if (!data) return;
 
-    const doc = new jsPDF();
+  const doc = new jsPDF();
+  doc.addFileToVFS('Alef-Regular.ttf', AlefNormal);
+  doc.addFont('Alef-Regular.ttf', 'Alef', 'normal');
+  doc.setFont('Alef');
+  doc.setFontSize(14);
 
-    doc.addFileToVFS('Alef-Regular.ttf', AlefNormal);
-    doc.addFont('Alef-Regular.ttf', 'Alef', 'normal');
-    doc.setFont('Alef');
+doc.addImage(ImgMekimi, 'PNG', 160, 10, 30, 30);
+
+  let y = 20;
+
+  doc.setFontSize(18);
+  doc.text(rtl('דו"ח פגישה'), 105, y, { align: 'center' });
+  y += 10;
+  doc.setFontSize(14);
+  doc.line(20, y, 190, y);
+  y += 10;
+
+  const addLine = (label: string, value: string | number) => {
+    doc.text(rtl(`${label} ${value}`), 180, y, { align: 'right' });
+    y += 10;
+  };
+
+  addLine('מספר פגישה:', data.meeting.meeting_number);
+  addLine('תאריך:', new Date(data.meeting.date).toLocaleDateString('he-IL'));
+  addLine('מיקום:', data.meeting.location);
+
+  data.meeting.attendees.forEach((attendee: string) => {
+    addLine('נוכח:', attendee);
+  });
+
+  y += 5;
+  doc.setFontSize(16);
+  doc.text(rtl('נתונים פיננסיים'), 180, y, { align: 'right' });
+  y += 5;
+  doc.line(120, y, 190, y); 
+  y += 10;
+  doc.setFontSize(14);
+
+  addLine('סך הכנסות:', data.financialData.total_income);
+  addLine('סך הוצאות:', data.financialData.total_expenses);
+  addLine('יתרה:', data.financialData.income_expense_difference);
+  addLine('חוב נוכחי:', data.financialData.current_debt_amount);
+  addLine('החזר חד פעמי:', data.financialData.one_time_debt_repayment);
+  addLine('החזר חודשי:', data.financialData.monthly_debt_repayment);
+
+  if (data.tasks && data.tasks.length > 0) {
+    y += 10;
+    doc.setFontSize(16);
+    doc.text(rtl('משימות'), 180, y, { align: 'right' });
+    y += 5;
+    doc.line(120, y, 190, y); 
+    y += 10;
     doc.setFontSize(12);
 
-    let y = 20;
+    const tableHeaders = ['#', 'תיאור', 'סטטוס', 'הערות'];
+    const columnWidths = [10, 60, 40, 60];
+    const startX = 200;
+    let currentY = y;
 
-    doc.text(rtl(`מספר פגישה: ${data.meeting.meeting_number}`), 180, y, { align: 'right' });
-    y += 10;
-    doc.text(rtl(`תאריך: ${new Date(data.meeting.date).toLocaleDateString('he-IL')}`), 180, y, { align: 'right' });
-    y += 10;
-    doc.text(rtl(`מיקום: ${data.meeting.location}`), 180, y, { align: 'right' });
-    y += 10;
+    const drawRow = (rowData: string[], rowY: number) => {
+      let x = startX;
+      rowData.forEach((cell, index) => {
+        const cellWidth = columnWidths[index];
+        x -= cellWidth;
+        doc.text(rtl(cell), x + cellWidth - 2, rowY, { align: 'right' });
+        doc.rect(x, rowY - 5, cellWidth, 10); 
+      });
+    };
 
-    data.meeting.attendees.forEach((attendee: string) => {
-      doc.text(rtl(`נוכח: ${attendee}`), 180, y, { align: 'right' });
-      y += 10;
+    drawRow(tableHeaders, currentY);
+    currentY += 12;
+
+    data.tasks.forEach((task, index) => {
+      const row = [
+        (index + 1).toString(),
+        task.description || 'אין',
+        task.status || 'אין',
+        task.comments || 'אין',
+      ];
+      drawRow(row, currentY);
+      currentY += 12;
+
+      if (currentY > 270) {
+        doc.addPage();
+        currentY = 20;
+      }
     });
 
-    doc.text(rtl(`סך הכנסות: ${data.financialData.total_income}`), 180, y, { align: 'right' });
-    y += 10;
-    doc.text(rtl(`סך הוצאות: ${data.financialData.total_expenses}`), 180, y, { align: 'right' });
-    y += 10;
-    doc.text(rtl(`יתרה: ${data.financialData.income_expense_difference}`), 180, y, { align: 'right' });
-    y += 10;
-    doc.text(rtl(`חוב נוכחי: ${data.financialData.current_debt_amount}`), 180, y, { align: 'right' });
-    y += 10;
-    doc.text(rtl(`החזר חד פעמי: ${data.financialData.one_time_debt_repayment}`), 180, y, { align: 'right' });
-    y += 10;
-    doc.text(rtl(`החזר חודשי: ${data.financialData.monthly_debt_repayment}`), 180, y, { align: 'right' });
-    y += 10;
+    y = currentY;
+  }
 
-    if (data.tasks && data.tasks.length > 0) {
-      y += 10;
-      doc.text(rtl('משימות:'), 180, y, { align: 'right' });
-      y += 10;
+  doc.save(`meeting-${meetingId}.pdf`);
+};
 
-      data.tasks.forEach((task, index) => {
-        console.log("🔹 כל האובייקט של המשימה:");
-        console.log(task);
-
-        console.log("🔸 שדות נבחרים:");
-        console.log("Description:", task.description);
-        console.log("Status:", task.status);
-        console.log("Comments:", task.comments);
-
-        doc.text(rtl(`${index + 1}. סטטוס: ${task.status || 'אין מידע'}`), 180, y, { align: 'right' });
-        y += 10;
-        doc.text(rtl(`   תיאור: ${task.description || 'אין מידע'}`), 180, y, { align: 'right' });
-        y += 10;
-        doc.text(rtl(`   הערות: ${task.comments || 'אין מידע'}`), 180, y, { align: 'right' });
-        y += 15;
-
-        if (y > 280) {
-          doc.addPage();
-          y = 20;
-        }
-      });
-    }
-
-    doc.save(`meeting-${meetingId}.pdf`);
-  };
 
   if (isLoading) return <div>טוען נתונים...</div>;
   if (error) return <div>שגיאה בטעינה</div>;
