@@ -2,16 +2,15 @@ import React from "react";
 import { useNavigate } from "react-router-dom";
 import Button from "../components/UI/Button";
 import TableTemplate from "../components/UI/TableTemplate";
+import { useUpdateFamilyStatusMutation } from "../api/familyAPI";
+import { Family } from "@mekimix/shared/src/types/Family";
 
-import {
-  useGetAllFamiliesQuery,
-  useUpdateFamilyStatusMutation,
-} from "../api/familyAPI";
+interface FamilyTableProps {
+  families: Family[];
+}
 
-export default function FamilyTable() {
+const FamilyTable: React.FC<FamilyTableProps> = ({ families }) => {
   const navigate = useNavigate();
-
-  const { data: families = [], isLoading } = useGetAllFamiliesQuery();
   const sortedFamilies = [...families].sort((a, b) =>
     a.family.localeCompare(b.family)
   );
@@ -41,8 +40,8 @@ export default function FamilyTable() {
   const grayButtonClasses =
     "bg-gray-300 text-gray-700 border border-gray-400 rounded px-2 py-1 hover:bg-gray-400 transition-colors duration-200";
 
-  if (isLoading) {
-    return <p className="p-6">טוען נתונים...</p>;
+  if (families.length === 0) {
+    return <p className="p-6 text-center text-gray-500">לא נמצאו משפחות.</p>;
   }
 
   return (
@@ -61,7 +60,7 @@ export default function FamilyTable() {
             <tr key={family.id} className="hover:bg-gray-50 border-t">
               <td className="px-6 py-4 border-b">{family.family}</td>
               <td className="px-6 py-4 border-b">
-                {family.name_a} ו {family.name_b}
+                {family.name_a} ו־{family.name_b}
               </td>
               <td className="px-6 py-4 border-b">
                 <select
@@ -102,4 +101,6 @@ export default function FamilyTable() {
       </TableTemplate>
     </div>
   );
-}
+};
+
+export default FamilyTable;
