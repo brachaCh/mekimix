@@ -14,11 +14,10 @@ export default function MentorSearch() {
   return (
     <input
       type="text"
-      placeholder="חפש מנטור או משפחה..."
+      placeholder="חיפוש מלווה..."
       value={search}
       onChange={handleChange}
-      className="border p-2 rounded w-full mb-4"
+      className="h-10 px-4 rounded-xl border border-border bg-white text-sm focus:outline-none focus:ring-2 focus:ring-primary"
     />
   );
 }
-
