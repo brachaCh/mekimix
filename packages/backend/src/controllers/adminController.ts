@@ -1,4 +1,4 @@
-import { getMentors, getFamilies } from "../services/admindashboardService"
+import { getMentors, getFamilies } from "../services/adminService"
 import { Request, Response } from 'express';
 import { supabase } from '../services/supabaseClient';
 

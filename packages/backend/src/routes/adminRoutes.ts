@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import {getAllMentors,getAllFamilies, updateMentorStatus} from '../controllers/admindashboardController';
+import {getAllMentors,getAllFamilies, updateMentorStatus} from '../controllers/adminController';
 import { authMiddleware } from '../middlewares/authMiddleware';
 
 const router: Router = Router();
