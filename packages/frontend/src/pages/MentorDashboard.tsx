@@ -22,7 +22,6 @@ const MentorDashboard = () => {
 
   const { data: families = [], isLoading } = useGetAllFamiliesQuery();
   const [filteredFamilies, setFilteredFamilies] = useState<Family[]>(families);
-
   useEffect(() => {
     setFilteredFamilies(families);
   }, [families]);
@@ -32,7 +31,6 @@ const MentorDashboard = () => {
       <header className="text-center mb-8">
         <h1 className="text-3xl font-bold text-primary">שלום ל־{user?.name}</h1>
       </header>
-
       <div className="flex justify-end mb-6 gap-4">
         <CardSimple className="w-40 h-16 flex items-center justify-center font-semibold">
           התראות
@@ -81,7 +79,6 @@ const MentorDashboard = () => {
           לצפייה ביומן האישי
         </div>
       </div>
-
       <div className="flex flex-col md:flex-row justify-between items-center mb-6 gap-4">
         <div className="w-full md:w-2/3">
           <FamilySearch
@@ -98,7 +95,6 @@ const MentorDashboard = () => {
           יצירת משפחה חדשה
         </Button>
       </div>
-
       <CardSimple className="w-full p-4">
         {isLoading ? (
           <p className="text-center">טוען נתונים...</p>
