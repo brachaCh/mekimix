@@ -1,4 +1,3 @@
-
 import { configureStore } from '@reduxjs/toolkit';
 import { baseApi } from '../app/baseApi';
 import { calendarApi } from '../features/calendar/calendarAPI';
@@ -13,7 +12,7 @@ export const store = configureStore({
     [calendarApi.reducerPath]: calendarApi.reducer,
     calendarFilters: calendarFiltersReducer,
     dashboard: dashboardSliceReducer,
-    currentMeeting: meetingsReducer,
+    meetings: meetingsReducer, 
     calendar: calendarReducer,
   },
   middleware: (getDefaultMiddleware) =>

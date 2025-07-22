@@ -3,12 +3,12 @@ import meetingsReducer from './slices/meetingsSlice';
 import dashboardSliceReducer from './slices/dashboardSlice';
 import calendarFiltersReducer from './slices/calendarFiltersSlice';
 import calendarReducer from './slices/calendarSlice';
-import authReducer from '../store/slices/authSlice';
 import { baseApi } from '../app/baseApi';
 import { calendarApi } from '../features/calendar/calendarAPI';
 import { notificationApi } from '../features/notifications/notificationsAPI';
 import notificationsReducer from './slices/notificationsSlice';
 import mentorsFiltersReducer from './slices/mentorsFiltersSlice'
+import authReducer from './slices/authSlice';
 
 console.log(':mag: meetingsReducer imported:', meetingsReducer);
 

@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { usePreviousMeetings } from "../features/meetings/hooks/usePreviousMeetings";
 import type { Meeting } from "../../../shared/src/types/Meeting";
-import MeetingDateSearch from "../components/MeetingDateSearch"; // ודא שהנתיב נכון
+import MeetingDateSearch from "../components/MeetingDateSearch"; 
 
 interface MeetingHistoryProps {
   familyId: string;
@@ -90,12 +90,7 @@ const MeetingHistory: React.FC<MeetingHistoryProps> = ({ familyId }) => {
                     >
                       עריכה
                     </button>
-                    <button
-                      onClick={() => alert("מחיקה טרם מומשה")}
-                      className="bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600 transition"
-                    >
-                      מחיקה
-                    </button>
+    
                   </td>
                 </tr>
               ))
