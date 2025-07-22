@@ -15,7 +15,6 @@ import MeetingForm from '../components/MeetingForm';
 import NotificationList from '../components/NotificationList';
 import AddFamilySection from '../components/AddFamilySection';
 import MentorSearch from '../components/MentorSearch';
-import FamilyDashboard from '../pages/FamilyDashboard';
 
 const Router = () => {
   return (
@@ -24,7 +23,6 @@ const Router = () => {
       <Route path='/login' element={<Login/>}/>
       <Route path='/mentorsTable' element={<MentorsTable/>}/>
       <Route path="/families/:id" element={<FamilyProfile />} />
-      <Route path="/familiess" element={<FamilyDashboard />} />
       <Route path="/profile/:id" element={<UserProfile />} /> 
       <Route path="/admin-dashboard" element={<AdminDashboard />} />
       <Route path="/mentor-dashboard" element={<MentorDashboard />} />
