@@ -4,6 +4,7 @@ import { z } from 'zod'
 import { loginSchema } from '../features/auth/authSchema'
 import FormInput from './FormInput'
 import Button from "../components/UI/Button"
+import { Link } from 'react-router-dom';
 
 type FormData = z.infer<typeof loginSchema>
 
@@ -51,6 +52,8 @@ const LoginForm = ({ onSubmit, isLoading, message, error }: Props) => {
 
       {message && <p className="text-success text-center text-sm font-medium">{message}</p>}
       {error &&<p className="text-danger text-center text-sm font-medium">{error}</p>}
+
+      <Link to="/forgot-password" className="underline text-black hover:text-gray-700">שכחתי סיסמה?</Link>
       
     </form>
   )
