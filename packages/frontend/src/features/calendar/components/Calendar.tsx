@@ -7,10 +7,11 @@ import { useCalendar } from '../hook/useCalendar';
 import { useGetMeetingsByMonthQuery } from '../calendarAPI';
 import DailyMeetingsSidebar from './DailyMeetingsSidebar';
 import UpcomingMeetingsList from './UpcomingMeetingsList'; 
+import { useSelector } from 'react-redux';
+import { selectCurrentUser } from '../../../store/slices/authSlice';
 
-const mentorId = '170532c7-898e-43ca-b4c3-43f210a12353';
+ 
 const WEEKDAYS_HEBREW = ['א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ש'];
-const COLORS = ['#90cdf4', '#48bb78', '#63b3ed', '#38a169', '#bee3f8', '#9ae6b4'];
 
 const Calendar = () => {
   const {
@@ -20,12 +21,15 @@ const Calendar = () => {
     goToPrevMonth,
   } = useCalendar();
 
+  const currentUser=useSelector(selectCurrentUser);
+  const mentorId = currentUser?.id || '';
+
   const [selectedDate, setSelectedDate] = useState<Date | null>(null);
   const [selectedMeetings, setSelectedMeetings] = useState<any[]>([]);
 
   const monthStr = format(currentDate, 'yyyy-MM');
-  const { data: monthMeetings = [], isLoading } = useGetMeetingsByMonthQuery({ mentorId, month: monthStr });
-
+  const { data: monthMeetings = [] } = useGetMeetingsByMonthQuery({ mentorId, month: monthStr });
+  console.log('Month Meetings:', monthMeetings);
   const handleDayClick = (date: Date) => {
     const meetingsForDay = monthMeetings.filter((meeting) =>
       meeting.date.startsWith(format(date, 'yyyy-MM-dd'))
@@ -41,8 +45,7 @@ const Calendar = () => {
 
   return (
     <div className="min-h-screen bg-background p-4 font-sans">
-      <div className="max-w-6xl mx-auto flex gap-6"> 
-        
+      <div className="w-[1200px] mx-auto flex gap-6 px-6"> 
         <div className="flex-1 bg-secondary shadow-card rounded-2xl overflow-hidden border border-border">
           <div className="bg-gradient-to-r from-primary to-highlight p-6">
             <div className="flex items-center justify-between">
@@ -86,7 +89,7 @@ const Calendar = () => {
                   key={index}
                   onClick={() => isCurrentMonth && handleDayClick(date)}
                   className={`
-                    h-28 border-b border-r border-border p-2 transition-all duration-200 relative
+                    h-16 border-b border-r border-border p-2 transition-all duration-200 relative
                     ${isCurrentMonth ? 'cursor-pointer hover:bg-blue-light hover:shadow-sm' : 'text-gray-300 bg-muted cursor-default'}
                     ${isSelected ? 'bg-primary/10 ring-2 ring-primary/30' : ''}
                     ${isToday ? 'bg-highlight/5' : ''}
@@ -116,7 +119,7 @@ const Calendar = () => {
                       <div className="mt-auto">
                         <div className="flex items-center justify-center gap-1 bg-info/10 rounded-lg px-2 py-1">
                           <CalendarClock className="w-3 h-3 text-info" />
-                          <span className="text-xs font-medium text-info">
+                          <span className="text-xs font-medium text-info leading-none">
                             {meetingsForDay.length}
                           </span>
                         </div>
@@ -130,6 +133,7 @@ const Calendar = () => {
         </div>
 
         <div className="w-96">
+      <p>mentorId {mentorId}</p>          
           <UpcomingMeetingsList mentorId={mentorId} />
         </div>
 
