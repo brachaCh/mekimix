@@ -8,8 +8,6 @@ interface NotificationItemProps {
   onDelete: (id: string) => void;
   onUpdate: (id: string) => void;
   onUpdateStatus: (id: string, status: "read" | "unread") => void;
-
-
   disabled?: boolean;
 }
 export const NotificationItem: React.FC<NotificationItemProps> = ({
@@ -45,8 +43,8 @@ export const NotificationItem: React.FC<NotificationItemProps> = ({
       </div>
       <div className="flex justify-start gap-2 mt-2">
         <Button
-          variant="outline" // ← תומך
-          className={isUnread ? "border-green-600 text-green-600" : ""} // ← שינוי סגנון בהתבסס על סטטוס
+          variant="outline" 
+          className={isUnread ? "border-green-600 text-green-600" : ""} 
           size="sm"
           onClick={() => onUpdateStatus(id, isUnread ? "read" : "unread")}
           disabled={disabled}
@@ -57,6 +55,7 @@ export const NotificationItem: React.FC<NotificationItemProps> = ({
         <Button variant="outline" size="sm" onClick={() => onUpdate(id,)} disabled={disabled}>
           ערוך
         </Button>
+        
         <Button variant="danger" size="sm" onClick={() => onDelete(id)} disabled={disabled}>
           מחק
         </Button>
