@@ -1,11 +1,11 @@
 import { supabase } from './supabaseClient';
-import type { FinancialData } from '../../../shared/src/types/FinancialData'; // תתאימי לפי המבנה שלך
+import type { FinancialData } from '../../../shared/src/types/FinancialData';
 
 export const getFinancialDataById = async (financialDataId: string): Promise<FinancialData | null> => {
   const { data, error } = await supabase
-    .from('financial_data')         // ודאי שזה שם הטבלה שלך
+    .from('financial_data')         
     .select('*')
-    .eq('id', financialDataId)     // חיפוש לפי המזהה של הנתונים הפיננסיים
+    .eq('id', financialDataId) 
     .single();
 
   if (error) {

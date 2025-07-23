@@ -1,9 +1,6 @@
 import express, { Request, Response } from "express";
-import { updateTask, createTask, getTasks ,deleteTask,getTaskById, getTasksByFamilyId, getOpenTasksByFamily} from "../controllers/taskController";
+import { updateTask, createTask, getTasks, deleteTask, getTaskById, getOpenTasksByFamily } from "../controllers/taskController";
 const router = express.Router();
-
-router.get('/getTasks', getTasks);
-router.get('/getTasksByFamilyId', getTasksByFamilyId);
 
 router.get('/getTasks', getTasks);
 router.get('/getOpenTasksByFamily', getOpenTasksByFamily);

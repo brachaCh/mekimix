@@ -121,14 +121,12 @@ doc.addImage(ImgMekimi, 'PNG', 160, 10, 30, 30);
   if (error) return <div>שגיאה בטעינה</div>;
 
   return (
-    <div className="p-4 border rounded shadow">
       <button
         onClick={handleDownload}
         className="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600"
       >
         הורד PDF
       </button>
-    </div>
   );
 };
 

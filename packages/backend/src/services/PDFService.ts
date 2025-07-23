@@ -1,5 +1,5 @@
 import { getFinancialDataById } from './financialService';
-import { getMeetingById } from './meetingService'; // נניח שכבר יש לך את זה
+import { getMeetingById } from './meetingService'; 
 import { getTasksServiceByFamilyId } from './taskService';
 
 export async function getPdfData(meetingId: string, familyId: string) {

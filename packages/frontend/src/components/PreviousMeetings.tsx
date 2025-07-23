@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import { useDeleteMeetingMutation } from '../api/MeetingsApi';
 import { Meeting } from '../../../shared/src/types/Meeting';
 
 interface PreviousMeetingsProps {
@@ -15,17 +14,6 @@ const PreviousMeetings: React.FC<PreviousMeetingsProps> = ({
 }) => {
   const [editingMeetingId, setEditingMeetingId] = useState<string | null>(null);
   const [formData, setFormData] = useState<Partial<Meeting>>({});
-  const [deleteMeeting, { isLoading: isDeleting }] = useDeleteMeetingMutation();
-
-  const handleDelete = async (id: string) => {
-    try {
-      await deleteMeeting(id).unwrap();
-    } catch (error: any) {
-      console.error("שגיאה במחיקת הפגישה:", error);
-      alert("שגיאה במחיקת הפגישה: " + (error.response?.data?.message || error.message));
-    }
-  };
-
 
   const handleEditClick = (meeting: Meeting) => {
     setEditingMeetingId(meeting.id);
@@ -123,7 +111,6 @@ const PreviousMeetings: React.FC<PreviousMeetingsProps> = ({
                 ) : (
                   <>
                     <button onClick={() => handleEditClick(meeting)}>ערוך</button>
-                    <button onClick={() => handleDelete(meeting.id)}>מחק</button>
                   </>
                 )}
               </td>
