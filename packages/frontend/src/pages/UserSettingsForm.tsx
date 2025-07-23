@@ -1,7 +1,8 @@
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useUpdateUserMutation } from '../features/users/usersAPI';
+import { useUpdateUserMutation } from '../api/userAPI';
+
 
 const schema = z.object({
   name: z.string().min(5, 'השם חייב להיות לפחות 5 תווים'),

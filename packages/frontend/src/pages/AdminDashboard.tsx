@@ -1,9 +1,21 @@
+import React, { useState, useEffect } from "react";
 import { useSelector } from "react-redux";
 import Button from "../components/UI/Button";
 import { selectCurrentUser } from "../store/slices/authSlice";
+import { useGetAllFamiliesQuery } from "../api/familyAPI";
+import FamilySearch from "../components/FamilySearch";
+import FamilyTable from "./FamilyTable";
+import { Family } from "../../../shared/src/types/Family";
 
 const AdminDashboard = () => {
-     const user = useSelector(selectCurrentUser);
+  const user = useSelector(selectCurrentUser);
+  const { data: families = [], isLoading } = useGetAllFamiliesQuery();
+  const [filteredFamilies, setFilteredFamilies] = useState<Family[]>(families);
+
+  useEffect(() => {
+    setFilteredFamilies(families);
+  }, [families]);
+
   return (
     <div className="p-6 min-h-screen font-sans bg-background text-text-main text-right">
       <header className="text-center mb-10">
@@ -50,22 +62,21 @@ const AdminDashboard = () => {
       <div className="mb-8 bg-background border border-border shadow-card rounded-xl p-4">
         <div className="flex flex-col gap-4 mb-4 sm:flex-row sm:justify-between sm:items-center">
           <h2 className="text-lg font-semibold">רשימת משפחות</h2>
-          <div className="flex gap-2 flex-col sm:flex-row sm:items-center sm:ml-auto">
-            <input
-              type="text"
-              placeholder="חיפוש משפחה..."
-              className="h-10 px-4 rounded-xl border border-border bg-white text-sm focus:outline-none focus:ring-2 focus:ring-primary"
-            />
+          <div className="flex gap-2 flex-col sm:flex-row sm:items-center sm:ml-auto w-full sm:w-auto">
+            <FamilySearch families={families} onSearchResultsChange={setFilteredFamilies} />
             <Button size="sm">יצירת משפחה חדשה</Button>
           </div>
         </div>
-        <div className="h-32 bg-muted flex items-center justify-center rounded-xl text-gray-600">
-          מקום לטבלת משפחות
-        </div>
+        {isLoading ? (
+          <p className="text-center">טוען נתונים...</p>
+        ) : filteredFamilies.length === 0 ? (
+          <p className="text-center text-gray-500">לא נמצאו משפחות תואמות</p>
+        ) : (
+          <FamilyTable families={filteredFamilies} />
+        )}
       </div>
     </div>
   );
 };
 
-export default AdminDashboard
-
+export default AdminDashboard;

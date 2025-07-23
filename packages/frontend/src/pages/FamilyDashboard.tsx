@@ -1,13 +1,16 @@
-import React from "react";
+import React, { useState } from "react";
 import { CardSimple } from "../components/UI/Card";
-import Button from "../components/UI/Button";
 import Input from "../components/UI/Input";
 import { UserIcon, MailIcon, PhoneIcon, MapPinIcon } from "lucide-react";
+import MeetingDateSearch from "../components/MeetingDateSearch";
+import NewMeetingButton from "../components/NewMeetingButton";
 import MeetingHistory from "../components/MeetingHistory";
 import { useParams } from "react-router-dom";
 
 const FamilyDashboard = () => {
+  const [taskDateSearch, setTaskDateSearch] = useState("");
   const { id: familyId } = useParams<{ id: string }>();
+
   return (
     <div className="p-6 min-h-screen text-right font-sans bg-background text-text-main">
       <header className="text-center mb-8">
@@ -31,9 +34,7 @@ const FamilyDashboard = () => {
           </p>
           <p className="text-sm">מספר ילדים: 5</p>
           <p className="text-sm">מצב משפחתי</p>
-          <Button className="mt-4" variant="outline" size="sm">
-            הוסף פגישה
-          </Button>
+          <NewMeetingButton />
         </CardSimple>
 
         <div className="lg:col-span-2">
