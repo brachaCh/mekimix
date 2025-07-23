@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import { useDeleteMeetingMutation } from '../api/MeetingsApi';
 import { Meeting } from '../../../shared/src/types/Meeting';
 
 interface PreviousMeetingsProps {

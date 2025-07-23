@@ -47,6 +47,5 @@ Body: מספר הפגישה: ${meeting.meeting_number}
       </div>
     `;
     await sendEmail(to, "שחזור סיסמה", html);
-    ;
   }
 };
