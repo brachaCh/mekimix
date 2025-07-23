@@ -1,6 +1,7 @@
 import { supabase } from "./supabaseClient";
 import type { Meeting } from "../../../shared/src/types/Meeting";
 import type { FinancialData } from "../../../shared/src/types/FinancialData";
+import { TaskStatus } from "@mekimix/shared/src/types/Task";
 
 export const getMeetingsForFamily = async (
   familyId: string,
@@ -37,40 +38,6 @@ export const getAllMeetings = async (): Promise<Meeting[]> => {
 };
 
 
-
-
-
-export const carryOverFromPreviousMeeting = async (
-  currentMeetingID: string,
-  currentFamilyID: string
-): Promise<void> => {
-  const previousMeet = await getPreviousMeet(currentFamilyID);
-  if (!previousMeet) {
-    console.warn("No previous meeting found.");
-    return;
-  }
-  const lastMeetingId = previousMeet.id;
-  const { error } = await supabase
-    .from("tasks")
-    .update({ meeting_id: currentMeetingID ,original_meeting_id: lastMeetingId })
-    .eq("family_id", currentFamilyID)
-    .eq("meeting_id", lastMeetingId)
-    .eq("is_complete", false);
-
-  if (error) {
-    throw error;
-  }
-};
-
-const getPreviousMeet = async (
-  familyId: string,
-): Promise<Meeting|null> => {
-  let data = await getMeetingsForFamily(familyId, "dateDesc");
-  if (data.length > 0) {
-    return data[0];
-  }
-  return null;
-};
 
 function mapMeetingToCamelCase(meeting: any): Meeting {
   return {
@@ -264,6 +231,7 @@ export async function createMeeting(
     }
 
     console.log('Meeting saved successfully:', data);
+    carryOverFromPreviousMeeting(data.id, data.family_id);
     return mapMeetingToCamelCase(data);
   } catch (error) {
     console.error('An unexpected error occurred while creating meeting:', error);
@@ -316,4 +284,37 @@ export const getMentorEmailById = async (mentorId: string): Promise<string | nul
     return null;
   }
   return data.email;
+};
+
+export const carryOverFromPreviousMeeting = async (
+  currentMeetingID: string,
+  currentFamilyID: string
+): Promise<void> => {
+  const previousMeet = await getPreviousMeet(currentFamilyID);
+  if (!previousMeet) {
+    console.warn("No previous meeting found.");
+    return;
+  }
+  const lastMeetingId = previousMeet.id;
+  const { error } = await supabase
+    .from("tasks")
+    .update({ meeting_id: currentMeetingID, original_meeting_id: lastMeetingId })
+    .eq("family_id", currentFamilyID)
+    .eq("meeting_id", lastMeetingId)
+    .in("status", [TaskStatus.PENDING, "בתהליך"]);
+  console.log(`Carrying over tasks from meeting ${lastMeetingId} to ${currentMeetingID} for family ${currentFamilyID}`);
+  if (error) {
+    throw error;
+  }
+};
+
+const getPreviousMeet = async (
+  familyId: string,
+): Promise<Meeting | null> => {
+  let data = await getMeetingsForFamily(familyId, "dateDesc");
+  console.log("Previous meetings:", data[0].id);
+  if (data.length > 0) {
+    return data[0];
+  }
+  return null;
 };
