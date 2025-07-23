@@ -7,6 +7,7 @@ interface NotificationItemProps {
   status: "read" | "unread";
   onDelete: (id: string) => void;
   onUpdate: (id: string) => void;
+  disabled?: boolean;
 }
 export const NotificationItem: React.FC<NotificationItemProps> = ({
   id,
@@ -15,6 +16,7 @@ export const NotificationItem: React.FC<NotificationItemProps> = ({
   status,
   onDelete,
   onUpdate,
+  disabled,
 }) => {
   const displayDate = date_time instanceof Date && !isNaN(date_time.getTime())
   ? date_time.toLocaleString("he-IL", {
@@ -36,10 +38,10 @@ export const NotificationItem: React.FC<NotificationItemProps> = ({
         </div>
       </div>
       <div className="flex justify-start gap-2 mt-2">
-        <Button variant="outline" size="sm" onClick={() => onUpdate(id)}>
+        <Button variant="outline" size="sm" onClick={() => onUpdate(id)}  disabled={disabled}>
           ערוך
         </Button>
-        <Button variant="danger" size="sm" onClick={() => onDelete(id)}>
+        <Button variant="danger" size="sm" onClick={() => onDelete(id)} disabled={disabled}>
           מחק
         </Button>
       </div>

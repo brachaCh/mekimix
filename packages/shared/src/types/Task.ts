@@ -1,8 +1,8 @@
 import { BaseEntity } from "./BaseEntity";
 
 export enum TaskStatus {
-  PENDING = 'pending',
-  COMPLETED = 'completed',
+  PENDING = 'בתהליך',
+  COMPLETED = 'הושלם',
 }
 
 export interface Task extends BaseEntity {
