@@ -3,15 +3,17 @@ import { CardSimple } from "../components/UI/Card";
 import Button from "../components/UI/Button";
 import Input from "../components/UI/Input";
 import { UserIcon, MailIcon, PhoneIcon, MapPinIcon } from "lucide-react";
+import MeetingHistory from "../components/MeetingHistory";
+import { useParams } from "react-router-dom";
 
 const FamilyDashboard = () => {
+  const { id: familyId } = useParams<{ id: string }>();
   return (
     <div className="p-6 min-h-screen text-right font-sans bg-background text-text-main">
       <header className="text-center mb-8">
         <h1 className="text-3xl font-bold text-primary">לוח משפחה</h1>
       </header>
 
-      
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8 items-start">
         <CardSimple className="flex flex-col items-center text-center p-6">
           <div className="mb-4">
@@ -47,9 +49,7 @@ const FamilyDashboard = () => {
         </div>
       </div>
 
-      
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        
         <CardSimple className="p-4">
           <h2 className="text-lg font-semibold mb-2">היסטורית משימות</h2>
           <Input placeholder="חיפוש לפי משימה..." className="mb-4" />
@@ -80,9 +80,10 @@ const FamilyDashboard = () => {
           </table>
         </CardSimple>
 
-        
         <CardSimple className="p-4">
-          <h2 className="text-lg font-semibold mb-2">היסטורית פגישות</h2>
+          <MeetingHistory familyId={familyId!} />
+
+          {/* <h2 className="text-lg font-semibold mb-2">היסטורית פגישות</h2>
           <div className="flex gap-2 mb-4">
             <Input placeholder="חיפוש..." />
             <Input type="date" className="w-40" />
@@ -111,7 +112,7 @@ const FamilyDashboard = () => {
                 </td>
               </tr>
             </tbody>
-          </table>
+          </table> */}
         </CardSimple>
       </div>
     </div>
