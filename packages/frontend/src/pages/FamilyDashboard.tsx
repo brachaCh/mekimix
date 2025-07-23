@@ -82,37 +82,6 @@ const FamilyDashboard = () => {
 
         <CardSimple className="p-4">
           <MeetingHistory familyId={familyId!} />
-
-          {/* <h2 className="text-lg font-semibold mb-2">היסטורית פגישות</h2>
-          <div className="flex gap-2 mb-4">
-            <Input placeholder="חיפוש..." />
-            <Input type="date" className="w-40" />
-          </div>
-          <table className="w-full text-sm text-right border border-border rounded-xl overflow-hidden">
-            <thead className="bg-muted">
-              <tr>
-                <th className="p-2">תאריך פגישה</th>
-                <th className="p-2">מספר פגישה</th>
-                <th className="p-2">פעולות</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr className="border-t border-border">
-                <td className="p-2">01/05/2023</td>
-                <td className="p-2">6</td>
-                <td className="p-2 text-blue-600 underline cursor-pointer">
-                  פרטים מחיקה עדכון
-                </td>
-              </tr>
-              <tr className="border-t border-border">
-                <td className="p-2">01/07/2023</td>
-                <td className="p-2">8</td>
-                <td className="p-2 text-blue-600 underline cursor-pointer">
-                  פרטים מחיקה עדכון
-                </td>
-              </tr>
-            </tbody>
-          </table> */}
         </CardSimple>
       </div>
     </div>
