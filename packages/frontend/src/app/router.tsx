@@ -16,6 +16,7 @@ import ForgotPasswordForm from '../components/ForgotPasswordForm';
 import ResetPasswordForm from '../components/ResetPasswordForm';
 import AddFamilySection from '../components/AddFamilySection';
 import Dashboard from '../features/calendar/pages/Dashboard';
+import CompletedTasksTable from '../components/CompletedTasksTable';
 
 const Router = () => {
   return (
@@ -38,6 +39,7 @@ const Router = () => {
       <Route path="/forgot-password" element={<ForgotPasswordForm />} />
       <Route path="/reset-password" element={<ResetPasswordForm />} />
       <Route path='/add-family' element={<AddFamilySection/>} />
+      <Route path="/task-history" element={<CompletedTasksTable />} />
     </Routes>
   );
 };

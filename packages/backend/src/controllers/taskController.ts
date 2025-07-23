@@ -50,6 +50,7 @@ export const getTasksByFamilyId = async (req: Request, res: Response) => {
     console.error("familyId missing or not a string:", family_id);
     return res.status(400).json({ error: 'Missing or invalid familyId (not a string)' });
   }
+
   if (!checkIdValidity(family_id)) {
     console.error("familyId is not a valid UUID format:", family_id);
     return res.status(400).json({ error: 'Invalid familyId format (must be UUID)' });
@@ -58,8 +59,8 @@ export const getTasksByFamilyId = async (req: Request, res: Response) => {
   try {
     const tasks = await getTasksServiceByFamilyId(family_id);
     if (!tasks) {
-      console.warn("Task not found for id:", family_id);
-      return res.status(404).json({ error: "Task not found" });
+      console.warn("Tasks not found for familyId:", family_id);
+      return res.status(404).json({ error: "Tasks not found" });
     }
 
     return res.status(200).json(tasks);
