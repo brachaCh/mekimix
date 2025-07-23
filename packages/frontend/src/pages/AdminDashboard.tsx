@@ -34,10 +34,10 @@ const AdminDashboard = () => {
           מספר המשפחות שהתווספו<br />מתחילת שנה
         </div>
         <div className="h-32 bg-background border border-border shadow-card rounded-xl flex items-center justify-center font-semibold text-center">
-          מספר המשפחות שהיו<br />בבלו מחודש יוני
+        כמה משפחות היו בלווי מתחילת שנה
         </div>
         <div className="h-32 bg-background border border-border shadow-card rounded-xl flex items-center justify-center font-semibold text-center">
-          רשימת משפחות<br />שחזרו החודש
+        רשימת משפחות שהתחילו החודש
         </div>
         <div className="h-32 bg-background border border-border shadow-card rounded-xl flex items-center justify-center font-semibold text-center">
           רשימת משפחות<br />שנפגשו החודש
