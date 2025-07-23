@@ -42,6 +42,7 @@ const NotificationList: React.FC = () => {
   const userId = currentUser?.id;
   const { data: apiNotifications, isLoading, isError } = useGetNotificationsByUserIdQuery(userId!, { skip: !userId });
   const [editDateTime, setEditDateTime] = useState("");
+  const disabled = isAddOpen || editingId !== null;
 
   useEffect(() => {
     if (apiNotifications) dispatch(setAllNotifications(apiNotifications));
@@ -151,6 +152,7 @@ const NotificationList: React.FC = () => {
             setIsAddOpen(true);
             setNewDateTime(getLocalDateTimeForInput());
           }}
+          disabled={disabled}
         >
           הוסף תזכורת
         </Button>
