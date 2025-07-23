@@ -52,7 +52,7 @@ export const carryOverFromPreviousMeeting = async (
   const lastMeetingId = previousMeet.id;
   const { error } = await supabase
     .from("tasks")
-    .update({ meeting_id: currentMeetingID ;original_meeting_id: lastMeetingId })
+    .update({ meeting_id: currentMeetingID ,original_meeting_id: lastMeetingId })
     .eq("family_id", currentFamilyID)
     .eq("meeting_id", lastMeetingId)
     .eq("is_complete", false);
