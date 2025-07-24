@@ -243,6 +243,17 @@ const NotificationList: React.FC = () => {
               status={n.status}
               onDelete={() => confirmDelete(n.id)}
               onUpdate={() => startEditing(n.id, n.content, new Date(n.date_time).toISOString())}
+              onUpdateStatus={async (id, status) => {
+                try {
+                  const updated = await updateNotification({
+                    id,
+                    updates: { status: status as NotificationStatus },
+                  }).unwrap();
+                  dispatch(updateNotificationInSlice(updated));
+                } catch (err) {
+                  alert("שגיאה בעדכון סטטוס: " + JSON.stringify(err));
+                }
+              }}
             />
           )
         )}

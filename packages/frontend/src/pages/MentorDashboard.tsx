@@ -7,15 +7,12 @@ import { Family } from '../../../shared/src/types/Family';
 import { CardSimple } from '../components/UI/Card';
 import Button from '../components/UI/Button';
 import OpenTasksCounter from '../components/OpenTasksCounter';
-import InactiveFamiliesList from '../features/families/InactiveFamiliesList';
+import { InactiveFamiliesList } from '../features/families/InactiveFamiliesList';
 import FamilySearch from '../components/FamilySearch';
 import FamilyTable from './FamilyTable';
 
-const mockFamilies = [
-  { id: '1', name: 'משפחת כהן', lastMeetingDate: '2025-06-01' },
-  { id: '2', name: 'משפחת לוי', lastMeetingDate: null },
-  { id: '3', name: 'משפחת ישראלי', lastMeetingDate: '2025-05-10' },
-];
+
+
 const MentorDashboard = () => {
   const user = useSelector(selectCurrentUser);
   const navigate = useNavigate();
@@ -46,7 +43,7 @@ const MentorDashboard = () => {
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8 text-center">
         <CardSimple className="h-32 p-0 overflow-hidden rounded-lg">
           <div className="w-full h-full">
-            <InactiveFamiliesList families={mockFamilies} />
+            <InactiveFamiliesList/>
           </div>
         </CardSimple>
 
