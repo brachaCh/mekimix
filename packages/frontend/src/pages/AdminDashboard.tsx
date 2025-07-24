@@ -79,7 +79,7 @@ const AdminDashboard = () => {
           כמה משפחות היו בלווי מתחילת שנה
         </div>
         <div className="h-32 bg-background border border-border shadow-card rounded-xl flex items-center justify-center font-semibold text-center">
-          רשימת משפחות שהתחילו החודש
+          רשימת משפחות חדשות שנפגשו החודש
         </div>
         <div className="h-32 bg-background border border-border shadow-card rounded-xl flex items-center justify-center font-semibold text-center">
           רשימת משפחות<br />שנפגשו החודש
