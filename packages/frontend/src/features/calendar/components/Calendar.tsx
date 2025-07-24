@@ -6,9 +6,10 @@ import { ChevronLeft, ChevronRight, CalendarClock } from 'lucide-react';
 import { useCalendar } from '../hook/useCalendar';
 import { useGetMeetingsByMonthQuery } from '../calendarAPI';
 import DailyMeetingsSidebar from './DailyMeetingsSidebar';
-import UpcomingMeetingsList from './UpcomingMeetingsList';
+import UpcomingMeetingsList from './UpcomingMeetingsList'; 
+import { useSelector } from 'react-redux';
+import { selectCurrentUser } from '../../../store/slices/authSlice';
 
-const mentorId = '170532c7-898e-43ca-b4c3-43f210a12353';
 const WEEKDAYS_HEBREW = ['א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ש'];
 
 const Calendar = () => {
@@ -19,12 +20,15 @@ const Calendar = () => {
     goToPrevMonth,
   } = useCalendar();
 
+  const currentUser=useSelector(selectCurrentUser);
+  const mentorId = currentUser?.id || '';
+
   const [selectedDate, setSelectedDate] = useState<Date | null>(null);
   const [selectedMeetings, setSelectedMeetings] = useState<any[]>([]);
 
   const monthStr = format(currentDate, 'yyyy-MM');
   const { data: monthMeetings = [] } = useGetMeetingsByMonthQuery({ mentorId, month: monthStr });
-
+  
   const handleDayClick = (date: Date) => {
     const meetingsForDay = monthMeetings.filter((meeting) =>
       meeting.date.startsWith(format(date, 'yyyy-MM-dd'))
@@ -40,8 +44,7 @@ const Calendar = () => {
 
   return (
     <div className="min-h-screen bg-background p-4 font-sans">
-      <div className="max-w-6xl mx-auto flex gap-6"> 
-        
+      <div className="w-[1200px] mx-auto flex gap-6 px-6"> 
         <div className="flex-1 bg-secondary shadow-card rounded-2xl overflow-hidden border border-border">
           <div className="bg-gradient-to-r from-primary to-highlight p-6">
             <div className="flex items-center justify-between">
@@ -49,7 +52,7 @@ const Calendar = () => {
                 onClick={goToPrevMonth}
                 className="p-2 rounded-xl bg-secondary/20 hover:bg-secondary/30 transition-all duration-200 backdrop-blur-sm"
               >
-                <ChevronLeft className="w-6 h-6 text-secondary" />
+                <ChevronRight className="w-6 h-6 text-secondary" />
               </button>
               <h2 className="text-3xl font-bold text-secondary text-center">
                 {format(currentDate, 'MMMM yyyy', { locale: he })}
@@ -58,7 +61,7 @@ const Calendar = () => {
                 onClick={goToNextMonth}
                 className="p-2 rounded-xl bg-secondary/20 hover:bg-secondary/30 transition-all duration-200 backdrop-blur-sm"
               >
-                <ChevronRight className="w-6 h-6 text-secondary" />
+                <ChevronLeft className="w-6 h-6 text-secondary" />
               </button>
             </div>
           </div>
@@ -85,7 +88,7 @@ const Calendar = () => {
                   key={index}
                   onClick={() => isCurrentMonth && handleDayClick(date)}
                   className={`
-                    h-28 border-b border-r border-border p-2 transition-all duration-200 relative
+                    h-16 border-b border-r border-border p-2 transition-all duration-200 relative
                     ${isCurrentMonth ? 'cursor-pointer hover:bg-blue-light hover:shadow-sm' : 'text-gray-300 bg-muted cursor-default'}
                     ${isSelected ? 'bg-primary/10 ring-2 ring-primary/30' : ''}
                     ${isToday ? 'bg-highlight/5' : ''}
@@ -115,7 +118,7 @@ const Calendar = () => {
                       <div className="mt-auto">
                         <div className="flex items-center justify-center gap-1 bg-info/10 rounded-lg px-2 py-1">
                           <CalendarClock className="w-3 h-3 text-info" />
-                          <span className="text-xs font-medium text-info">
+                          <span className="text-xs font-medium text-info leading-none">
                             {meetingsForDay.length}
                           </span>
                         </div>
