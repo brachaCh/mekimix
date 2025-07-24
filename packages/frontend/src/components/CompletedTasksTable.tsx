@@ -18,10 +18,9 @@ type TransformedTask = {
 };
 
 const CompletedTasksTable: React.FC = () => {
-  const familyId = "568ec542-13ca-4e47-b393-f763ef9c189c"; // לשנות לדינמי במידת הצורך
+  const familyId = "568ec542-13ca-4e47-b393-f763ef9c189c"; 
   const { data: allTasks = [], error, isLoading } = useGetCompletedTasksByFamilyQuery({ familyId });
 
-  // מציגים רק משימות שהושלמו
   const tasks = allTasks.filter((task) => task.completed);
 
   const [deleteTask] = useDeleteTaskMutation();
@@ -47,7 +46,7 @@ const CompletedTasksTable: React.FC = () => {
     try {
       await updateTask({
         id: task.id,
-        meeting_id: "", // אם צריך מזהה פגישה - להוסיף כאן
+        meeting_id: "", 
         family_id: familyId,
         description: editValues.description,
         status: editValues.status,

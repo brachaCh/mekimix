@@ -33,7 +33,7 @@ export const tasksApi = baseApi.injectEndpoints({
       query: ({ familyId }) => `tasks/getOpenTasksByFamily?family_id=${familyId}`,
       transformResponse: (response: Task[]): TransformedTask[] =>
         response
-      .filter((item) => item.status === 'הושלם') // סינון למשימות שהושלמו
+      .filter((item) => item.status === 'הושלם') 
       .map((item) => ({
           id: item.id,
           name: item.description,
@@ -44,7 +44,7 @@ export const tasksApi = baseApi.injectEndpoints({
       providesTags: ['Task'], 
     }),
 getCompletedTasksByFamily: builder.query<TransformedTask[], { familyId: string }>({
-  query: ({ familyId }) => `tasks/getTasksByFamilyId?family_id=${familyId}`, // זהה לנתיב בשרת
+  query: ({ familyId }) => `tasks/getTasksByFamilyId?family_id=${familyId}`,
   transformResponse: (response: Task[]): TransformedTask[] =>
     response.map((item) => ({
       id: item.id,
