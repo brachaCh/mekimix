@@ -10,7 +10,6 @@ import UpcomingMeetingsList from './UpcomingMeetingsList';
 import { useSelector } from 'react-redux';
 import { selectCurrentUser } from '../../../store/slices/authSlice';
 
- 
 const WEEKDAYS_HEBREW = ['א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ש'];
 
 const Calendar = () => {
@@ -29,7 +28,7 @@ const Calendar = () => {
 
   const monthStr = format(currentDate, 'yyyy-MM');
   const { data: monthMeetings = [] } = useGetMeetingsByMonthQuery({ mentorId, month: monthStr });
-  console.log('Month Meetings:', monthMeetings);
+  
   const handleDayClick = (date: Date) => {
     const meetingsForDay = monthMeetings.filter((meeting) =>
       meeting.date.startsWith(format(date, 'yyyy-MM-dd'))
@@ -133,7 +132,7 @@ const Calendar = () => {
         </div>
 
         <div className="w-96">
-      <p>mentorId {mentorId}</p>          
+          <p>mentorId {mentorId}</p>          
           <UpcomingMeetingsList mentorId={mentorId} />
         </div>
 

@@ -1,17 +1,22 @@
-import React from "react";
+import React, { useState } from "react";
 import { CardSimple } from "../components/UI/Card";
-import Button from "../components/UI/Button";
 import Input from "../components/UI/Input";
 import { UserIcon, MailIcon, PhoneIcon, MapPinIcon } from "lucide-react";
+import MeetingDateSearch from "../components/MeetingDateSearch";
+import NewMeetingButton from "../components/NewMeetingButton";
+import MeetingHistory from "../components/MeetingHistory";
+import { useParams } from "react-router-dom";
 
 const FamilyDashboard = () => {
+  const [taskDateSearch, setTaskDateSearch] = useState("");
+  const { id: familyId } = useParams<{ id: string }>();
+
   return (
     <div className="p-6 min-h-screen text-right font-sans bg-background text-text-main">
       <header className="text-center mb-8">
         <h1 className="text-3xl font-bold text-primary">לוח משפחה</h1>
       </header>
 
-      
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8 items-start">
         <CardSimple className="flex flex-col items-center text-center p-6">
           <div className="mb-4">
@@ -29,9 +34,7 @@ const FamilyDashboard = () => {
           </p>
           <p className="text-sm">מספר ילדים: 5</p>
           <p className="text-sm">מצב משפחתי</p>
-          <Button className="mt-4" variant="outline" size="sm">
-            הוסף פגישה
-          </Button>
+          <NewMeetingButton />
         </CardSimple>
 
         <div className="lg:col-span-2">
@@ -47,9 +50,7 @@ const FamilyDashboard = () => {
         </div>
       </div>
 
-      
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        
         <CardSimple className="p-4">
           <h2 className="text-lg font-semibold mb-2">היסטורית משימות</h2>
           <Input placeholder="חיפוש לפי משימה..." className="mb-4" />
@@ -80,38 +81,8 @@ const FamilyDashboard = () => {
           </table>
         </CardSimple>
 
-        
         <CardSimple className="p-4">
-          <h2 className="text-lg font-semibold mb-2">היסטורית פגישות</h2>
-          <div className="flex gap-2 mb-4">
-            <Input placeholder="חיפוש..." />
-            <Input type="date" className="w-40" />
-          </div>
-          <table className="w-full text-sm text-right border border-border rounded-xl overflow-hidden">
-            <thead className="bg-muted">
-              <tr>
-                <th className="p-2">תאריך פגישה</th>
-                <th className="p-2">מספר פגישה</th>
-                <th className="p-2">פעולות</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr className="border-t border-border">
-                <td className="p-2">01/05/2023</td>
-                <td className="p-2">6</td>
-                <td className="p-2 text-blue-600 underline cursor-pointer">
-                  פרטים מחיקה עדכון
-                </td>
-              </tr>
-              <tr className="border-t border-border">
-                <td className="p-2">01/07/2023</td>
-                <td className="p-2">8</td>
-                <td className="p-2 text-blue-600 underline cursor-pointer">
-                  פרטים מחיקה עדכון
-                </td>
-              </tr>
-            </tbody>
-          </table>
+          <MeetingHistory familyId={familyId!} />
         </CardSimple>
       </div>
     </div>
