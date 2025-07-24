@@ -7,6 +7,7 @@ export const baseApi = createApi({
   reducerPath: 'baseApi',
   baseQuery: fetchBaseQuery({
     baseUrl: API_BASE_URL,
+    credentials: 'include',
   }),
   tagTypes: ['Meeting', 'Family', 'Task', 'Notification', 'Mentor', 'User'],
   endpoints: () => ({}),

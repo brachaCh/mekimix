@@ -1,8 +1,8 @@
-import express, { Request, Response } from "express";
-import { updateTask, createTask, getTasks, deleteTask, getTaskById, getOpenTasksByFamily } from "../controllers/taskController";
-import { Router } from "express";
+import express, { Router } from 'express';
 
-const router: Router = Router();
+import { updateTask, createTask, getTasks, deleteTask, getTaskById, getOpenTasksByFamily } from "../controllers/taskController";
+
+const router: Router = express.Router();
 
 router.get('/getTasks', getTasks);
 router.get('/getOpenTasksByFamily', getOpenTasksByFamily);
