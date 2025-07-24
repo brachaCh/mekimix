@@ -43,7 +43,7 @@ const MentorDashboard = () => {
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8 text-center">
         <CardSimple className="h-32 p-0 overflow-hidden rounded-lg">
           <div className="w-full h-full">
-            <InactiveFamiliesList/>
+            <InactiveFamiliesList />
           </div>
         </CardSimple>
 
@@ -51,9 +51,26 @@ const MentorDashboard = () => {
           <OpenTasksCounter />
         </CardSimple>
 
-        <CardSimple className="h-32 flex items-center justify-center text-lg font-medium">
+        <div
+          onClick={() => navigate('/notification')}
+          className="bg-white border border-border shadow-card rounded-xl h-32 flex flex-col items-center justify-center hover:bg-muted transition gap-3 p-4 text-text-main text-base font-semibold cursor-pointer"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            className="h-8 w-8 text-primary"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            strokeWidth={2}
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6 6 0 10-12 0v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"
+            />
+          </svg>
           תזכורות אישיות
-        </CardSimple>
+        </div>
 
         <div
           onClick={() => navigate('/calendar')}
