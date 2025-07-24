@@ -50,7 +50,6 @@ export const getTasksByFamilyId = async (req: Request, res: Response) => {
     console.error("familyId missing or not a string:", family_id);
     return res.status(400).json({ error: 'Missing or invalid familyId (not a string)' });
   }
-
   if (!checkIdValidity(family_id)) {
     console.error("familyId is not a valid UUID format:", family_id);
     return res.status(400).json({ error: 'Invalid familyId format (must be UUID)' });

@@ -5,7 +5,6 @@ interface Task {
   id: string;
   description: string;
   status: string;
-  // הוסיפי שדות נוספים לפי הצורך
 }
 
 interface TaskHistoryState {
@@ -19,13 +18,12 @@ const initialState: TaskHistoryState = {
   loading: false,
 };
 
-// thunk לטעינת משימות שהושלמו לפי מזהה משפחה
 export const fetchCompletedTasksByFamily = createAsyncThunk(
   'taskHistory/fetchCompletedTasksByFamily',
   async (familyId: string, thunkAPI) => {
     try {
       const response = await axios.get(`/api/families/${familyId}/completed-tasks`);
-      return response.data.data; // לפי המענה שלך מהשרת
+      return response.data.data; 
     } catch (error: any) {
       return thunkAPI.rejectWithValue(error.message || 'Failed to fetch tasks');
     }
