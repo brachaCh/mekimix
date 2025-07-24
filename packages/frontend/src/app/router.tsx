@@ -8,10 +8,12 @@ import FamilyProfile from '../pages/FamilyProfile';
 import MentorDashboard from '../pages/MentorDashboard';
 import AdminDashboard from '../pages/AdminDashboard';
 import MeetingHistoryPage from '../pages/MeetingHistoryPage';
+import MeetingForm from '../components/MeetingForm';
 import Login from '../pages/Login';
 import NewMeetingButton from '../components/NewMeetingButton';
-import MeetingForm from '../components/MeetingForm';
 import NotificationList from '../components/NotificationList';
+import ForgotPasswordForm from '../components/ForgotPasswordForm';
+import ResetPasswordForm from '../components/ResetPasswordForm';
 import AddFamilySection from '../components/AddFamilySection';
 import Dashboard from '../features/calendar/pages/Dashboard';
 
@@ -33,6 +35,8 @@ const Router = () => {
       <Route path="/meeting-form" element={<MeetingForm />} />
       <Route path="/new-meeting" element={<NewMeetingButton />} />
       <Route path="/notification" element={<NotificationList />} />
+      <Route path="/forgot-password" element={<ForgotPasswordForm />} />
+      <Route path="/reset-password" element={<ResetPasswordForm />} />
       <Route path='/add-family' element={<AddFamilySection/>} />
     </Routes>
   );

@@ -8,17 +8,23 @@ import {
   getMeetingByIdController,
   getMeetingWithFinancialDataController,
   getMeetingsForTomorrowController,
-  createNewMeeting
+  createNewMeeting,
+  getLatestMeetingController,
+  createMeetingController,
+  
 } from "../controllers/meetingController";
 import { createMeeting } from "../controllers/calendarController";
+import router from './dashboardRoutes';
 
-const router: Router = Router();
 
 router.get("/", getPreviousMeetings);
 router.get("/all", getAllMeetingsController);
 router.get("/:id", getMeetingByIdController);
+router.get("/latest", getLatestMeetingController);
+router.get('/:id/full', getMeetingWithFinancialDataController);
+router.post("/calendar", createMeeting);
+router.post("/dashboard", createMeetingController);
 router.get("/tomorrow", getMeetingsForTomorrowController);
-router.get("/:id/full", getMeetingWithFinancialDataController);
 router.post("/", createMeeting);
 router.post("/createNewMeeting", createNewMeeting);
 router.patch("/:id", updateMeetingController);
