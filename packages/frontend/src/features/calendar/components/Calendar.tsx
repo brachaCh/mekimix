@@ -132,7 +132,6 @@ const Calendar = () => {
         </div>
 
         <div className="w-96">
-          <p>mentorId {mentorId}</p>          
           <UpcomingMeetingsList mentorId={mentorId} />
         </div>
 

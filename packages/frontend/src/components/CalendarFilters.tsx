@@ -17,7 +17,7 @@ const CalendarFilters=()=>{
 
    <input
   type="text"
-  placeholder="הקלידי שם משפחה"
+  placeholder="הקלד שם משפחה"
   onChange={(e) => dispatch(setFamily(e.target.value))}
   className="p-2 rounded-xl border border-border bg-background text-text-main focus:outline-none focus:ring-2 focus:ring-primary"/>
     </div>
