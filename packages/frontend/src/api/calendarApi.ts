@@ -1,9 +1,6 @@
-import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import { CalendarEvent } from '../../../shared/src/types/calendarEvent';
-
-export const calendarApi = createApi({
-  reducerPath: 'calendarApi',
-  baseQuery: fetchBaseQuery({ baseUrl: 'http://localhost:3001/api/calendar/' , credentials: 'include'}),
+import { baseApi } from '../app/baseApi'; 
+export const calendarApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
     getEventsByMonth: builder.query<CalendarEvent[], { meetingType?: string; family?: string }>({
       query: ({ meetingType = '', family = '' }) => ({

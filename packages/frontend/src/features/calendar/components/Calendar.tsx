@@ -53,7 +53,7 @@ const Calendar = () => {
                 onClick={goToPrevMonth}
                 className="p-2 rounded-xl bg-secondary/20 hover:bg-secondary/30 transition-all duration-200 backdrop-blur-sm"
               >
-                <ChevronLeft className="w-6 h-6 text-secondary" />
+                <ChevronRight className="w-6 h-6 text-secondary" />
               </button>
               <h2 className="text-3xl font-bold text-secondary text-center">
                 {format(currentDate, 'MMMM yyyy', { locale: he })}
@@ -62,7 +62,7 @@ const Calendar = () => {
                 onClick={goToNextMonth}
                 className="p-2 rounded-xl bg-secondary/20 hover:bg-secondary/30 transition-all duration-200 backdrop-blur-sm"
               >
-                <ChevronRight className="w-6 h-6 text-secondary" />
+                <ChevronLeft className="w-6 h-6 text-secondary" />
               </button>
             </div>
           </div>
