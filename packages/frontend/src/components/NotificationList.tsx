@@ -43,7 +43,6 @@ const NotificationList: React.FC = () => {
   const { data: apiNotifications, isLoading, isError } = useGetNotificationsByUserIdQuery(userId!, { skip: !userId });
   const [editDateTime, setEditDateTime] = useState("");
   const disabled = isAddOpen || editingId !== null;
-
   useEffect(() => {
     if (apiNotifications) dispatch(setAllNotifications(apiNotifications));
   }, [apiNotifications, dispatch]);
@@ -243,6 +242,7 @@ const NotificationList: React.FC = () => {
               status={n.status}
               onDelete={() => confirmDelete(n.id)}
               onUpdate={() => startEditing(n.id, n.content, new Date(n.date_time).toISOString())}
+              disabled={disabled}
               onUpdateStatus={async (id, status) => {
                 try {
                   const updated = await updateNotification({
