@@ -23,13 +23,12 @@ export const authMiddleware = (
   res: Response,
   next: NextFunction
 ) => {
-  const authHeader = req.headers.authorization;
+  console.log("Cookies:", req.cookies)
+  const token = req.cookies?.jwt;
 
-  if (!authHeader?.startsWith('Bearer ')) {
+  if (!token) {
     return res.status(401).json({ error: 'Unauthorized: Missing token' });
   }
-
-  const token = authHeader.split(' ')[1];
 
   try {
     const decoded = verify(token, JWT_SECRET) as UserPayload;

@@ -31,10 +31,10 @@ Subject: אישור פגישה
 Body: מספר הפגישה: ${meeting.meeting_number}
 תאריך: ${new Date(meeting.date).toLocaleString('he-IL')}
 מיקום: ${meeting.location}`
-);
- },
+    );
+  },
 
- sendResetPasswordEmail: async (to: string, resetToken: string) => {
+  sendResetPasswordEmail: async (to: string, resetToken: string) => {
     const resetLink = `${process.env.RESET_PASSWORD_URL}?token=${resetToken}`;
     const html = `
       <div dir="rtl" style="font-family: Arial, sans-serif; color: #333;">
