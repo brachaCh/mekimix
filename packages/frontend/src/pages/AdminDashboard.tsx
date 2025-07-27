@@ -8,6 +8,8 @@ import { useGetAllFamiliesQuery } from "../api/familyAPI";
 import FamilySearch from "../components/FamilySearch";
 import FamilyTable from "./FamilyTable";
 import { Family } from "../../../shared/src/types/Family";
+import { Link } from "react-router-dom";
+import { CardSimple } from "../components/UI/Card";
 
 const AdminDashboard = () => {
   const user = useSelector(selectCurrentUser);
@@ -25,9 +27,11 @@ const AdminDashboard = () => {
       </header>
 
       <div className="flex justify-end gap-4 mb-10">
-        <div className="w-40 h-16 bg-background border border-border shadow-card rounded-xl flex items-center justify-center font-semibold">
-          אזור אישי
-        </div>
+        <Link to={`/profile/${user?.id}`}>
+          <CardSimple className="w-40 h-16 flex items-center justify-center font-semibold hover:bg-muted transition">
+            אזור אישי
+          </CardSimple>
+        </Link>
         <div className="w-40 h-16 bg-background border border-border shadow-card rounded-xl flex items-center justify-center font-semibold">
           הגדרות מערכת
         </div>
@@ -38,10 +42,10 @@ const AdminDashboard = () => {
           מספר המשפחות שהתווספו<br />מתחילת שנה
         </div>
         <div className="h-32 bg-background border border-border shadow-card rounded-xl flex items-center justify-center font-semibold text-center">
-          מספר המשפחות שהיו<br />בבלו מחודש יוני
+        כמה משפחות היו בלווי מתחילת שנה
         </div>
         <div className="h-32 bg-background border border-border shadow-card rounded-xl flex items-center justify-center font-semibold text-center">
-          רשימת משפחות<br />שחזרו החודש
+        רשימת משפחות שהתחילו החודש
         </div>
         <div className="h-32 bg-background border border-border shadow-card rounded-xl flex items-center justify-center font-semibold text-center">
           רשימת משפחות<br />שנפגשו החודש

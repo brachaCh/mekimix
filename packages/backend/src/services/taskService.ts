@@ -97,6 +97,18 @@ export const deleteTaskById = async (taskId: string): Promise<string | null> => 
     }
     throw error;
   }
-
   return taskId;
 };
+
+export async function getTasksServiceByFamilyId(family_id: string) {
+  const { data, error } = await supabase
+    .from('tasks')
+    .select('*')
+    .eq('family_id', family_id);
+
+  if (error) {
+    console.error('Error fetching tasks:', error);
+    throw error;
+  }
+  return data;
+}

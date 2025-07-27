@@ -16,29 +16,31 @@ import ResetPasswordForm from '../components/ResetPasswordForm';
 import AddFamilySection from '../components/AddFamilySection';
 import MentorSearch from '../components/MentorSearch';
 import Dashboard from '../features/calendar/pages/Dashboard';
+import CompletedTasksTable from '../components/CompletedTasksTable';
 
 const Router = () => {
   return (
     <Routes>
       <Route path="/" element={<Navigate to="/login" />} />
-      <Route path='/login' element={<Login/>}/>
-      <Route path='/mentorsTable' element={<MentorsTable/>}/>
+      <Route path='/login' element={<Login />} />
+      <Route path='/mentorsTable' element={<MentorsTable />} />
       <Route path="/families/:id" element={<FamilyProfile />} />
-      <Route path="/profile/:id" element={<UserProfile />} /> 
+      <Route path="/profile/:id" element={<UserProfile />} />
       <Route path="/admin-dashboard" element={<AdminDashboard />} />
       <Route path="/mentor-dashboard" element={<MentorDashboard />} />
-      <Route path="/calendar" element={<Dashboard />} /> 
+      <Route path="/calendar" element={<Dashboard />} />
       <Route path="*" element={<Navigate to="/login" />} />
-      <Route path="/income-vs-expenses" element={<IncomeVsExpenses />} /> 
-      <Route path="/meetings" element={<MeetingsPage />} /> 
+      <Route path="/income-vs-expenses" element={<IncomeVsExpenses />} />
+      <Route path="/meetings" element={<MeetingsPage />} />
       <Route path="/meeting-history/:familyId" element={<MeetingHistoryPage />} />
-      <Route path="/meeting-form" element={<MeetingForm />} />
+      <Route path="/meeting-form/:familyId" element={<MeetingForm />} />
       <Route path="/new-meeting" element={<NewMeetingButton />} />
       <Route path="/notification" element={<NotificationList />} />
       <Route path="/forgot-password" element={<ForgotPasswordForm />} />
       <Route path="/reset-password" element={<ResetPasswordForm />} />
       <Route path='/add-family' element={<AddFamilySection/>} />
       <Route path="/search" element={<MentorSearch />} />
+      <Route path="/task-history" element={<CompletedTasksTable />} />
     </Routes>
   );
 };
