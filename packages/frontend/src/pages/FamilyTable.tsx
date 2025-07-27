@@ -33,9 +33,9 @@ const FamilyTable: React.FC<FamilyTableProps> = ({ families }) => {
     navigate(`/FamilyCard/${id}`);
   };
 
-  const openMeetingForm = (id: string) => {
-    navigate(`/MeetingForm/${id}`);
-  };
+const openMeetingForm = (familyId: string) => {
+  navigate(`/meeting-form/${familyId}`);
+};
 
   const grayButtonClasses =
     "bg-gray-300 text-gray-700 border border-gray-400 rounded px-2 py-1 hover:bg-gray-400 transition-colors duration-200";
