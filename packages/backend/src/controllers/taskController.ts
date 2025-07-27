@@ -1,5 +1,7 @@
 import { Request, Response } from 'express';
 import type { Task } from '../../../shared/src/types/Task';
+import { supabase } from '../services/supabaseClient';
+
 import {
   deleteTaskById,
   getTaskByIdService,
@@ -243,3 +245,25 @@ export const deleteTask = async (req: Request, res: Response) => {
     return res.status(500).json({ error: 'Unexpected server error' });
   }
 };
+
+export const getAllTasks = async (req: Request, res: Response) => {
+  try {
+    const { data, error } = await supabase
+      .from('tasks')
+      .select('*')
+      .order('created_at', { ascending: true });
+
+    if (error) {
+      console.error("❌ Supabase select error object:", error);
+      return res.status(500).json({ error: 'Failed to fetch all tasks' });
+    }
+
+    console.log(`✅ ${data.length} tasks fetched successfully`);
+    return res.json(data);
+
+  } catch (e) {
+    console.error("❌ Unexpected error in getAllTasks:", e);
+    return res.status(500).json({ error: 'Unexpected server error' });
+  }
+};
+
