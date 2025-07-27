@@ -58,8 +58,8 @@ export const getTasksByFamilyId = async (req: Request, res: Response) => {
   try {
     const tasks = await getTasksServiceByFamilyId(family_id);
     if (!tasks) {
-      console.warn("Task not found for id:", family_id);
-      return res.status(404).json({ error: "Task not found" });
+      console.warn("Tasks not found for familyId:", family_id);
+      return res.status(404).json({ error: "Tasks not found" });
     }
 
     return res.status(200).json(tasks);
