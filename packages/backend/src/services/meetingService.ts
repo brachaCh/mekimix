@@ -1,23 +1,29 @@
 import { supabase } from "./supabaseClient";
 import type { Meeting } from "../../../shared/src/types/Meeting";
 import type { FinancialData } from "../../../shared/src/types/FinancialData";
+import { TaskStatus } from "../../../shared/src/types/Task";
 
 export const getMeetingsForFamily = async (
   familyId: string,
-  sort?: string
+  sort?: string,
+  date?: string
 ): Promise<Meeting[]> => {
   let query = supabase
     .from("meetings")
     .select("*")
     .eq("family_id", familyId)
     .lt("date", new Date().toISOString());
+  if (date) {
+    const startOfDay = new Date(date);
+    const endOfDay = new Date(date);
+    endOfDay.setDate(endOfDay.getDate() + 1);
+    query = query.gte("date", startOfDay.toISOString()).lt("date", endOfDay.toISOString());
+  }
   if (sort === "dateDesc") {
     query = query.order("date", { ascending: false });
   }
   const { data, error } = await query;
-  if (error) {
-    throw error;
-  }
+  if (error) throw error;
   return data as Meeting[];
 };
 
@@ -31,9 +37,11 @@ export const getAllMeetings = async (): Promise<Meeting[]> => {
   return data as Meeting[];
 };
 
+
+
 function mapMeetingToCamelCase(meeting: any): Meeting {
   return {
-   id: meeting.id,
+    id: meeting.id,
     family_id: meeting.family_id,
     mentor_id: meeting.mentor_id,
     meeting_number: meeting.meeting_number,
@@ -41,7 +49,6 @@ function mapMeetingToCamelCase(meeting: any): Meeting {
     location: meeting.location,
     attendees: meeting.attendees,
     financial_data_id: meeting.financial_data_id,
-    recommendations: meeting.recommendations,
     next_meeting_date: meeting.next_meeting_date,
     pdf_generated: meeting.pdf_generated,
     email_sent: meeting.email_sent,
@@ -78,18 +85,6 @@ export const updateMeetingAndFinancialData = async (
   }
 
   const meeting = mapMeetingToCamelCase(rawMeeting);
-
-  if (recommendations !== undefined) {
-    const { error: updateMeetingError } = await supabase
-      .from("meetings")
-      .update({ recommendations })
-      .eq("id", meetingId);
-
-    if (updateMeetingError) {
-      throw updateMeetingError;
-    }
-  }
-
   let updatedFinancialData = undefined;
   if (financialData && meeting.financial_data_id) {
     const mappedData = toSnakeCaseFinancialData(financialData);
@@ -115,10 +110,23 @@ export const updateMeetingAndFinancialData = async (
   return {
     meeting: {
       ...meeting,
-      recommendations: recommendations ?? meeting.recommendations,
     },
     financialData: updatedFinancialData,
   };
+}
+
+export const deleteMeetingById = async (meetingId: string): Promise<boolean> => {
+  const { error } = await supabase
+    .from("meetings")
+    .delete()
+    .eq("id", meetingId);
+
+  if (error) {
+    console.error("Error deleting meeting:", error);
+    throw error;
+  }
+
+  return true;
 };
 
 export const getMeetingById = async (meetingId: string) => {
@@ -138,7 +146,7 @@ export const getMeetingById = async (meetingId: string) => {
 
 export const getMeetingWithFinancialData = async (meetingId: string) => {
   console.log("Getting meeting with financial data for ID:", meetingId);
-  
+
   const { data: meeting, error: meetingError } = await supabase
     .from('meetings')
     .select('*')
@@ -161,7 +169,6 @@ export const getMeetingWithFinancialData = async (meetingId: string) => {
     if (finError) {
       console.error("Error fetching financial data:", finError);
     } else {
-      // המרה מsnake_case לcamelCase - זה החלק החשוב!
       financialData = {
         id: finData.id,
         totalIncome: finData.total_income || 0,
@@ -183,4 +190,131 @@ export const getMeetingWithFinancialData = async (meetingId: string) => {
     ...meeting,
     financialData
   };
+};
+
+export async function createMeeting(
+  meetingData: Omit<Meeting, 'id' | 'created_at' | 'updated_at' | 'financial_data_id'>,
+  financialData?: Partial<FinancialData>
+): Promise<Meeting | null> {
+  try {
+    let newFinancialDataId: string | null = null;
+
+    if (financialData) {
+      const mappedFinancialData = toSnakeCaseFinancialData(financialData);
+      const { data: finData, error: finError } = await supabase
+        .from('financial_data')
+        .insert([mappedFinancialData])
+        .select()
+        .single();
+
+      if (finError) {
+        console.error('Error inserting financial data:', finError);
+        throw new Error(`Failed to create financial data: ${finError.message}`);
+      }
+      newFinancialDataId = finData.id;
+    }
+
+    const meetingToInsert = {
+      ...meetingData,
+      financial_data_id: newFinancialDataId,
+    };
+
+    const { data, error } = await supabase
+      .from('meetings')
+      .insert([meetingToInsert])
+      .select()
+      .single();
+
+    if (error) {
+      console.error('Error saving meeting:', error);
+      throw new Error(`Failed to create meeting: ${error.message}`);
+    }
+
+    console.log('Meeting saved successfully:', data);
+    carryOverFromPreviousMeeting(data.id, data.family_id);
+    return mapMeetingToCamelCase(data);
+  } catch (error) {
+    console.error('An unexpected error occurred while creating meeting:', error);
+    return null;
+  }
+}
+
+export const getMeetingsForTomorrow = async () => {
+  const now = new Date();
+  const localNow = new Date(now.getTime() + (now.getTimezoneOffset() * 60000));
+  const dayOfWeek = localNow.getDay();
+  const targetDate = new Date(localNow);
+  if (dayOfWeek === 4) {
+    targetDate.setDate(localNow.getDate() + 3);
+  } else {
+    targetDate.setDate(localNow.getDate() + 1);
+  }
+
+  const startOfDay = new Date(targetDate);
+  startOfDay.setHours(0, 0, 0, 0);
+
+  const endOfDay = new Date(targetDate);
+  endOfDay.setHours(23, 59, 59, 999);
+
+  const startUTC = new Date(startOfDay.getTime() - (startOfDay.getTimezoneOffset() * 60000)).toISOString();
+  const endUTC = new Date(endOfDay.getTime() - (endOfDay.getTimezoneOffset() * 60000)).toISOString();
+  console.log("🔍 Checking meetings between:", startUTC, "and", endUTC);
+
+  const { data, error } = await supabase
+    .from("meetings")
+    .select("*")
+    .gte("date", startUTC)
+    .lte("date", endUTC);
+
+  if (error) {
+    throw new Error("Failed to fetch meetings for the next working day: " + error.message);
+  }
+  return data as Meeting[];
+};
+
+export const getMentorEmailById = async (mentorId: string): Promise<string | null> => {
+  const { data, error } = await supabase
+    .from('users')
+    .select('email')
+    .eq('id', mentorId)
+    .single();
+
+  if (error || !data) {
+    console.error("Error retrieving email for mentor:", error);
+    return null;
+  }
+  return data.email;
+};
+
+export const carryOverFromPreviousMeeting = async (
+  currentMeetingID: string,
+  currentFamilyID: string
+): Promise<void> => {
+  const previousMeet = await getPreviousMeet(currentFamilyID);
+  if (!previousMeet) {
+    console.warn("No previous meeting found.");
+    return;
+  }
+  const lastMeetingId = previousMeet.id;
+  const { error } = await supabase
+    .from("tasks")
+    .update({ meeting_id: currentMeetingID, original_meeting_id: lastMeetingId })
+    .eq("family_id", currentFamilyID)
+    .eq("meeting_id", lastMeetingId)
+    .in("status", [TaskStatus.PENDING, "בתהליך"]);
+  console.log(`Carrying over tasks from meeting ${lastMeetingId} to ${currentMeetingID} for family ${currentFamilyID}`);
+  if (error) {
+    throw error;
+  }
+};
+
+const getPreviousMeet = async (
+  familyId: string,
+): Promise<Meeting | null> => {
+  let data = await getMeetingsForFamily(familyId, "dateDesc");
+  console.log("Previous meetings:", data[0].id);
+  if (data.length > 0) {
+    return data[0];
+  }
+  return null;
 };

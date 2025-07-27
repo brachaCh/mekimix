@@ -1,11 +1,14 @@
+
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 
+const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:3001/api';
+
 export const baseApi = createApi({
-  reducerPath: 'api',
+  reducerPath: 'baseApi',
   baseQuery: fetchBaseQuery({
-    baseUrl: '/api', 
+    baseUrl: API_BASE_URL,
     credentials: 'include',
   }),
-  tagTypes: ['User', 'Family', 'Meeting'], 
+  tagTypes: ['Meeting', 'Family', 'Task', 'Notification', 'Mentor', 'User'],
   endpoints: () => ({}),
 });
