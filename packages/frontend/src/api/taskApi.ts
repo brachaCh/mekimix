@@ -1,17 +1,18 @@
 import { baseApi } from '../app/baseApi';
 
-type Task = {
+export type Task = {
   id: string;
   description: string;
   comments: string;
   status: 'הושלם' | 'בתהליך' | 'pending';
 };
 
-type TransformedTask = {
+export type TransformedTask = {
   id: string;
   name: string;
   details: string;
   completed: boolean;
+  comments?: string;
 };
 
 export const tasksApi = baseApi.injectEndpoints({
@@ -24,8 +25,37 @@ export const tasksApi = baseApi.injectEndpoints({
           name: item.description,
           details: item.comments,
           completed: item.status === 'הושלם',
+          comments: item.comments,
         })),
     }),
+
+    getOpenTasksByFamily: builder.query<TransformedTask[], { familyId: string }>({
+      query: ({ familyId }) => `tasks/getOpenTasksByFamily?family_id=${familyId}`,
+      transformResponse: (response: Task[]): TransformedTask[] =>
+        response
+      .filter((item) => item.status === 'הושלם') 
+      .map((item) => ({
+          id: item.id,
+          name: item.description,
+          details: item.comments,
+          completed: item.status === 'הושלם',
+          comments: item.comments,
+        })),
+      providesTags: ['Task'], 
+    }),
+getCompletedTasksByFamily: builder.query<TransformedTask[], { familyId: string }>({
+  query: ({ familyId }) => `tasks/getTasksByFamilyId?family_id=${familyId}`,
+  transformResponse: (response: Task[]): TransformedTask[] =>
+    response.map((item) => ({
+      id: item.id,
+      name: item.description,
+      details: item.comments,
+      completed: item.status === 'הושלם',
+      comments: item.comments,
+    })),
+  providesTags: ['Task'],
+}),
+
 
     createTask: builder.mutation<void, {
       meeting_id: string;
@@ -43,67 +73,44 @@ export const tasksApi = baseApi.injectEndpoints({
           completed_at: null,
         },
       }),
+      invalidatesTags: ['Task'], 
     }),
 
-//     updateTask: builder.mutation<void, {
-//       id: string;
-//       meeting_id: string;
-//       family_id: string;
-//       description: string;
-//       comments?: string;
-//       status: 'הושלם' | 'בתהליך';
-//     }>({
-//       query: ({ id, ...body }) => ({
-        
-//         url: `tasks/updateTask/${id}`,
-//         method: 'PUT',
-//         body: {
-//           ...body,
-//           original_meeting_id: null,
-//           completed_at: null,
-//         },
-//       }),
-//     }),
+    updateTask: builder.mutation<void, {
+      id: string;
+      meeting_id: string;
+      family_id: string;
+      description: string;
+      comments?: string;
+      status: 'הושלם' | 'בתהליך';
+    }>({
+      query: ({ id, ...body }) => ({
+        url: `tasks/updateTask/${id}`,
+        method: 'PUT',
+        body: {
+          ...body,
+          original_meeting_id: null,
+          completed_at: null,
+        },
+      }),
+      invalidatesTags: ['Task'],
+    }),
 
-updateTask: builder.mutation<void, {
-  id: string;
-  meeting_id: string;
-  family_id: string;
-  description: string;
-  comments?: string;
-  status: 'הושלם' | 'בתהליך';
-}>( {
-  query: ({ id, ...body }) => ({
-    url: `tasks/updateTask/${id}`, // ⬅️ תקין אם baseUrl הוא /api
-    method: 'put',
-    body: {
-      ...body,
-      original_meeting_id: null,
-      completed_at: null,
-    },
-  }),
-}),
-
-
-    // deleteTask: builder.mutation<void, { id: string }>({
-    //   query: ({ id }) => ({
-    //     url: `tasks/${id}`,
-    //     method: 'DELETE',
-    //   }),
-    // }),
     deleteTask: builder.mutation<void, { id: string }>({
-  query: ({ id }) => ({
-    url: `tasks/deleteTask/${id}`, // מתאים לנתיב בשרת
-    method: 'DELETE',
-  }),
-}),
-
+      query: ({ id }) => ({
+        url: `tasks/deleteTask/${id}`,
+        method: 'DELETE',
+      }),
+      invalidatesTags: ['Task'], 
+    }),
   }),
   overrideExisting: false,
 });
 
 export const {
   useGetTasksQuery,
+  useGetOpenTasksByFamilyQuery,
+  useGetCompletedTasksByFamilyQuery,
   useCreateTaskMutation,
   useUpdateTaskMutation,
   useDeleteTaskMutation,

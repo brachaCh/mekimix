@@ -1,4 +1,5 @@
-import { Router } from 'express';import { getNotifications, createNotification, deleteNotification, updateNotification } from '../controllers/notificationController';
+import { Router } from 'express';
+import { getNotifications, createNotification, deleteNotification, updateNotification } from '../controllers/notificationController';
 import { validateRequest } from '../middlewares/validateRequest';
 import { authMiddleware } from '../middlewares/authMiddleware';
 

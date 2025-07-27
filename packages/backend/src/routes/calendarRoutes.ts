@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { getMeetingsByDay, getMeetingsByMonth } from "../controllers/CalendarController"
+import { getMeetingsByDay, getMeetingsByMonth } from "../controllers/calendarController"
 import { validateRequest } from "../middlewares/validateRequest";
 import { authMiddleware } from "../middlewares/authMiddleware";
 
