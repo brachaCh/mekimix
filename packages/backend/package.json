@@ -16,6 +16,10 @@
     "dotenv": "^16.3.1",
     "express": "^4.21.2",
     "jsonwebtoken": "^9.0.2",
+<<<<<<< HEAD
+=======
+    "node-cron": "^4.2.1",
+>>>>>>> 054544fc14b93d6fa1b3e214147a06a44bf3c29d
     "nodemailer": "^7.0.5"
   },
   "devDependencies": {

@@ -1,25 +1,31 @@
 import { supabase } from "./supabaseClient";
 import type { Meeting } from "../../../shared/src/types/Meeting";
 import type { FinancialData } from "../../../shared/src/types/FinancialData";
+import { TaskStatus } from "../../../shared/src/types/Task";
 import nodemailer from "nodemailer";
 import dotenv from "dotenv";
 dotenv.config();
 export const getMeetingsForFamily = async (
   familyId: string,
-  sort?: string
+  sort?: string,
+  date?: string
 ): Promise<Meeting[]> => {
   let query = supabase
     .from("meetings")
     .select("*")
     .eq("family_id", familyId)
     .lt("date", new Date().toISOString());
+  if (date) {
+    const startOfDay = new Date(date);
+    const endOfDay = new Date(date);
+    endOfDay.setDate(endOfDay.getDate() + 1);
+    query = query.gte("date", startOfDay.toISOString()).lt("date", endOfDay.toISOString());
+  }
   if (sort === "dateDesc") {
     query = query.order("date", { ascending: false });
   }
   const { data, error } = await query;
-  if (error) {
-    throw error;
-  }
+  if (error) throw error;
   return data as Meeting[];
 };
 
@@ -71,7 +77,7 @@ export const createMeeting = async (meet: Meeting) => {
 
   return {
     data,
-  };
+      };
 };
 function mapMeetingToCamelCase(meeting: any): Meeting {
   return {
@@ -83,7 +89,6 @@ function mapMeetingToCamelCase(meeting: any): Meeting {
     location: meeting.location,
     attendees: meeting.attendees,
     financial_data_id: meeting.financial_data_id,
-    recommendations: meeting.recommendations,
     next_meeting_date: meeting.next_meeting_date,
     pdf_generated: meeting.pdf_generated,
     email_sent: meeting.email_sent,
@@ -120,18 +125,6 @@ export const updateMeetingAndFinancialData = async (
   }
 
   const meeting = mapMeetingToCamelCase(rawMeeting);
-
-  if (recommendations !== undefined) {
-    const { error: updateMeetingError } = await supabase
-      .from("meetings")
-      .update({ recommendations })
-      .eq("id", meetingId);
-
-    if (updateMeetingError) {
-      throw updateMeetingError;
-    }
-  }
-
   let updatedFinancialData = undefined;
   if (financialData && meeting.financial_data_id) {
     const mappedData = toSnakeCaseFinancialData(financialData);
@@ -157,11 +150,11 @@ export const updateMeetingAndFinancialData = async (
   return {
     meeting: {
       ...meeting,
-      recommendations: recommendations ?? meeting.recommendations,
     },
     financialData: updatedFinancialData,
   };
 }
+
 export const deleteMeetingById = async (meetingId: string): Promise<boolean> => {
   const { error } = await supabase
     .from("meetings")
@@ -216,7 +209,6 @@ export const getMeetingWithFinancialData = async (meetingId: string) => {
     if (finError) {
       console.error("Error fetching financial data:", finError);
     } else {
-      // המרה מsnake_case לcamelCase - זה החלק החשוב!
       financialData = {
         id: finData.id,
         totalIncome: finData.total_income || 0,
@@ -239,53 +231,3 @@ export const getMeetingWithFinancialData = async (meetingId: string) => {
     financialData
   };
 };
-
-
-const transporter = nodemailer.createTransport({
-  service: "gmail",
-  auth: {
-    user: process.env.MEKIMI_EMAIL_ADDRESS,
-    pass: process.env.MEKIMI_PASS,
-  },
-});
-const createEmailHtml = (meeting: Meeting): string => {
-  return `
-    <div>
-      היי
-      {}
-    </div>
-  `;
-}
-export const sendEmailMeeting = async (meetingId: string) => {
-  try {
-    const meeting = await getMeetingById(meetingId);
-    if (!meeting) {
-      console.error("❌ לא נמצאה פגישה עם מזהה:", meetingId);
-      throw { success: false, error: "Meeting not found" };
-    }
-    const familyEmail = await supabase
-      .from("families")
-      .select("email")
-      .eq("id", meeting.family_id)
-      .single();
-    if (!familyEmail.data) {
-      console.error("❌ לא נמצאה כתובת אימייל למשפחה עם מזהה:", meeting.family_id);
-      throw { success: false, error: "Family email not found" };
-    }
-    const subject = "פגישה בעמותת מקימי";//לבדוק מה הטקסט שאמור להיות
-    const bodyEmail = createEmailHtml(meeting);
-
-    await transporter.sendMail({
-      from: `"עמותת מקימי" <${process.env.MEKIMI_EMAIL_ADDRESS}>`,
-      to: familyEmail.data.email,
-      subject: subject,
-      html: bodyEmail,
-    });
-    console.log(":white_check_mark: המייל נשלח בהצלחה");
-    return { success: true, message: "Email sent successfully" };
-  } catch (error) {
-    console.error(":x: שגיאה בשליחת המייל:", error);
-    throw { success: false, error };
-  };
-
-}

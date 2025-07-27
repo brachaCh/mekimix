@@ -1,9 +1,7 @@
 import { useMemo, useState } from 'react';
 import {
   startOfMonth,
-  endOfMonth,
   startOfWeek,
-  endOfWeek,
   addDays,
   addMonths,
   subMonths,
@@ -25,7 +23,7 @@ export const useCalendar = () => {
     const start = startOfWeek(startOfMonth(currentDate), { weekStartsOn: 0 }); 
     const days = [];
 
-    for (let i = 0; i < 35; i++) { 
+    for (let i = 0; i < 42; i++) { 
       const day = addDays(start, i);
       days.push({
         date: day,
