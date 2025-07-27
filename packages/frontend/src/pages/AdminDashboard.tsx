@@ -56,7 +56,6 @@ const AdminDashboard = () => {
             <Button size="sm">הוספת מלווה</Button>
           </div>
         </div>
-
         <MentorsTable />
       </div>
 

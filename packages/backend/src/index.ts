@@ -5,7 +5,7 @@ import express from 'express';
 import cors from 'cors';
 import { databaseService } from './services/database';
 import dashboardRoutes from './routes/dashboardRoutes';
-import admindashboardRoutes from './routes/authRoutes';
+import admindashboardRoutes from './routes/adminRoutes';
 import taskRouter from './routes/taskRouter';
 import calendarRoutes from './routes/calendarRoutes';
 import userRoutes from './routes/userRoute';

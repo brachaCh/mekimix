@@ -1,4 +1,3 @@
-import React from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import IncomeVsExpenses from '../charts/IncomeVsExpenses';
 import MeetingsPage from '../pages/MeetingsPage';
