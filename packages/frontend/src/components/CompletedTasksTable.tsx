@@ -18,14 +18,14 @@ type TransformedTask = {
 };
 
 const CompletedTasksTable: React.FC = () => {
-  const familyId = "568ec542-13ca-4e47-b393-f763ef9c189c"; 
+  const familyId = "38f35bbf-984b-461e-855a-309be68eb454"; 
   const { data: allTasks = [], error, isLoading } = useGetCompletedTasksByFamilyQuery({ familyId });
 
   const tasks = allTasks.filter((task) => task.completed);
 
   const [deleteTask] = useDeleteTaskMutation();
   const [updateTask] = useUpdateTaskMutation();
-
+const [searchTerm, setSearchTerm] = useState("");
   const [editingTaskId, setEditingTaskId] = useState<string | null>(null);
   const [editValues, setEditValues] = useState({
     description: "",
@@ -73,10 +73,21 @@ const CompletedTasksTable: React.FC = () => {
   if (isLoading) return <p>טוען משימות...</p>;
   if (error) return <p>שגיאה בטעינת המשימות</p>;
 
+const filteredTasks = tasks.filter((task) =>
+  task.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+  (task.comments || "").toLowerCase().includes(searchTerm.toLowerCase())
+);
+
   return (
     <CardSimple className="mt-6">
       <h2 className="text-xl font-semibold mb-4">טבלת משימות שהושלמו</h2>
-
+<div className="mb-4">
+  <Input
+    placeholder="חיפוש לפי תיאור או הערות"
+    value={searchTerm}
+    onChange={(e) => setSearchTerm(e.target.value)}
+  />
+</div>
       {tasks.length > 0 ? (
         <table className="w-full table-auto border-collapse border border-border rounded-xl">
           <thead>
@@ -88,7 +99,7 @@ const CompletedTasksTable: React.FC = () => {
             </tr>
           </thead>
           <tbody>
-            {tasks.map((task) => (
+            {filteredTasks.map((task) => (
               <tr key={task.id} className="even:bg-gray-50">
                 {editingTaskId === task.id ? (
                   <>
