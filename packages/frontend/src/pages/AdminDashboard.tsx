@@ -7,7 +7,7 @@ import FamilySearch from "../components/FamilySearch";
 import FamilyTable from "./FamilyTable";
 import { Family } from "../../../shared/src/types/Family";
 import { useNavigate } from 'react-router-dom';
-
+import FamiliesMetThisMonth from "../components/FamiliesMetThisMonth";
 const AdminDashboard = () => {
   const user = useSelector(selectCurrentUser);
   const navigate = useNavigate();
@@ -81,8 +81,8 @@ const AdminDashboard = () => {
         <div className="h-32 bg-background border border-border shadow-card rounded-xl flex items-center justify-center font-semibold text-center">
           רשימת משפחות חדשות שנפגשו החודש
         </div>
-        <div className="h-32 bg-background border border-border shadow-card rounded-xl flex items-center justify-center font-semibold text-center">
-          רשימת משפחות<br />שנפגשו החודש
+        <div className="h-32 bg-background border border-border shadow-card rounded-xl flex items-center justify-center font-semibold text-center p-6">
+          <FamiliesMetThisMonth />
         </div>
       </div>
       <div className="mb-8 bg-background border border-border shadow-card rounded-xl p-4">
