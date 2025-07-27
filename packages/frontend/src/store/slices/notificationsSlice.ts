@@ -16,7 +16,7 @@ const notificationSlice = createSlice({
       state.allNotifications = action.payload;
     },
     addNotification(state, action: PayloadAction<Notification>) {
-      state.allNotifications.push(action.payload);
+      state.allNotifications.unshift(action.payload);
     },
     updateNotification(state, action: PayloadAction<Notification>) {
       const updated = action.payload;
