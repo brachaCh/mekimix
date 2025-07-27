@@ -97,7 +97,6 @@ export const deleteTaskById = async (taskId: string): Promise<string | null> => 
     }
     throw error;
   }
-
   return taskId;
 };
 
@@ -111,6 +110,5 @@ export async function getTasksServiceByFamilyId(family_id: string) {
     console.error('Error fetching tasks:', error);
     throw error;
   }
-
   return data;
 }

@@ -43,6 +43,8 @@ const NotificationList: React.FC = () => {
   const { data: apiNotifications, isLoading, isError } = useGetNotificationsByUserIdQuery(userId!, { skip: !userId });
   const [editDateTime, setEditDateTime] = useState("");
   const disabled = isAddOpen || editingId !== null;
+  const [errorMessage, setErrorMessage] = useState("");
+
   useEffect(() => {
     if (apiNotifications) dispatch(setAllNotifications(apiNotifications));
   }, [apiNotifications, dispatch]);
@@ -51,6 +53,7 @@ const NotificationList: React.FC = () => {
     setIsAddOpen(false);
     setNewContent("");
     setNewDateTime(new Date().toISOString().slice(0, 16));
+    setErrorMessage("");
   };
 
   const getLocalDateTimeForInput = () => {
@@ -61,6 +64,12 @@ const NotificationList: React.FC = () => {
 
   const handleAdd = async () => {
     if (!userId) return;
+    if (!newContent.trim()) {
+      setErrorMessage("התוכן לא יכול להיות ריק");
+      return;
+    }
+    setErrorMessage("");
+
     try {
       const payload: Partial<Notification> = {
         user_id: userId,
@@ -99,6 +108,13 @@ const NotificationList: React.FC = () => {
 
   const handleUpdate = async () => {
     if (!editingId) return;
+
+    if (!editContent.trim()) {
+      setErrorMessage("התוכן לא יכול להיות ריק");
+      return;
+    }
+
+    setErrorMessage("");
     try {
       const updated = await updateNotification({
         id: editingId,
@@ -107,13 +123,14 @@ const NotificationList: React.FC = () => {
           date_time: new Date(editDateTime),
         },
       }).unwrap();
+
       dispatch(updateNotificationInSlice(updated));
       cancelEditing();
-    } catch (err) {
+    }
+    catch (err) {
       alert("שגיאה בעדכון התראה: " + JSON.stringify(err));
     }
   };
-
 
   const startEditing = (id: string, content: string, dateTime: string) => {
     const date = new Date(dateTime);
@@ -134,6 +151,7 @@ const NotificationList: React.FC = () => {
   const cancelEditing = () => {
     setEditingId(null);
     setEditContent("");
+    setErrorMessage("");
   };
 
   if (!userId) return <div className="text-center py-4 text-red-600">משתמש לא מזוהה</div>;
@@ -192,6 +210,10 @@ const NotificationList: React.FC = () => {
               onChange={(e) => setNewDateTime(e.target.value)}
               className="w-full border rounded p-2"
             />
+            {errorMessage && (
+              <div className="text-red-600 mt-1 text-sm">{errorMessage}</div>
+            )}
+
           </div>
 
           <div className="flex gap-2">
@@ -222,8 +244,12 @@ const NotificationList: React.FC = () => {
                 type="datetime-local"
                 value={editDateTime}
                 onChange={(e) => setEditDateTime(e.target.value)}
-                className="w-full border rounded p-2 mt-2"
-              />
+                className="w-full border rounded p-2 mt-2" 
+                />
+                {errorMessage && (
+                  <div className="text-red-600 mt-1 text-sm">{errorMessage}</div>
+                )}
+             
               <div className="flex justify-end gap-2 mt-2">
                 <Button size="sm" onClick={handleUpdate}>
                   שמור
