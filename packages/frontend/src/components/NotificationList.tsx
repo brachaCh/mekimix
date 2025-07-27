@@ -42,7 +42,7 @@ const NotificationList: React.FC = () => {
   const userId = currentUser?.id;
   const { data: apiNotifications, isLoading, isError } = useGetNotificationsByUserIdQuery(userId!, { skip: !userId });
   const [editDateTime, setEditDateTime] = useState("");
-
+  const disabled = isAddOpen || editingId !== null;
   useEffect(() => {
     if (apiNotifications) dispatch(setAllNotifications(apiNotifications));
   }, [apiNotifications, dispatch]);
@@ -151,6 +151,7 @@ const NotificationList: React.FC = () => {
             setIsAddOpen(true);
             setNewDateTime(getLocalDateTimeForInput());
           }}
+          disabled={disabled}
         >
           הוסף תזכורת
         </Button>
@@ -241,6 +242,18 @@ const NotificationList: React.FC = () => {
               status={n.status}
               onDelete={() => confirmDelete(n.id)}
               onUpdate={() => startEditing(n.id, n.content, new Date(n.date_time).toISOString())}
+              disabled={disabled}
+              onUpdateStatus={async (id, status) => {
+                try {
+                  const updated = await updateNotification({
+                    id,
+                    updates: { status: status as NotificationStatus },
+                  }).unwrap();
+                  dispatch(updateNotificationInSlice(updated));
+                } catch (err) {
+                  alert("שגיאה בעדכון סטטוס: " + JSON.stringify(err));
+                }
+              }}
             />
           )
         )}

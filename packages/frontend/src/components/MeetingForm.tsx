@@ -5,6 +5,7 @@ import { useGetFamilyByIdQuery } from "../api/familyAPI";
 import PopupModal from "./PopupModal";
 import TaskTable from "./TaskTable";
 import OpenTasksList from "./OpenTasksList";
+import PdfDownloader from "../utils/generatePdf";
 
 const financialFieldKeys: (keyof FinancialData)[] = [
   "total_income",
@@ -348,6 +349,7 @@ const MeetingForm: React.FC<MeetingFormProps> = ({
         {saveSuccess && (
           <div className="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded">
             ✅ הפגישה נשמרה בהצלחה!
+            <PdfDownloader/>
           </div>
         )}
 

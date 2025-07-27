@@ -2,7 +2,8 @@ import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { usePreviousMeetings } from "../features/meetings/hooks/usePreviousMeetings";
 import type { Meeting } from "../../../shared/src/types/Meeting";
-import MeetingDateSearch from "../components/MeetingDateSearch"; 
+import MeetingDateSearch from "../components/MeetingDateSearch";
+import { useDeleteMeetingMutation } from "../api/MeetingsApi";
 
 interface MeetingHistoryProps {
   familyId: string;
@@ -12,6 +13,8 @@ const MeetingHistory: React.FC<MeetingHistoryProps> = ({ familyId }) => {
   const navigate = useNavigate();
   const [inputDate, setInputDate] = useState("");
   const [filterDate, setFilterDate] = useState<string | undefined>(undefined);
+  const [deleteMeeting] = useDeleteMeetingMutation();
+
 
   useEffect(() => {
     if (inputDate.length === 10) {
@@ -23,6 +26,19 @@ const MeetingHistory: React.FC<MeetingHistoryProps> = ({ familyId }) => {
       setFilterDate(undefined);
     }
   }, [inputDate]);
+
+  const handleDelete = async (id: string) => {
+    if (window.confirm("האם אתה בטוח שברצונך למחוק את הפגישה?")) {
+      try {
+        await deleteMeeting(id).unwrap();
+        alert("הפגישה נמחקה בהצלחה");
+      } catch (error) {
+        alert("שגיאה במחיקת הפגישה");
+        console.error("Delete failed:", error);
+      }
+    }
+  };
+
 
   const { data, isLoading, isError } = usePreviousMeetings(familyId, filterDate);
   const meetings = (data ?? []) as Meeting[];
@@ -90,7 +106,13 @@ const MeetingHistory: React.FC<MeetingHistoryProps> = ({ familyId }) => {
                     >
                       עריכה
                     </button>
-    
+                    <button
+                      onClick={() => handleDelete(meeting.id)}
+                      className="bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600 transition"
+                    >
+                      מחיקה
+                    </button>
+
                   </td>
                 </tr>
               ))

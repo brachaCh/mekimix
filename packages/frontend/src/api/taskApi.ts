@@ -1,17 +1,18 @@
 import { baseApi } from '../app/baseApi';
 
-type Task = {
+export type Task = {
   id: string;
   description: string;
   comments: string;
   status: 'הושלם' | 'בתהליך' | 'pending';
 };
 
-type TransformedTask = {
+export type TransformedTask = {
   id: string;
   name: string;
   details: string;
   completed: boolean;
+  comments?: string;
 };
 
 export const tasksApi = baseApi.injectEndpoints({
@@ -24,21 +25,37 @@ export const tasksApi = baseApi.injectEndpoints({
           name: item.description,
           details: item.comments,
           completed: item.status === 'הושלם',
+          comments: item.comments,
         })),
     }),
 
-    
     getOpenTasksByFamily: builder.query<TransformedTask[], { familyId: string }>({
       query: ({ familyId }) => `tasks/getOpenTasksByFamily?family_id=${familyId}`,
       transformResponse: (response: Task[]): TransformedTask[] =>
-        response.map((item) => ({
+        response
+      .filter((item) => item.status === 'הושלם') 
+      .map((item) => ({
           id: item.id,
           name: item.description,
           details: item.comments,
           completed: item.status === 'הושלם',
+          comments: item.comments,
         })),
       providesTags: ['Task'], 
     }),
+getCompletedTasksByFamily: builder.query<TransformedTask[], { familyId: string }>({
+  query: ({ familyId }) => `tasks/getTasksByFamilyId?family_id=${familyId}`,
+  transformResponse: (response: Task[]): TransformedTask[] =>
+    response.map((item) => ({
+      id: item.id,
+      name: item.description,
+      details: item.comments,
+      completed: item.status === 'הושלם',
+      comments: item.comments,
+    })),
+  providesTags: ['Task'],
+}),
+
 
     createTask: builder.mutation<void, {
       meeting_id: string;
@@ -69,7 +86,7 @@ export const tasksApi = baseApi.injectEndpoints({
     }>({
       query: ({ id, ...body }) => ({
         url: `tasks/updateTask/${id}`,
-        method: 'put',
+        method: 'PUT',
         body: {
           ...body,
           original_meeting_id: null,
@@ -86,7 +103,6 @@ export const tasksApi = baseApi.injectEndpoints({
       }),
       invalidatesTags: ['Task'], 
     }),
-
   }),
   overrideExisting: false,
 });
@@ -94,6 +110,7 @@ export const tasksApi = baseApi.injectEndpoints({
 export const {
   useGetTasksQuery,
   useGetOpenTasksByFamilyQuery,
+  useGetCompletedTasksByFamilyQuery,
   useCreateTaskMutation,
   useUpdateTaskMutation,
   useDeleteTaskMutation,
