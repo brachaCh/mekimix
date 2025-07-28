@@ -11,8 +11,6 @@ import { InactiveFamiliesList } from '../features/families/InactiveFamiliesList'
 import FamilySearch from '../components/FamilySearch';
 import FamilyTable from './FamilyTable';
 
-
-
 const MentorDashboard = () => {
   const user = useSelector(selectCurrentUser);
   const navigate = useNavigate();
@@ -29,17 +27,27 @@ const MentorDashboard = () => {
         <h1 className="text-3xl font-bold text-primary">שלום ל- {user?.name}</h1>
       </header>
       <div className="flex justify-end mb-6 gap-4">
-        <CardSimple className="w-40 h-16 flex items-center justify-center font-semibold">
-          התראות
-        </CardSimple>
-        <CardSimple
+        <div
           onClick={() => navigate(`/profile/${user?.id}`)}
-          className="w-40 h-16 flex items-center justify-center font-semibold hover:bg-muted transition cursor-pointer"
+          className="w-full md:w-64 h-31.5 px-4 flex flex-col items-center justify-center gap-3 rounded-2xl shadow-card bg-white text-green-700 hover:bg-green-50 transition cursor-pointer text-center"
         >
-          אזור אישי
-        </CardSimple>
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            className="h-8 w-8"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            strokeWidth={2}
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              d="M5.121 17.804A13.937 13.937 0 0112 15c2.5 0 4.847.655 6.879 1.804M15 11a3 3 0 11-6 0 3 3 0 016 0zm6 1a9 9 0 11-18 0 9 9 0 0118 0z"
+            />
+          </svg>
+          <span className="font-semibold text-sm">אזור אישי</span>
+        </div>
       </div>
-
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8 text-center">
         <CardSimple className="h-32 p-0 overflow-hidden rounded-lg">
           <div className="w-full h-full">

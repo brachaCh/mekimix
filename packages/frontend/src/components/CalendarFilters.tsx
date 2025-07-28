@@ -5,8 +5,11 @@ const CalendarFilters=()=>{
     const dispatch=useDispatch();
 
     return (
-    <div className="flex gap-4">
-      <select onChange={(e) => dispatch(setMeetingType(e.target.value))}>
+    <div className="flex items-center gap-4 bg-secondary p-4 rounded-2xl shadow-card border border-border w-fit">
+      <select
+        onChange={(e) => dispatch(setMeetingType(e.target.value))}
+        className="p-2 rounded-xl border border-border bg-background text-text-main focus:outline-none focus:ring-2 focus:ring-primary"
+      >
         <option value="">כל הסוגים</option>
         <option value="ייעוץ">בניית תוכנית</option>
         <option value="טיפול">פגישה רגילה</option>
@@ -14,10 +17,9 @@ const CalendarFilters=()=>{
 
    <input
   type="text"
-  placeholder="הקלידי שם משפחה"
+  placeholder="הקלד שם משפחה"
   onChange={(e) => dispatch(setFamily(e.target.value))}
-  className="border p-2 rounded"
-/>
+  className="p-2 rounded-xl border border-border bg-background text-text-main focus:outline-none focus:ring-2 focus:ring-primary"/>
     </div>
   );
 };
