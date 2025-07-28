@@ -75,7 +75,6 @@ const MeetingForm: React.FC<MeetingFormProps> = ({
     if (!error) return "";
     if (typeof error === "string") return error;
     if (typeof (error as any).status === "string") {
-      // טיפול ב-SerializedError
       return (error as any).status;
     }
     if (typeof (error as any).message === "string") {
