@@ -71,6 +71,25 @@ const MeetingForm: React.FC<MeetingFormProps> = ({
     long_term_savings: 0,
   });
 
+  const getErrorMessage = (error: unknown): string => {
+    if (!error) return "";
+    if (typeof error === "string") return error;
+    if (typeof (error as any).status === "string") {
+      return (error as any).status;
+    }
+    if (typeof (error as any).message === "string") {
+      return (error as any).message;
+    }
+    if (typeof (error as any).data === "string") {
+      return (error as any).data;
+    }
+    try {
+      return JSON.stringify(error);
+    } catch {
+      return "Unknown error";
+    }
+  };
+
   const handleFinancialChange = useCallback(
     (e: React.ChangeEvent<HTMLInputElement>) => {
       const { name, value } = e.target;
@@ -114,6 +133,8 @@ const MeetingForm: React.FC<MeetingFormProps> = ({
       newAttendees: updated
     }));
   };
+
+
 
   const formatCurrency = (value: number) =>
     new Intl.NumberFormat("he-IL", {
@@ -181,6 +202,8 @@ const MeetingForm: React.FC<MeetingFormProps> = ({
     }
   };
 
+
+
   const isFormValid = !!(formData.newDate && formData.newFamilyId && formData.newMentorId);
   const isFamilyIdReadOnly = !!(userId || autoFamilyId);
 
@@ -191,7 +214,13 @@ const MeetingForm: React.FC<MeetingFormProps> = ({
     isFormValid
   });
 
-  return (
+  return <>
+    {saveError && (
+      <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded">
+        ❌ {getErrorMessage(saveError)}
+      </div>
+    )}
+
     <div className="min-h-screen bg-background py-8 px-4">
       <div className="max-w-5xl mx-auto bg-secondary rounded-2xl shadow-card p-8 space-y-12">
         <section>
@@ -340,16 +369,11 @@ const MeetingForm: React.FC<MeetingFormProps> = ({
           </section>
         )}
 
-        {saveError && (
-          <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded">
-            ❌ {saveError.toString()}
-          </div>
-        )}
 
         {saveSuccess && (
           <div className="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded">
             ✅ הפגישה נשמרה בהצלחה!
-            <PdfDownloader/>
+            <PdfDownloader />
           </div>
         )}
 
@@ -388,7 +412,7 @@ const MeetingForm: React.FC<MeetingFormProps> = ({
         </div>
       </div>
     </div>
-  );
+  </>
 };
 
 function translateField(field: keyof FinancialData): string {
@@ -408,3 +432,4 @@ function translateField(field: keyof FinancialData): string {
 };
 
 export default MeetingForm;
+
