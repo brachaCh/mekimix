@@ -42,7 +42,7 @@ const Router = () => {
       <Route path='/add-family' element={<AddFamilySection/>} />
       <Route path="/search" element={<MentorSearch />} />
       <Route path="/task-history" element={<CompletedTasksTable />} />
-      <Route path="/familydashboard/:id" element={<FamilyDashboard/>} />
+      <Route path="/family-dashboard/:id" element={<FamilyDashboard/>} />
 
     </Routes>
   );
