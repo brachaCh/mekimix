@@ -12,6 +12,7 @@ const persistConfig = {
   storage,
   whitelist: ['auth', 
   'currentMeeting', 
+  'currentFamily',
   'calendarFilters', 
   'users'],
 };
