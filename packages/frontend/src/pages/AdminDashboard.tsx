@@ -1,3 +1,5 @@
+import { MentorsTable } from "../components/MentorsTable";
+import MentorSearch from "../components/MentorSearch";
 import React, { useState, useEffect } from "react";
 import { useSelector } from "react-redux";
 import Button from "../components/UI/Button";
@@ -6,7 +8,8 @@ import { useGetAllFamiliesQuery } from "../api/familyAPI";
 import FamilySearch from "../components/FamilySearch";
 import FamilyTable from "./FamilyTable";
 import { Family } from "../../../shared/src/types/Family";
-import { Link } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
+import FamiliesMetThisMonth from "../components/FamiliesMetThisMonth";
 import { CardSimple } from "../components/UI/Card";
 
 const AdminDashboard = () => {
@@ -23,6 +26,7 @@ const AdminDashboard = () => {
       <header className="text-center mb-10">
         <h1 className="text-3xl font-bold text-primary">שלום ל- {user?.name}</h1>
       </header>
+
       <div className="flex justify-end gap-4 mb-10">
         <Link to={`/profile/${user?.id}`}>
           <CardSimple className="w-40 h-16 flex items-center justify-center font-semibold hover:bg-muted transition">
@@ -33,36 +37,33 @@ const AdminDashboard = () => {
           הגדרות מערכת
         </div>
       </div>
+
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 mb-10 text-center">
         <div className="h-32 bg-background border border-border shadow-card rounded-xl flex items-center justify-center font-semibold text-center">
           מספר המשפחות שהתווספו<br />מתחילת שנה
         </div>
         <div className="h-32 bg-background border border-border shadow-card rounded-xl flex items-center justify-center font-semibold text-center">
-        כמה משפחות היו בלווי מתחילת שנה
+          כמה משפחות היו בלווי מתחילת שנה
         </div>
         <div className="h-32 bg-background border border-border shadow-card rounded-xl flex items-center justify-center font-semibold text-center">
-        רשימת משפחות שהתחילו החודש
+          רשימת משפחות שהתחילו החודש
         </div>
-        <div className="h-32 bg-background border border-border shadow-card rounded-xl flex items-center justify-center font-semibold text-center">
-          רשימת משפחות<br />שנפגשו החודש
+        <div className="h-32 bg-background border border-border shadow-card rounded-xl flex items-center justify-center font-semibold text-center p-6">
+          <FamiliesMetThisMonth />
         </div>
       </div>
+
       <div className="mb-8 bg-background border border-border shadow-card rounded-xl p-4">
         <div className="flex flex-col gap-4 mb-4 sm:flex-row sm:justify-between sm:items-center">
           <h2 className="text-lg font-semibold">רשימת מלווים</h2>
           <div className="flex gap-2 flex-col sm:flex-row sm:items-center sm:ml-auto">
-            <input
-              type="text"
-              placeholder="חיפוש מלווה..."
-              className="h-10 px-4 rounded-xl border border-border bg-white text-sm focus:outline-none focus:ring-2 focus:ring-primary"
-            />
+            <MentorSearch />
             <Button size="sm">הוספת מלווה</Button>
           </div>
         </div>
-        <div className="h-32 bg-muted flex items-center justify-center rounded-xl text-gray-600">
-          מקום לטבלת מלווים
-        </div>
+        <MentorsTable />
       </div>
+
       <div className="mb-8 bg-background border border-border shadow-card rounded-xl p-4">
         <div className="flex flex-col gap-4 mb-4 sm:flex-row sm:justify-between sm:items-center">
           <h2 className="text-lg font-semibold">רשימת משפחות</h2>

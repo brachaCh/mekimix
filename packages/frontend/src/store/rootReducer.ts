@@ -7,6 +7,7 @@ import { baseApi } from '../app/baseApi';
 import { calendarApi } from '../features/calendar/calendarAPI';
 import { notificationApi } from '../features/notifications/notificationsAPI';
 import notificationsReducer from './slices/notificationsSlice';
+import mentorsFiltersReducer from './slices/mentorsFiltersSlice'
 import authReducer from './slices/authSlice';
 
 console.log(':mag: meetingsReducer imported:', meetingsReducer);
@@ -21,7 +22,7 @@ const rootReducer = combineReducers({
   calendar: calendarReducer,
   auth: authReducer,
   notifications: notificationsReducer, 
-
+  mentorsFilters: mentorsFiltersReducer,
 });
 console.log(':mag: rootReducer created with keys:', Object.keys(rootReducer));
 export default rootReducer;
