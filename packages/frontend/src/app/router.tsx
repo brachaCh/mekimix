@@ -17,6 +17,7 @@ import AddFamilySection from '../components/AddFamilySection';
 import MentorSearch from '../components/MentorSearch';
 import Dashboard from '../features/calendar/pages/Dashboard';
 import CompletedTasksTable from '../components/CompletedTasksTable';
+import FamilyDashboard from '../pages/FamilyDashboard';
 
 const Router = () => {
   return (
@@ -41,6 +42,8 @@ const Router = () => {
       <Route path='/add-family' element={<AddFamilySection/>} />
       <Route path="/search" element={<MentorSearch />} />
       <Route path="/task-history" element={<CompletedTasksTable />} />
+      <Route path="/familydashboard/:id" element={<FamilyDashboard/>} />
+
     </Routes>
   );
 };
