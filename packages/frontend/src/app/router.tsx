@@ -22,8 +22,11 @@ const Router = () => {
   return (
     <Routes>
       <Route path="/" element={<Navigate to="/login" />} />
-      <Route path='/login' element={<Login />} />
-      <Route path='/mentorsTable' element={<MentorsTable />} />
+      <Route path="/login" element={<Login />} />
+      <Route path="/profile/:id" element={<UserProfile />} />
+      <Route path="/calendar" element={<Dashboard />} />
+      <Route path="/login" element={<Login />} />
+      <Route path="/mentorsTable" element={<MentorsTable />} />
       <Route path="/families/:id" element={<FamilyProfile />} />
       <Route path="/profile/:id" element={<UserProfile />} />
       <Route path="/admin-dashboard" element={<AdminDashboard />} />
@@ -32,7 +35,10 @@ const Router = () => {
       <Route path="*" element={<Navigate to="/login" />} />
       <Route path="/income-vs-expenses" element={<IncomeVsExpenses />} />
       <Route path="/meetings" element={<MeetingsPage />} />
-      <Route path="/meeting-history/:familyId" element={<MeetingHistoryPage />} />
+      <Route
+        path="/meeting-history/:familyId"
+        element={<MeetingHistoryPage />}
+      />
       <Route path="/meeting-form/:familyId" element={<MeetingForm />} />
       <Route path="/new-meeting" element={<NewMeetingButton />} />
       <Route path="/notification" element={<NotificationList />} />

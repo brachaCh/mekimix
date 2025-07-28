@@ -1,5 +1,6 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import { Meeting } from '../../../../shared/src/types/Meeting'
+import { MeetingFormValues } from './schemas/newMeetingSchema';
 
 
 export const calendarApi = createApi({
@@ -22,9 +23,17 @@ export const calendarApi = createApi({
                 params: { mentorId, month },
             }),
         }),
+        addNewMeeting: builder.mutation<void, MeetingFormValues>({
+            query: (body) => ({
+            url: '/',
+            method: 'POST',
+            body,
+           }),
+        }),
     })
 })
 export const {
     useGetMeetingsByDayQuery,
     useGetMeetingsByMonthQuery,
+    useAddNewMeetingMutation,
 } = calendarApi;
