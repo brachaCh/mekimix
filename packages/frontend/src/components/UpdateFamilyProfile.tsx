@@ -16,7 +16,7 @@ interface Props {
   defaultValues: updateFamilyInput;
 }
 
-const UpdateFamilyForm = ({ onSubmit, isLoading, message, error,defaultValues }: Props) => {
+const UpdateFamilyForm = ({ onSubmit, isLoading, message, error, defaultValues }: Props) => {
   const currentFamily = useSelector((state: RootState) => state.currentFamily);
 
   const {
@@ -26,33 +26,35 @@ const UpdateFamilyForm = ({ onSubmit, isLoading, message, error,defaultValues }:
   } = useForm<updateFamilyInput>({
     resolver: zodResolver(updateFamilySchema),
     defaultValues: {
-      family: currentFamily.newFamilyname || "",
-      phone: currentFamily.newPhone || "",
-      email: currentFamily.newEmail || "",
-      num_of_children: String(currentFamily.newNumOfPeople) || "",
-      status: currentFamily.newStatus || "",
-      mentorName: currentFamily.newMentor || ""
+      family: defaultValues.family || "",
+      phone: defaultValues.phone || "",
+      email: defaultValues.email || "",
+      num_of_children: String(defaultValues.num_of_children) || "",
+      status: defaultValues.status || "",
+      mentorName: defaultValues.mentorName || ""
     },
   });
 
-  const hundleSub = (data: updateFamilyInput) => {
+  const handleSubmitForm = (data: updateFamilyInput) => {
     console.log("Form submitted with data:", data);
     onSubmit(data); 
-  }
+  };
 
   return (
     <CardSimple className="min-w-xs mx-auto mt-1 p-3 space-y-1">
       <h2 className="text-3xl font-bold text-center text-primary">עריכת פרופיל משפחה</h2>
-      <form onSubmit={handleSubmit(hundleSub)} className="min-w-xs space-y-5">
+      <form onSubmit={handleSubmit(handleSubmitForm)} className="min-w-xs space-y-5">
         <div className="space-y-2">
           <FormInput
             label="שם משפחה"
+            type="text"
             register={register("family")}
             error={errors.family?.message}
             placeholder="הכנס שם משפחה"
           />
           <FormInput
             label="טלפון"
+            type="tel"
             register={register("phone")}
             error={errors.phone?.message}
             placeholder="הכנס מספר טלפון"
@@ -66,12 +68,14 @@ const UpdateFamilyForm = ({ onSubmit, isLoading, message, error,defaultValues }:
           />
           <FormInput
             label="מספר ילדים"
+            type="number"
             register={register("num_of_children")}
             error={errors.num_of_children?.message}
             placeholder="הכנס מספר ילדים"
           />
           <FormInput
             label="מלווה"
+            type="text"
             register={register("mentorName")}
             error={errors.mentorName?.message}
             placeholder="הכנס שם מלווה"
