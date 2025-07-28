@@ -5,8 +5,6 @@ import { Paragraph } from "./UI/Typography";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { updateFamilyInput, updateFamilySchema } from "../features/families/familySchema";
 import { useForm } from "react-hook-form";
-import { useSelector } from "react-redux";
-import { RootState } from "../app/store";
 
 interface Props {
   onSubmit: (data: updateFamilyInput) => void;
@@ -17,7 +15,6 @@ interface Props {
 }
 
 const UpdateFamilyForm = ({ onSubmit, isLoading, message, error, defaultValues }: Props) => {
-  const currentFamily = useSelector((state: RootState) => state.currentFamily);
 
   const {
     register,

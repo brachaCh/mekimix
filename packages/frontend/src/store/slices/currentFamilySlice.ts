@@ -1,9 +1,5 @@
-// import { FamilyStatus } from '@mekimix/shared/src/types/Family';
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { RootState } from '..';
-import { string } from 'zod';
-// import { FamilyStatus } from '../../components/UpdateFamilyProfile';
-//import { RootState } from '../../app/store';
 
 export enum FamilyStatus {
   NEEDS_ATTENTION = "needs_attention",
@@ -21,7 +17,7 @@ export interface CurrentFamilyState {
 }
 
 const initialState: CurrentFamilyState = {
-  newFamilyname: "ffgggggggggggf",
+  newFamilyname: "",
   newPhone: "",
   newEmail: "",
   newStatus: FamilyStatus.OK,

@@ -17,7 +17,7 @@ export default function FamilyProfile() {
   const user = useSelector(selectCurrentUser);
   const mentorName = mentor?.name || "";
 
-  const [updateFamily, { isLoading: update }] = useUpdateFamilyMutation();
+  const [updateFamily] = useUpdateFamilyMutation();
   const [removeFamily, { isLoading: deleting }] = useRemoveFamilyMutation();
 
   const [message, setMessage] = useState<{ success: boolean; text: string } | null>(null);
