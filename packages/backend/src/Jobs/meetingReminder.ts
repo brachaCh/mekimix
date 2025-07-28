@@ -3,6 +3,7 @@ import type { Meeting } from "@mekimix/shared/src/types/Meeting";
 import { getMeetingsForTomorrowController } from "../controllers/meetingController";
 import { getMentorById } from "../services/adminService";
 import { sendEmail } from "../services/emailService";
+import { getFamilyById } from "../services/familyService";
 
 const formatTime = (dateStr: string) => {
   const date = new Date(dateStr);
@@ -49,9 +50,37 @@ const sendMeetingReminder = async (toEmail: string, meetings: Meeting[]) => {
   }
 };
 
+
+const sendFamilyReminder = async (toEmail: string, meeting: Meeting) => {
+  const html = `
+  <div dir="rtl" style="font-family: Arial, sans-serif; color: #333; max-width: 600px; margin-right: 0; margin-left: auto; text-align: right;">
+    <h2 style="color: #2a2a2a;">שלום משפחה יקרה,</h2>
+    <hr style="border: none; border-top: 1px solid #ccc; margin: 10px 0;" />
+    <p>תזכורת: מחר מתוכננת לכם פגישה:</p>
+    <div>
+      <strong>שעה:</strong> ${formatTime(meeting.date)}<br/>
+      <strong>מיקום:</strong> ${meeting.location}<br/>
+      <strong>משתתפים:</strong> ${meeting.attendees.join(', ')}
+    </div>
+    <p style="margin-top: 25px;">נשמח לראותכם בזמן!</p>
+    <p style="margin-top: 30px;">נא לא להשיב למייל זה.</p>
+  </div>
+`;
+
+  try {
+    await sendEmail(toEmail, "🔔 תזכורת לפגישה מחר", html);
+    console.log("Reminder email sent to family:", toEmail);
+  } catch (error) {
+    console.error("Error sending email to family:", error);
+  }
+};
+
+
+
 export const startAppointmentReminderJob = async () => {
   cron.schedule("0 11 * * *", async () => {
     const meetings: Meeting[] = await getMeetingsForTomorrowController();
+
     const meetingsByMentor = meetings.reduce<Record<string, Meeting[]>>((acc, meeting) => {
       const mentorId = meeting.mentor_id;
       if (mentorId) {
@@ -61,6 +90,18 @@ export const startAppointmentReminderJob = async () => {
     }, {});
 
     await Promise.all(
+      meetings.map(async (meeting) => {
+        if (!meeting.family_id) return;
+
+        const family = await getFamilyById(meeting.family_id);
+        if (family?.email) {
+          await sendFamilyReminder("yael0504105302@gmail.com", meeting);
+        } else {
+          console.warn(`⚠️ No email for family ID ${meeting.family_id}`);
+        }
+      })
+    );
+    await Promise.all(
       Object.entries(meetingsByMentor).map(async ([mentorId, mentorMeetings]) => {
         const mentor = await getMentorById(mentorId);
         if (!mentor) {
@@ -69,7 +110,7 @@ export const startAppointmentReminderJob = async () => {
         }
         const { email, receive_emails } = mentor;
         if (receive_emails && email) {
-          sendMeetingReminder(email, mentorMeetings);
+          sendMeetingReminder("yael0504105302@gmail.com", mentorMeetings);
         }
         else {
           console.warn(`⚠️ No email address found for mentor${mentorId}`);
@@ -78,3 +119,10 @@ export const startAppointmentReminderJob = async () => {
     );
   });
 };
+
+
+
+
+
+
+
