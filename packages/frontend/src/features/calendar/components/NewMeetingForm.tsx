@@ -69,6 +69,7 @@ const NewMeetingForm: React.FC<NewMeetingFormProps> = ({ onClose }) => {
       setSearch("");
       setShow(false);
       onClose();
+      alert("✅ הפגישה נוספה בהצלחה!");
     } catch (error) {
       alert("אירעה שגיאה בשליחת הפגישה");
     }
