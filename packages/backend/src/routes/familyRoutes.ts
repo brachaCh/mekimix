@@ -5,7 +5,8 @@ import {
   getFamilyProfile,
   updateFamily,
   deleteFamily,
-  createFamilyProfile
+  createFamilyProfile,
+  getNewFamiliesThisMonth
 } from '../controllers/familyController';
 import {Router} from 'express';
 import { authMiddleware,  authorizeRoles,} from '../middlewares/authMiddleware';
@@ -16,6 +17,7 @@ const router:Router = Router();
 
 router.get('/', getAllFamilies);
 
+router.get('/new-this-month', getNewFamiliesThisMonth);  
 router.get('/families/:id',authMiddleware, getFamilyProfile);
 router.get('/:id/financial-summary', getFinancialSummary);
 router.get('/:id',authMiddleware, getFamilyProfile);
