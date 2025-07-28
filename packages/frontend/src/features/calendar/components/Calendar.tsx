@@ -5,7 +5,6 @@ import { ChevronLeft, ChevronRight, CalendarClock } from "lucide-react";
 import { useCalendar } from "../hook/useCalendar";
 import { useGetMeetingsByMonthQuery } from "../calendarAPI";
 import DailyMeetingsSidebar from "./DailyMeetingsSidebar";
-import UpcomingMeetingsList from "./UpcomingMeetingsList";
 import { useSelector } from "react-redux";
 import { selectCurrentUser } from "../../../store/slices/authSlice";
 

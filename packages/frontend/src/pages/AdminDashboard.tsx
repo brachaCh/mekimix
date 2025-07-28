@@ -8,7 +8,7 @@ import { useGetAllFamiliesQuery } from "../api/familyAPI";
 import FamilySearch from "../components/FamilySearch";
 import FamilyTable from "./FamilyTable";
 import { Family } from "../../../shared/src/types/Family";
-import { useNavigate, Link } from "react-router-dom";
+import { Link } from "react-router-dom";
 import FamiliesMetThisMonth from "../components/FamiliesMetThisMonth";
 import { CardSimple } from "../components/UI/Card";
 

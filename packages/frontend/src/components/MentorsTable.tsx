@@ -1,11 +1,10 @@
 import { useState } from "react";
-import { useSelector, useDispatch } from "react-redux";
+import { useSelector } from "react-redux";
 import { RootState } from "../app/store";
 import { useGetMentorsQuery, useUpdateMentorStatusMutation } from "../api/adminApi";
 import { Link } from "react-router-dom";
 
 export const MentorsTable = () => {
-  const dispatch = useDispatch();
   const { data: mentors = [], isLoading, error } = useGetMentorsQuery();
   const [selectedMentorFamilies, setSelectedMentorFamilies] = useState<{ id: string; name: string }[] | null>(null);
   const [localStatus, setLocalStatus] = useState<{ [id: string]: boolean }>(() =>
