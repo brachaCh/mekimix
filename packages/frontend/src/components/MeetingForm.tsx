@@ -6,6 +6,7 @@ import PopupModal from "./PopupModal";
 import TaskTable from "./TaskTable";
 import OpenTasksList from "./OpenTasksList";
 import PdfDownloader from "../utils/generatePdf";
+import { de } from "zod/v4/locales";
 
 const financialFieldKeys: (keyof FinancialData)[] = [
   "total_income",
@@ -35,6 +36,7 @@ const MeetingForm: React.FC<MeetingFormProps> = ({
     newAttendees: [] as string[],
     newFamilyId: '',
     newMentorId: '',
+    details: '',
   });
 
   const { data: family, isLoading: familyLoading } = useGetFamilyByIdQuery(
@@ -137,6 +139,7 @@ const MeetingForm: React.FC<MeetingFormProps> = ({
         attendees: formData.newAttendees,
         family_id: formData.newFamilyId,
         mentor_id: formData.newMentorId,
+        details: formData.details,
       };
 
       const financialDataToSend = {
@@ -160,6 +163,7 @@ const MeetingForm: React.FC<MeetingFormProps> = ({
           newAttendees: [],
           newFamilyId: autoFamilyId || family?.id || '',
           newMentorId: '',
+          details: '',
         });
         setAttendeesInput('');
         setFinancialData({
@@ -297,6 +301,19 @@ const MeetingForm: React.FC<MeetingFormProps> = ({
           </div>
         </section>
 
+        {/* הערות נוספות הועברו לכאן */}
+        <section>
+          <h2 className="text-3xl font-semibold text-text-main mb-6">
+            הערות נוספות:
+          </h2>
+        <textarea
+          value={formData.details}
+          onChange={(e) => handleBasicChange("details", e.target.value)}
+          className="input h-32 w-full resize-none border border-black rounded-lg p-3"
+          placeholder="הערות על הפגישה"
+        />
+        </section>
+
         <section className="bg-blue-light rounded-xl p-6 shadow-inner">
           <h3 className="text-2xl font-semibold mb-4 text-text-main">סיכום פיננסי:</h3>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
@@ -324,8 +341,8 @@ const MeetingForm: React.FC<MeetingFormProps> = ({
               <div className="text-sm text-gray-500">יתרה נטו</div>
               <div
                 className={`text-lg font-bold ${financialData.difference_after_repayment >= 0
-                  ? "text-success"
-                  : "text-danger"
+                    ? "text-success"
+                    : "text-danger"
                   }`}
               >
                 {formatCurrency(financialData.difference_after_repayment)}
@@ -349,7 +366,7 @@ const MeetingForm: React.FC<MeetingFormProps> = ({
         {saveSuccess && (
           <div className="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded">
             ✅ הפגישה נשמרה בהצלחה!
-            <PdfDownloader/>
+            <PdfDownloader />
           </div>
         )}
 
@@ -358,8 +375,8 @@ const MeetingForm: React.FC<MeetingFormProps> = ({
             onClick={handleSaveMeeting}
             disabled={!isFormValid || saving}
             className={`px-8 py-3 rounded-lg font-semibold text-lg transition-all ${isFormValid && !saving
-              ? 'bg-primary text-white hover:bg-primary-dark shadow-lg hover:shadow-xl'
-              : 'bg-gray-300 text-gray-500 cursor-not-allowed'
+                ? 'bg-primary text-white hover:bg-primary-dark shadow-lg hover:shadow-xl'
+                : 'bg-gray-300 text-gray-500 cursor-not-allowed'
               }`}
           >
             {saving ? '💾 שומר...' : '💾 שמור פגישה'}
