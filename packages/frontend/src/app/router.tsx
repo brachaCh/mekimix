@@ -1,4 +1,3 @@
-import React from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import { MeetingFormWrapper } from '../components/MeetingFormWrapper';
 import IncomeVsExpenses from '../charts/IncomeVsExpenses';
@@ -16,13 +15,18 @@ import NotificationList from '../components/NotificationList';
 import ForgotPasswordForm from '../components/ForgotPasswordForm';
 import ResetPasswordForm from '../components/ResetPasswordForm';
 import AddFamilySection from '../components/AddFamilySection';
+import MentorSearch from '../components/MentorSearch';
 import Dashboard from '../features/calendar/pages/Dashboard';
 import CompletedTasksTable from '../components/CompletedTasksTable';
+import FamilyDashboard from '../pages/FamilyDashboard';
 
 const Router = () => {
   return (
     <Routes>
       <Route path="/" element={<Navigate to="/login" />} />
+      <Route path="/login" element={<Login />} />
+      <Route path="/profile/:id" element={<UserProfile />} />
+      <Route path="/calendar" element={<Dashboard />} />
       <Route path="/login" element={<Login />} />
       <Route path="/mentorsTable" element={<MentorsTable />} />
       <Route path="/families/:id" element={<FamilyProfile />} />
@@ -41,6 +45,11 @@ const Router = () => {
       <Route path="/add-family" element={<AddFamilySection />} />
       <Route path="/task-history" element={<CompletedTasksTable />} />
       <Route path="*" element={<Navigate to="/login" />} />
+      <Route path='/add-family' element={<AddFamilySection/>} />
+      <Route path="/search" element={<MentorSearch />} />
+      <Route path="/task-history" element={<CompletedTasksTable />} />
+      <Route path="/family-dashboard/:id" element={<FamilyDashboard/>} />
+
     </Routes>
   );
 };
