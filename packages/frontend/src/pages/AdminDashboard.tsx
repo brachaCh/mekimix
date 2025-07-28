@@ -8,7 +8,8 @@ import { useGetAllFamiliesQuery } from "../api/familyAPI";
 import FamilySearch from "../components/FamilySearch";
 import FamilyTable from "./FamilyTable";
 import { Family } from "../../../shared/src/types/Family";
-import { Link } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
+import FamiliesMetThisMonth from "../components/FamiliesMetThisMonth";
 import { CardSimple } from "../components/UI/Card";
 
 const AdminDashboard = () => {
@@ -42,13 +43,13 @@ const AdminDashboard = () => {
           מספר המשפחות שהתווספו<br />מתחילת שנה
         </div>
         <div className="h-32 bg-background border border-border shadow-card rounded-xl flex items-center justify-center font-semibold text-center">
-        כמה משפחות היו בלווי מתחילת שנה
+          כמה משפחות היו בלווי מתחילת שנה
         </div>
         <div className="h-32 bg-background border border-border shadow-card rounded-xl flex items-center justify-center font-semibold text-center">
-        רשימת משפחות שהתחילו החודש
+          רשימת משפחות שהתחילו החודש
         </div>
-        <div className="h-32 bg-background border border-border shadow-card rounded-xl flex items-center justify-center font-semibold text-center">
-          רשימת משפחות<br />שנפגשו החודש
+        <div className="h-32 bg-background border border-border shadow-card rounded-xl flex items-center justify-center font-semibold text-center p-6">
+          <FamiliesMetThisMonth />
         </div>
       </div>
 
