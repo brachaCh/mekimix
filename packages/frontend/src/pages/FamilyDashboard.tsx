@@ -6,6 +6,7 @@ import MeetingDateSearch from "../components/MeetingDateSearch";
 import NewMeetingButton from "../components/NewMeetingButton";
 import MeetingHistory from "../components/MeetingHistory";
 import { useParams } from "react-router-dom";
+import IncomeVsExpenses from "../charts/IncomeVsExpenses";
 
 const FamilyDashboard = () => {
   const [taskDateSearch, setTaskDateSearch] = useState("");
@@ -36,16 +37,12 @@ const FamilyDashboard = () => {
           <p className="text-sm">מצב משפחתי</p>
           <NewMeetingButton />
         </CardSimple>
-
+        
         <div className="lg:col-span-2">
           <CardSimple className="p-4 h-full">
             <h2 className="text-lg font-semibold text-center mb-2">
-              דוח הכנסות, הוצאות וחובות לפי חודשים
             </h2>
-            <p className="text-sm text-center mb-4">
-              גרף השוואתי של הכנסות, הוצאות וחובות לאורך השנה
-            </p>
-            <div className="w-full h-[250px] bg-gray-100 rounded-xl" />
+            <IncomeVsExpenses />
           </CardSimple>
         </div>
       </div>

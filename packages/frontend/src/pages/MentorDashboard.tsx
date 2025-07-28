@@ -49,19 +49,19 @@ const MentorDashboard = () => {
         </div>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8 text-center">
-        <CardSimple className="h-32 p-0 overflow-hidden rounded-lg">
+    <CardSimple className="bg-white border border-border shadow-card rounded-xl h-80 flex flex-col items-center justify-center hover:bg-muted transition gap-3 p-4 text-text-main text-base font-semibold cursor-pointer">
           <div className="w-full h-full">
             <InactiveFamiliesList />
           </div>
         </CardSimple>
 
-        <CardSimple className="h-32 flex flex-col items-center justify-center text-center gap-2">
+    <CardSimple className="bg-white border border-border shadow-card rounded-xl h-80 flex flex-col items-center justify-center hover:bg-muted transition gap-3 p-4 text-text-main text-base font-semibold cursor-pointer">
           <OpenTasksCounter />
         </CardSimple>
 
         <div
           onClick={() => navigate('/notification')}
-          className="bg-white border border-border shadow-card rounded-xl h-32 flex flex-col items-center justify-center hover:bg-muted transition gap-3 p-4 text-text-main text-base font-semibold cursor-pointer"
+          className="bg-white border border-border shadow-card rounded-xl h-80 flex flex-col items-center justify-center hover:bg-muted transition gap-3 p-4 text-text-main text-base font-semibold cursor-pointer"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -82,7 +82,7 @@ const MentorDashboard = () => {
 
         <div
           onClick={() => navigate('/calendar')}
-          className="bg-white border border-border shadow-card rounded-xl h-32 flex flex-col items-center justify-center hover:bg-muted transition gap-3 p-4 text-text-main text-base font-semibold cursor-pointer"
+          className="bg-white border border-border shadow-card rounded-xl h-80 flex flex-col items-center justify-center hover:bg-muted transition gap-3 p-4 text-text-main text-base font-semibold cursor-pointer"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
