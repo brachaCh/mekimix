@@ -29,8 +29,17 @@ export const authApi = baseApi.injectEndpoints({
         body: { ...body, token },
       }),
     }),
+
+    refreshToken: builder.mutation<{ user:UserToken}, void>({
+      query: () => ({
+        url: 'auth/refresh',
+        method: 'POST',
+        body:{}
+      }),
+    }),
+
   }),
   overrideExisting: false,
 })
 
-export const { useLoginMutation,useForgotPasswordMutation, useResetPasswordMutation} = authApi
+export const { useLoginMutation, useForgotPasswordMutation, useResetPasswordMutation,useRefreshTokenMutation} = authApi

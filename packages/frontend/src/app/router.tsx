@@ -1,22 +1,22 @@
-import React from "react";
-import { Routes, Route, Navigate } from "react-router-dom";
-import IncomeVsExpenses from "../charts/IncomeVsExpenses";
-import MeetingsPage from "../pages/MeetingsPage";
-import UserProfile from "../pages/UserProfile";
-import { MentorsTable } from "../components/MentorsTable";
-import FamilyProfile from "../pages/FamilyProfile";
-import MentorDashboard from "../pages/MentorDashboard";
-import AdminDashboard from "../pages/AdminDashboard";
-import MeetingHistoryPage from "../pages/MeetingHistoryPage";
-import MeetingForm from "../components/MeetingForm";
-import Login from "../pages/Login";
-import Dashboard from "../features/calendar/pages/Dashboard";
-import NewMeetingButton from "../components/NewMeetingButton";
-import NotificationList from "../components/NotificationList";
-import ForgotPasswordForm from "../components/ForgotPasswordForm";
-import ResetPasswordForm from "../components/ResetPasswordForm";
-import AddFamilySection from "../components/AddFamilySection";
-import CompletedTasksTable from "../components/CompletedTasksTable";
+import { Routes, Route, Navigate } from 'react-router-dom';
+import IncomeVsExpenses from '../charts/IncomeVsExpenses';
+import MeetingsPage from '../pages/MeetingsPage';
+import UserProfile from '../pages/UserProfile';
+import { MentorsTable } from '../components/MentorsTable';
+import FamilyProfile from '../pages/FamilyProfile';
+import MentorDashboard from '../pages/MentorDashboard';
+import AdminDashboard from '../pages/AdminDashboard';
+import MeetingHistoryPage from '../pages/MeetingHistoryPage';
+import MeetingForm from '../components/MeetingForm';
+import Login from '../pages/Login';
+import NewMeetingButton from '../components/NewMeetingButton';
+import NotificationList from '../components/NotificationList';
+import ForgotPasswordForm from '../components/ForgotPasswordForm';
+import ResetPasswordForm from '../components/ResetPasswordForm';
+import AddFamilySection from '../components/AddFamilySection';
+import MentorSearch from '../components/MentorSearch';
+import Dashboard from '../features/calendar/pages/Dashboard';
+import CompletedTasksTable from '../components/CompletedTasksTable';
 
 const Router = () => {
   return (
@@ -44,7 +44,8 @@ const Router = () => {
       <Route path="/notification" element={<NotificationList />} />
       <Route path="/forgot-password" element={<ForgotPasswordForm />} />
       <Route path="/reset-password" element={<ResetPasswordForm />} />
-      <Route path="/add-family" element={<AddFamilySection />} />
+      <Route path='/add-family' element={<AddFamilySection/>} />
+      <Route path="/search" element={<MentorSearch />} />
       <Route path="/task-history" element={<CompletedTasksTable />} />
     </Routes>
   );
