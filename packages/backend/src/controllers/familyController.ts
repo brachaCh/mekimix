@@ -217,3 +217,43 @@ export const createFamilyProfile = async (req:AuthenticatedRequest, res: Respons
     });
   }
 };
+
+export const getFamiliesMetThisMonth = async (req: Request, res: Response) => {
+  try {
+    const firstDayOfMonth = new Date(new Date().getFullYear(), new Date().getMonth(), 1).toISOString();
+    const now = new Date().toISOString();
+
+    const { data: meetings, error: meetingsError } = await supabase
+      .from('meetings')
+      .select('family_id')
+      .gte('date', firstDayOfMonth)
+      .lte('date', now);
+
+    if (meetingsError) {
+      console.error('❌ Supabase fetch error:', meetingsError);
+      return res.status(500).json({ error: 'שגיאה בשליפת פגישות' });
+    }
+
+    const uniqueFamilyIds = [...new Set(meetings.map(m => m.family_id))];
+
+    if (uniqueFamilyIds.length === 0) {
+      return res.json([]); 
+    }
+
+    const { data: families, error: familiesError } = await supabase
+      .from('families')
+      .select('id, family, name_a, name_b, residence_location, phone, email')
+      .in('id', uniqueFamilyIds);
+
+    if (familiesError) {
+      console.error('❌ Supabase families error:', familiesError);
+      return res.status(500).json({ error: 'שגיאה בשליפת משפחות' });
+    }
+
+    return res.json(families);
+
+  } catch (err) {
+    console.error('❌ Unexpected error in getFamiliesMetThisMonth:', err);
+    return res.status(500).json({ error: 'שגיאה בלתי צפויה' });
+  }
+};
