@@ -1,6 +1,4 @@
 import { useEffect, useState } from "react";
-import { CardSimple } from "../components/UI/Card"; 
-
 type Task = {
   id: string;
   meeting_id: string;
@@ -39,18 +37,16 @@ export default function OpenTasksCounter() {
   const openTasksCount = tasks.filter((task) => task.status === "בתהליך").length;
 
   return (
-    <div className="flex justify-center items-center min-h-[200px] px-4">
-      <CardSimple className="bg-white p-6 rounded-2xl shadow-card text-center max-w-sm w-full">
-        {loading ? (
-          <div className="text-lg text-gray-600">טוען נתונים...</div>
-        ) : (
-          <>
-            <h2 className="text-2xl font-bold text-primary mb-2">משימות פתוחות</h2>
-            <p className="text-5xl font-extrabold text-primary-dark">{openTasksCount}</p>
-            <p className="text-sm text-gray-600 mt-2">סה״כ משימות במצב פעיל</p>
-          </>
-        )}
-      </CardSimple>
-    </div>
+    <div className="flex flex-col justify-center items-center min-h-[200px] px-4">
+  {loading ? (
+    <div className="text-lg text-gray-600">טוען נתונים...</div>
+  ) : (
+    <>
+      <h2 className="text-2xl font-bold text-primary mb-2">משימות פתוחות</h2>
+      <p className="text-5xl font-extrabold text-primary-dark">{openTasksCount}</p>
+      <p className="text-sm text-gray-600 mt-2">סה״כ משימות במצב פעיל</p>
+    </>
+  )}
+</div>
   );
 }
