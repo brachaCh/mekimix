@@ -1,11 +1,6 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { RootState } from '..';
-
-export enum FamilyStatus {
-  NEEDS_ATTENTION = "needs_attention",
-  OK = "ok",
-  NO_MEETING_MONTH = "no_meeting_month",
-}
+import { FamilyStatus } from '@mekimix/shared/src/types/Family';
 
 export interface CurrentFamilyState {
   newFamilyname: string;
