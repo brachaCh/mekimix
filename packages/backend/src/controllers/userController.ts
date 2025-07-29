@@ -5,11 +5,10 @@ import bcrypt from 'bcryptjs';
 interface AuthenticatedRequest extends Request {
   user?: any;
 }
-
 export const updateUser = async (req: AuthenticatedRequest, res: Response) => {
   try {
     const userId = req.user?.id;
-    const { name, email, phone ,address, notifications } = req.body;
+    const { name, email, phone, address, notifications } = req.body;
 
     if (!name || !email) {
       return res.status(400).json({ message: 'חובה להזין שם ודוא"ל.' });
@@ -38,6 +37,7 @@ export const updateUser = async (req: AuthenticatedRequest, res: Response) => {
         .select('id')
         .eq('email', email)
         .single();
+
       if (emailExists) {
         return res.status(409).json({ message: 'כתובת הדוא"ל כבר בשימוש.' });
       }
@@ -48,27 +48,17 @@ export const updateUser = async (req: AuthenticatedRequest, res: Response) => {
     if (Object.prototype.hasOwnProperty.call(req.body, 'phone')) {
       updateData.phone = phone === '' ? null : phone;
     }
-if (Object.prototype.hasOwnProperty.call(req.body, 'address')) {
-  updateData.address = address === '' ? null : address;
-}
 
-if (Object.prototype.hasOwnProperty.call(req.body, 'notifications')) {
-  if (typeof notifications !== 'object' || notifications === null) {
-    return res.status(400).json({ message: 'Invalid notifications format.' });
-  }
-
-  const allowedNotificationChannels = ['email', 'inApp'];
-  const filteredNotifications: Record<string, boolean> = {};
-
-  for (const key of Object.keys(notifications)) {
-    if (allowedNotificationChannels.includes(key) && typeof notifications[key] === 'boolean') {
-      filteredNotifications[key] = notifications[key];
+    if (Object.prototype.hasOwnProperty.call(req.body, 'address')) {
+      updateData.address = address === '' ? null : address;
     }
-  }
 
-  updateData.notifications = filteredNotifications;
-}
-
+    if (Object.prototype.hasOwnProperty.call(req.body, 'notifications')) {
+      if (typeof notifications !== 'boolean') {
+        return res.status(400).json({ message: 'השדה notifications חייב להיות מסוג בוליאני.' });
+      }
+      updateData.notifications = notifications;
+    }
 
     const { data: updatedUser, error: updateError } = await supabase
       .from('users')
@@ -78,7 +68,7 @@ if (Object.prototype.hasOwnProperty.call(req.body, 'notifications')) {
       .single();
 
     if (updateError || !updatedUser) {
-      return res.status(500).json({ message: 'אירעה שגיאה בעת עדכון המשתמש.' });
+      return res.status(500).json({ message: 'אירעה שגיאה בעת עדכון המשתמש.', updateError });
     }
 
     res.status(200).json({ message: 'ההגדרות עודכנו בהצלחה.', user: updatedUser });
@@ -87,6 +77,89 @@ if (Object.prototype.hasOwnProperty.call(req.body, 'notifications')) {
     res.status(500).json({ message: 'שגיאה פנימית בשרת.' });
   }
 };
+
+
+// export const updateUser = async (req: AuthenticatedRequest, res: Response) => {
+//   try {
+//     const userId = req.user?.id;
+//     const { name, email, phone ,address, notifications } = req.body;
+
+//     if (!name || !email) {
+//       return res.status(400).json({ message: 'חובה להזין שם ודוא"ל.' });
+//     }
+
+//     if (phone !== undefined && phone !== null && phone !== '') {
+//       const phoneRegex = /^\d{10}$/;
+//       if (!phoneRegex.test(phone)) {
+//         return res.status(400).json({ message: 'מספר הטלפון חייב להכיל 10 ספרות.' });
+//       }
+//     }
+
+//     const { data: currentUser, error } = await supabase
+//       .from('users')
+//       .select('*')
+//       .eq('id', userId)
+//       .single();
+
+//     if (error || !currentUser) {
+//       return res.status(404).json({ message: 'המשתמש לא נמצא.' });
+//     }
+
+//     if (currentUser.email !== email) {
+//       const { data: emailExists } = await supabase
+//         .from('users')
+//         .select('id')
+//         .eq('email', email)
+//         .single();
+//       if (emailExists) {
+//         return res.status(409).json({ message: 'כתובת הדוא"ל כבר בשימוש.' });
+//       }
+//     }
+
+//     const updateData: Record<string, any> = { name, email };
+
+//     if (Object.prototype.hasOwnProperty.call(req.body, 'phone')) {
+//       updateData.phone = phone === '' ? null : phone;
+//     }
+// if (Object.prototype.hasOwnProperty.call(req.body, 'address')) {
+//   updateData.address = address === '' ? null : address;
+// }
+
+// if (Object.prototype.hasOwnProperty.call(req.body, 'notifications')) {
+//   if (typeof notifications !== 'object' || notifications === null) {
+//     return res.status(400).json({ message: 'Invalid notifications format.' });
+//   }
+
+//   const allowedNotificationChannels = ['email', 'inApp'];
+//   const filteredNotifications: Record<string, boolean> = {};
+
+//   for (const key of Object.keys(notifications)) {
+//     if (allowedNotificationChannels.includes(key) && typeof notifications[key] === 'boolean') {
+//       filteredNotifications[key] = notifications[key];
+//     }
+//   }
+
+//   updateData.notifications = filteredNotifications;
+// }
+
+
+//     const { data: updatedUser, error: updateError } = await supabase
+//       .from('users')
+//       .update(updateData)
+//       .eq('id', userId)
+//       .select()
+//       .single();
+
+//     if (updateError || !updatedUser) {
+//       return res.status(500).json({ message: 'אירעה שגיאה בעת עדכון המשתמש.',updateError });
+//     }
+
+//     res.status(200).json({ message: 'ההגדרות עודכנו בהצלחה.', user: updatedUser });
+//   } catch (error) {
+//     console.error('שגיאה בעדכון המשתמש:', error);
+//     res.status(500).json({ message: 'שגיאה פנימית בשרת.' });
+//   }
+// };
 
 export const getUserById = async (req: Request, res: Response) => {
   try {

@@ -14,21 +14,14 @@ const schema = z.object({
     .regex(/^0\d{9}$/, 'מספר טלפון חייב להכיל 10 ספרות')
     .or(z.literal('').transform(() => '')),
   address: z.string().optional(),
-  notifications: z.object({
-    email: z.boolean(),
-    inApp: z.boolean(),
-  }),
+  notifications: z.boolean().default(false)
 });
-interface Notifications {
-  email: boolean;
-  inApp: boolean;
-}
 interface UserForm {
   name: string;
   email: string;
   phone: string;
   address?: string;
-  notifications: Notifications;
+  notifications: boolean;
 }
 interface Errors {
   [key: string]: string;
@@ -45,7 +38,7 @@ const UserProfile = () => {
     email: '',
     phone: '',
     address: '',
-    notifications: { email: false, inApp: true },
+    notifications: false,
   });
   const [errors, setErrors] = useState<Errors>({});
   const [saving, setSaving] = useState(false);
@@ -59,7 +52,7 @@ const UserProfile = () => {
         email: user.email || '',
         phone: user.phone || '',
         address: user.address || '',
-        notifications: user.notifications || { email: false, inApp: true },
+        notifications: user.notifications || false,
       });
       setErrors({});
     }
@@ -70,16 +63,7 @@ const UserProfile = () => {
     setErrors({ ...errors, [e.target.name]: '' });
   };
 
-  const handleNotificationChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const { name, checked } = e.target;
-    setForm({
-      ...form,
-      notifications: {
-        ...form.notifications,
-        [name]: checked,
-      },
-    });
-  };
+
 
   const handleEdit = () => setEditMode(true);
 
@@ -91,7 +75,7 @@ const UserProfile = () => {
         email: user.email || '',
         phone: user.phone || '',
         address: user.address || '',
-        notifications: user.notifications || { email: false, inApp: true },
+        notifications: user.notifications || false,
       });
       setErrors({});
     }
@@ -195,8 +179,10 @@ const UserProfile = () => {
                     <input
                       type="checkbox"
                       name="email"
-                      checked={form.notifications.email}
-                      onChange={handleNotificationChange}
+                      checked={form.notifications === false}
+                      onChange={() =>
+                        setForm({ ...form, notifications: false })
+                      }
                       disabled={saving}
                     />
                     מייל
@@ -205,8 +191,10 @@ const UserProfile = () => {
                     <input
                       type="checkbox"
                       name="inApp"
-                      checked={form.notifications.inApp}
-                      onChange={handleNotificationChange}
+                      checked={form.notifications === true}
+                      onChange={() =>
+                        setForm({ ...form, notifications: true })
+                      }
                       disabled={saving}
                     />
                     מערכת
@@ -214,25 +202,60 @@ const UserProfile = () => {
                 </div>
               ) : (
                 <span className="text-base text-gray-900">
-                  {form.notifications.email && 'מייל '}
-                  {form.notifications.inApp && 'מערכת'}
-                  {!form.notifications.email && !form.notifications.inApp && '-'}
+                  {form.notifications === true && 'מערכת'}
+                  {form.notifications === false && 'מייל'}
                 </span>
               )
             }
           />
+
+          {/* <ProfileRow
+            label="הגדרות התראות"
+            value={
+              editMode ? (
+                <div className="flex gap-4">
+                  <label className="flex items-center gap-2">
+                    <input
+                      type="checkbox"
+                      name="email"
+                      checked={form.notifications}
+                      onChange={()=>setForm({...form,notifications:true})}
+                      disabled={saving}
+                    />
+                    מייל
+                  </label>
+                  <label className="flex items-center gap-2">
+                    <input
+                      type="checkbox"
+                      name="inApp"
+                      checked={form.notifications}
+                      onChange={()=>setForm({...form,notifications:true})}
+                      disabled={saving}
+                    />
+                    מערכת
+                  </label>
+                </div>
+              ) : (
+                <span className="text-base text-gray-900">
+                  {!form.notifications && 'מייל '}
+                  {form.notifications && 'מערכת'}
+                  {!form.notifications && '-'}
+                </span>
+              )
+            }
+          /> */}
           <ProfileRow
             label="התחברות אחרונה"
             value={
               <span className="text-base text-gray-900">
                 {user.last_login
                   ? new Date(user.last_login).toLocaleString('he-IL', {
-                      hour: '2-digit',
-                      minute: '2-digit',
-                      year: 'numeric',
-                      month: '2-digit',
-                      day: '2-digit',
-                    })
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    year: 'numeric',
+                    month: '2-digit',
+                    day: '2-digit',
+                  })
                   : '-'}
               </span>
             }
@@ -308,7 +331,7 @@ const ProfileInput = ({
       onChange={onChange}
       // error={error}
       className="py-2 px-3 border rounded-md"
-      // disabled={false}
+    // disabled={false}
     />
     {error && <p className="text-danger mt-1 text-sm">{error}</p>}
   </div>

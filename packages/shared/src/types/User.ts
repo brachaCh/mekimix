@@ -12,10 +12,8 @@ export interface User extends BaseEntity{
   role: UserRole;
   phone?: string;
   address?: string | null;
-   notifications?: {
-    email: boolean;
-    inApp: boolean;
-  };
+   notifications?:boolean|false
+ 
   active: boolean;
   last_login?: string | null;
   receive_emails?:boolean;

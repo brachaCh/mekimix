@@ -9,10 +9,7 @@ const schema = z.object({
   email: z.string().email('כתובת אימייל לא תקינה'),
   phone: z.string().min(10, 'מספר טלפון חייב לכלול לפחות 10 ספרות'),
   address: z.string().optional(),
-  notifications: z.object({
-    email: z.boolean(),
-    inApp: z.boolean(),
-  }),
+  notifications: z.boolean(),
 });
 
 type FormData = z.infer<typeof schema>;
