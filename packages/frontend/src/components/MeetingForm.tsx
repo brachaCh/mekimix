@@ -6,6 +6,7 @@ import PopupModal from "./PopupModal";
 import TaskTable from "./TaskTable";
 import OpenTasksList from "./OpenTasksList";
 import PdfDownloader from "../utils/generatePdf";
+import SendEmailButton from "../utils/SendEmailButtun";
 
 const financialFieldKeys: (keyof FinancialData)[] = [
   "total_income",
@@ -33,6 +34,7 @@ const MeetingForm: React.FC<MeetingFormProps> = ({ userId, autoFamilyId }) => {
   const [saveSuccess, setSaveSuccess] = useState(false);
   const [attendeesInput, setAttendeesInput] = useState("");
 
+  const [meetingID, setMeetingID] = useState<string>("");
   const [formData, setFormData] = useState({
     newDate: "",
     newMeetingNumber: 0,
@@ -146,9 +148,14 @@ const MeetingForm: React.FC<MeetingFormProps> = ({ userId, autoFamilyId }) => {
         difference_after_repayment,
       };
 
-      await createMeeting({ meetingData, financialData: financialDataToSend }).unwrap();
 
-      setSaveSuccess(true);
+       const result = await createMeeting({
+        meetingData,
+        financialData: financialDataToSend,
+      }).unwrap();
+
+      await setSaveSuccess(true);
+      await setMeetingID((result as any).data?.id);
       setTimeout(() => {
         setFormData({
           newDate: "",
@@ -170,7 +177,8 @@ const MeetingForm: React.FC<MeetingFormProps> = ({ userId, autoFamilyId }) => {
           long_term_savings: "0",
         });
         setSaveSuccess(false);
-      }, 2000);
+        setMeetingID('');
+      }, 20000);
     } catch (error) {
       console.error("❌ Error saving meeting:", error);
     }
@@ -249,6 +257,7 @@ const MeetingForm: React.FC<MeetingFormProps> = ({ userId, autoFamilyId }) => {
           <div className="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded">
             ✅ הפגישה נשמרה בהצלחה!
             <PdfDownloader />
+            <SendEmailButton meetingID={meetingID} />
           </div>
         )}
 
