@@ -38,6 +38,11 @@ const NewMeetingForm: React.FC<NewMeetingFormProps> = ({ onClose }) => {
   const mentorId = currentUser?.id || "";
 
   const onSubmit = async (data: any) => {
+    if (!familyId) {
+      alert("יש לבחור משפחה מהרשימה");
+      return;
+    }
+
     const transformedAttendees = data.attendees
       ? data.attendees.split(",").map((s: string) => s.trim())
       : [];
@@ -75,9 +80,10 @@ const NewMeetingForm: React.FC<NewMeetingFormProps> = ({ onClose }) => {
     }
   };
 
-  const filtered = families.filter((f) =>
-    f.name_a.toLowerCase().includes(search.toLowerCase())
-  );
+  const filtered = families.filter((f) => {
+    const fullName = `${f.name_a} ${f.name_b} ${f.family}`.toLowerCase();
+    return fullName.includes(search.toLowerCase());
+  });
 
   return (
     <div className="max-w-md mx-auto bg-white p-6 rounded-lg shadow-lg mt-10">
