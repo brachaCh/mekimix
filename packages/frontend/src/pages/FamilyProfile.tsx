@@ -21,7 +21,7 @@ export default function FamilyProfile() {
   const [removeFamily, { isLoading: deleting }] = useRemoveFamilyMutation();
 
   const [message, setMessage] = useState<{ success: boolean; text: string } | null>(null);
-  const [updateError, setError] = useState('');
+  const [actionsError, setActionsError] = useState<string | null>('');
   const [isUpdating, setIsUpdating] = useState(false);
 
   const handleClickUpdate = () => {
@@ -34,7 +34,7 @@ export default function FamilyProfile() {
       await updateFamily({ id: id!, familyData: data }).unwrap();
       setMessage({ success: true, text: 'פרופיל משפחה עודכן בהצלחה' });
     } catch (err: any) {
-      setError(err.message || 'שגיעה במהלך עדכון פרופיל משפחה');
+      setActionsError(err.message || 'שגיעה במהלך עדכון פרופיל משפחה');
     }
   }
 
@@ -44,7 +44,7 @@ export default function FamilyProfile() {
         await removeFamily(family.id).unwrap();
         setMessage({ success: true, text: "המשפחה הוסרה בהצלחה" });
       } catch (err: any) {
-        setError("נכשלה הסרת המשפחה");
+        setActionsError("נכשלה הסרת המשפחה");
       }
     }
   };
@@ -103,9 +103,9 @@ export default function FamilyProfile() {
             </Paragraph>
           )}
 
-          {error && (
+          {actionsError && (
             <Paragraph className="text-danger text-center font-semibold">
-              {error}
+              {actionsError}
             </Paragraph>
           )}
         </div>
@@ -114,8 +114,8 @@ export default function FamilyProfile() {
           <UpdateFamilyForm
             onSubmit={handleSubmitUpdate}
             isLoading={false} 
-            message={message?.text || ""}
-            error={updateError}
+            message={message?.text || ''}
+            error={actionsError}
             defaultValues={{
               family: family.family,
               phone: family.phone || "",

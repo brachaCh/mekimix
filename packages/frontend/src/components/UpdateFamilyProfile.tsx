@@ -10,7 +10,7 @@ interface Props {
   onSubmit: (data: updateFamilyInput) => void;
   isLoading: boolean;
   message: string;
-  error: string;
+  error: string | null;
   defaultValues: updateFamilyInput;
 }
 
