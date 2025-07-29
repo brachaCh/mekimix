@@ -4,7 +4,6 @@ import storage from 'redux-persist/lib/storage';
 import { setupListeners } from '@reduxjs/toolkit/query';
 import rootReducer from '../store/rootReducer';
 import { baseApi } from './baseApi';
-import { calendarApi } from '../features/calendar/calendarAPI';
 import { notificationApi } from '../features/notifications/notificationsAPI';
 
 const persistConfig = {
@@ -27,7 +26,7 @@ export const store = configureStore({
     })
       .concat(baseApi.middleware)
       .concat(notificationApi.middleware)
-      .concat(calendarApi.middleware),
+
 });
 
 setupListeners(store.dispatch);

@@ -4,7 +4,6 @@ import dashboardSliceReducer from './slices/dashboardSlice';
 import calendarFiltersReducer from './slices/calendarFiltersSlice';
 import calendarReducer from './slices/calendarSlice';
 import { baseApi } from '../app/baseApi';
-import { calendarApi } from '../features/calendar/calendarAPI';
 import { notificationApi } from '../features/notifications/notificationsAPI';
 import notificationsReducer from './slices/notificationsSlice';
 import mentorsFiltersReducer from './slices/mentorsFiltersSlice'
@@ -16,7 +15,6 @@ console.log(':mag: meetingsReducer imported:', meetingsReducer);
 
 const rootReducer = combineReducers({
   [baseApi.reducerPath]: baseApi.reducer,
-  [calendarApi.reducerPath]: calendarApi.reducer,
   [notificationApi.reducerPath]: notificationApi.reducer,
   currentFamily: currentFamilyReducer,
   calendarFilters: calendarFiltersReducer,
