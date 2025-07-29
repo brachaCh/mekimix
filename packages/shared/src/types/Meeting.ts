@@ -12,3 +12,6 @@ export interface Meeting extends BaseEntity{
   email_sent?: boolean;
   financial_data_id?:string;
 }
+
+
+
