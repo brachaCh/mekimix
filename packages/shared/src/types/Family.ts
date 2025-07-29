@@ -1,5 +1,5 @@
 import { BaseEntity } from "./BaseEntity";
-import { FamilyStatus } from '@mekimix/shared/dist/types/Family';
+import { FamilyStatus } from '../../../shared/dist/types/Family';
 
 // export enum FamilyStatus {
 //   NEEDS_ATTENTION = "needs_attention",
