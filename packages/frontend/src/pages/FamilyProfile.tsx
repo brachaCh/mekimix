@@ -10,18 +10,16 @@ import UpdateFamilyForm from '../components/UpdateFamilyProfile';
 import { Paragraph } from '../components/UI/Typography';
 
 export default function FamilyProfile() {
-
   const { id } = useParams<{ id: string }>();
   const { data: family, isLoading, error } = useGetFamilyByIdQuery(id!);
   const { data: mentor } = useGetUserByIdQuery(family?.mentor_id || "9ad54846-a3c6-4e87-9b0b-ad2b1d361841");
   const user = useSelector(selectCurrentUser);
-  const mentorName = mentor?.name || "";
-
+  
   const [updateFamily] = useUpdateFamilyMutation();
   const [removeFamily, { isLoading: deleting }] = useRemoveFamilyMutation();
 
   const [message, setMessage] = useState<{ success: boolean; text: string } | null>(null);
-  const [updateError, setError] = useState('');
+  const [actionsError, setActionsError] = useState<string | null>(null);
   const [isUpdating, setIsUpdating] = useState(false);
 
   const handleClickUpdate = () => {
@@ -33,8 +31,9 @@ export default function FamilyProfile() {
     try {
       await updateFamily({ id: id!, familyData: data }).unwrap();
       setMessage({ success: true, text: 'פרופיל משפחה עודכן בהצלחה' });
+      setIsUpdating(false); // Reset updating state after success
     } catch (err: any) {
-      setError(err.message || 'שגיעה במהלך עדכון פרופיל משפחה');
+      setActionsError(err.message || 'שגיעה במהלך עדכון פרופיל משפחה');
     }
   }
 
@@ -44,7 +43,7 @@ export default function FamilyProfile() {
         await removeFamily(family.id).unwrap();
         setMessage({ success: true, text: "המשפחה הוסרה בהצלחה" });
       } catch (err: any) {
-        setError("נכשלה הסרת המשפחה");
+        setActionsError("נכשלה הסרת המשפחה");
       }
     }
   };
@@ -56,20 +55,16 @@ export default function FamilyProfile() {
       </div>
     );
   }
-  if (error) {
+
+  if (error || !family) {
     return (
       <div className="flex justify-center items-center h-full py-10">
         <p className="text-red-600 text-lg">שגיאה בטעינת פרטי המשפחה</p>
       </div>
     );
   }
-  if (!family) {
-    return (
-      <div className="flex justify-center items-center h-full py-10">
-        <p className="text-gray-500 text-lg">לא נמצאה משפחה</p>
-      </div>
-    );
-  }
+
+  const mentorName = mentor?.name || "";
 
   return (
     <>
@@ -91,7 +86,7 @@ export default function FamilyProfile() {
             <Button onClick={handleClickUpdate} variant="outline" type="button" className="w-full rounded-full py-3 text-lg font-bold">
               עריכת פרופיל
             </Button>
-            {user!.role === "admin" && (
+            {user && user.role === "admin" && (
               <Button onClick={handleDelete} variant="primary-dark" type="button" className="w-full rounded-full py-3 text-lg font-bold" isLoading={deleting}>
                 ביטול
               </Button>
@@ -102,10 +97,9 @@ export default function FamilyProfile() {
               {message.text}
             </Paragraph>
           )}
-
-          {error && (
+          {actionsError && (
             <Paragraph className="text-danger text-center font-semibold">
-              {error}
+              {actionsError}
             </Paragraph>
           )}
         </div>
@@ -115,7 +109,7 @@ export default function FamilyProfile() {
             onSubmit={handleSubmitUpdate}
             isLoading={false} 
             message={message?.text || ""}
-            error={updateError}
+            error={actionsError || ''}
             defaultValues={{
               family: family.family,
               phone: family.phone || "",

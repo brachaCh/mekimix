@@ -1,6 +1,7 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { RootState } from '..';
-import { FamilyStatus } from '@mekimix/shared/src/types/Family';
+import { FamilyStatus } from '@mekimix/shared/dist/types/Family';
+
 
 export interface CurrentFamilyState {
   newFamilyname: string;
