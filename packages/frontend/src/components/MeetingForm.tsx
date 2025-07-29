@@ -6,6 +6,7 @@ import PopupModal from "./PopupModal";
 import TaskTable from "./TaskTable";
 import OpenTasksList from "./OpenTasksList";
 import PdfDownloader from "../utils/generatePdf";
+import SendEmailButton from "../utils/SendEmailButtun";
 import NextMeetingForm from "./NextMeetingForm";
 
 const financialFieldKeys: (keyof FinancialData)[] = [
@@ -32,6 +33,8 @@ const MeetingForm: React.FC<MeetingFormProps> = ({ userId, autoFamilyId }) => {
   console.log("🧠 MeetingForm loaded with userId:", userId, "autoFamilyId:", autoFamilyId);
   const [createMeeting, { isLoading: saving }] = useCreateMeetingMutation();
   const [showPopup, setShowPopup] = useState(false);
+  const [meetingID, setMeetingID] = useState<string>("");
+  const [currentMeeting, setCurrentMeeting] = useState({});
   const [formData, setFormData] = useState({
     newDate: "",
     newMeetingNumber: 0,
@@ -56,17 +59,6 @@ const MeetingForm: React.FC<MeetingFormProps> = ({ userId, autoFamilyId }) => {
 
   const [attendeesInput, setAttendeesInput] = useState("");
   const [saveSuccess, setSaveSuccess] = useState(false);
-  ////i add
-  const [currentMeeting, setCurrentMeeting] = useState<{
-  id: string;
-  family_id: string;
-  mentor_id: string;
-  location: string;
-  attendees: string[];
-  meeting_number: number;
-  financialData: FinancialData;
-} | null>(null);
-
 
   const [financialData, setFinancialData] = useState<Record<string, string>>({
     total_income: "0",
@@ -164,30 +156,16 @@ const MeetingForm: React.FC<MeetingFormProps> = ({ userId, autoFamilyId }) => {
         difference_after_repayment,
       };
 
-      // await createMeeting({ meetingData, financialData: financialDataToSend }).unwrap();
-      const created = await createMeeting({ meetingData, financialData: financialDataToSend }).unwrap();
 
-const savedMeeting = {
-  id: created.id, // <-- זה ה-ID מהשרת!
-  family_id: autoFamilyId,
-  mentor_id: userId,
-  location: formData.newLocation,
-  attendees: formData.newAttendees,
-  meeting_number: formData.newMeetingNumber,
-  financialData: financialDataToSend,
-};
-      //////////////i add
-      // const savedMeeting = {
-      //   id: "some-temp-id", // אם אין לך ID, שימי null או UUID זמני
-      //   family_id: autoFamilyId,
-      //   mentor_id: userId,
-      //   location: formData.newLocation,
-      //   attendees: formData.newAttendees,
-      //   meeting_number: formData.newMeetingNumber,
-      //   financialData: financialDataToSend,
-      // };
-      setSaveSuccess(true);
-      setCurrentMeeting(savedMeeting);
+       const result = await createMeeting({
+        meetingData,
+        financialData: financialDataToSend,
+      }).unwrap();
+      console.log(result);
+      
+      await setSaveSuccess(true);
+      await setMeetingID((result as any).data?.id);
+      await setCurrentMeeting((result as any).data);
       setTimeout(() => {
         setFormData({
           newDate: "",
@@ -208,6 +186,7 @@ const savedMeeting = {
           long_term_savings: "0",
         });
         setSaveSuccess(false);
+        setMeetingID('');
       }, 20000);
     } catch (error) {
       console.error("❌ Error saving meeting:", error);
@@ -223,7 +202,7 @@ const savedMeeting = {
   const difference_after_repayment_num = income_expense_difference_num - toNumber(financialData.one_time_debt_repayment) - toNumber(financialData.monthly_debt_repayment);
 
   return (
-
+    
     <div className="min-h-screen bg-background py-8 px-4">
       <div className="max-w-5xl mx-auto bg-secondary rounded-2xl shadow-card p-8 space-y-12">
         <section>
@@ -269,13 +248,15 @@ const savedMeeting = {
             </div>
           </div>
         </section>
-
+        
         {formData.newFamilyId && <OpenTasksList familyId={formData.newFamilyId} />}
-
+        
         {saveSuccess && (
           <div className="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded">
             ✅ הפגישה נשמרה בהצלחה!
             <PdfDownloader />
+            <NextMeetingForm currentMeeting={currentMeeting}/>
+            <SendEmailButton meetingID={meetingID} />
           </div>
         )}
 
@@ -286,9 +267,6 @@ const savedMeeting = {
             {saving ? "💾 שומר..." : "💾 שמור פגישה"}
           </button>
         </div>
-        {currentMeeting && (
-           <NextMeetingForm currentMeeting={currentMeeting} /> 
-        )}
 
         {!isFormValid && <div className="text-center text-gray-600 text-sm">*נדרש להזין תאריך פגישה</div>}
 
