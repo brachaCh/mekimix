@@ -1,7 +1,9 @@
+
 import { supabase } from "./supabaseClient";
 import type { Meeting } from "../../../shared/src/types/Meeting";
 import type { FinancialData } from "../../../shared/src/types/FinancialData";
 import { TaskStatus } from "../../../shared/src/types/Task";
+import { sendEmail } from "./emailService";
 
 export const getMeetingsForFamily = async (
   familyId: string,
@@ -318,3 +320,55 @@ const getPreviousMeet = async (
   }
   return null;
 };
+
+const createEmailHtml = (meeting: Meeting): string => {
+  const emailHtml = `
+  <div style="font-family: Arial, sans-serif; direction: rtl;">
+    <p>היי,</p>
+    <p>הפגישה הבאה שלך בעמותת מקימי מתוכננת ל- <strong>${meeting.date}</strong></p>
+    <p><strong>מיקום:</strong> ${meeting.location || "לא צוין מיקום"}</p>
+    <p><strong>מספר פגישה:</strong> ${meeting.meeting_number}</p>
+    <p><strong>משתתפים:</strong> ${meeting.attendees?.join(", ") || "לא צוין"}</p>
+    ${
+      meeting.next_meeting_date
+        ? `<p><strong>תאריך פגישה הבאה:</strong> ${meeting.next_meeting_date}</p>`
+        : ""
+    }
+    <p>אם יש לך שאלות או בקשות, אל תהסס/י לפנות אלינו בכל עת.</p>
+    <p>תודה רבה,</p>
+    <p>צוות מקימי</p>
+  </div>
+`;
+  return emailHtml;
+}
+export const sendEmailMeeting = async (meetingId: string) => {
+  try {
+    const meeting = await getMeetingById(meetingId);
+    if (!meeting) {
+      console.error("❌ לא נמצאה פגישה עם מזהה:", meetingId);
+      throw { success: false, error: "Meeting not found" };
+    }
+    const familyEmail = await supabase
+      .from("families")
+      .select("email")
+      .eq("id", meeting.family_id)
+      .single();
+    if (!familyEmail.data) {
+      console.error("❌ לא נמצאה כתובת אימייל למשפחה עם מזהה:", meeting.family_id);
+      throw { success: false, error: "Family email not found" };
+    }
+    const subject = "פגישה בעמותת מקימי";//לבדוק מה הטקסט שאמור להיות
+    const bodyEmail = createEmailHtml(meeting);
+
+  
+    sendEmail(familyEmail.data.email, subject, bodyEmail);
+    console.log(":white_check_mark: המייל נשלח בהצלחה");
+    return { success: true, message: "Email sent successfully" };
+  } catch (error) {
+    console.error(":x: שגיאה בשליחת המייל:", error);
+    throw { success: false, error };
+  };
+
+}
+
+
