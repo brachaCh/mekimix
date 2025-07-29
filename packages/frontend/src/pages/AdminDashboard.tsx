@@ -48,8 +48,8 @@ const AdminDashboard = () => {
         </div>
 
         <div className="h-32 bg-background border border-border shadow-card rounded-xl flex flex-col p-4 font-semibold text-center">
-  <NewFamiliesThisMonth />
-</div>
+          <NewFamiliesThisMonth />
+        </div>
 
 
         <div className="h-32 bg-background border border-border shadow-card rounded-xl flex items-center justify-center font-semibold text-center p-6">

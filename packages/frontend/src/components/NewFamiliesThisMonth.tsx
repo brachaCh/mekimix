@@ -30,12 +30,10 @@ export default function NewFamiliesThisMonth() {
 
   return (
     <div className="flex flex-col h-full w-full text-sm text-right leading-tight">
-      {/* כותרת */}
       <div className="text-green-800 font-bold text-center mb-1 whitespace-nowrap">
         משפחות חדשות שניפגשו החודש
       </div>
 
-      {/* אזור התוכן עם גלילה */}
       <div className="flex-1 overflow-y-auto pr-1 space-y-1">
         {loading ? (
           <div className="text-gray-600 text-center">טוען...</div>
