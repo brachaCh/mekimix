@@ -95,7 +95,7 @@ export const startAppointmentReminderJob = async () => {
 
         const family = await getFamilyById(meeting.family_id);
         if (family?.email) {
-          await sendFamilyReminder("toEmail", meeting);
+          await sendFamilyReminder(family.email, meeting);
         } else {
           console.warn(`⚠️ No email for family ID ${meeting.family_id}`);
         }
@@ -110,7 +110,7 @@ export const startAppointmentReminderJob = async () => {
         }
         const { email, receive_emails } = mentor;
         if (receive_emails && email) {
-          sendMeetingReminder("toEmail", mentorMeetings);
+          sendMeetingReminder(email, mentorMeetings);
         }
         else {
           console.warn(`⚠️ No email address found for mentor${mentorId}`);
