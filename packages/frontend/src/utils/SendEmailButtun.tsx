@@ -6,7 +6,7 @@ interface SendEmailButtonProps {
 
 const SendEmailButton: React.FC<SendEmailButtonProps> = ({ meetingID }) => {
  
-  const [sendEmail, { isLoading, error, data, isSuccess }] = useSendEmailMutation();
+  const [sendEmail, { isLoading, data }] = useSendEmailMutation();
 
   const handleClick = async () => {
     
@@ -17,7 +17,7 @@ const SendEmailButton: React.FC<SendEmailButtonProps> = ({ meetingID }) => {
         return;
       }
 
-      const result = await sendEmail(meetingID).unwrap();
+      await sendEmail(meetingID).unwrap();
       alert('המייל נשלח בהצלחה');
     } catch (err) {
       console.log("❌ שגיאה בשליחת המייל:", err);
