@@ -360,12 +360,7 @@ export const sendEmailMeeting = async (meetingId: string) => {
     const subject = "פגישה בעמותת מקימי";//לבדוק מה הטקסט שאמור להיות
     const bodyEmail = createEmailHtml(meeting);
 
-    // await transporter.sendMail({
-    //   from: `"עמותת מקימי" <${process.env.MEKIMI_EMAIL_ADDRESS}>`,
-    //   to: familyEmail.data.email,
-    //   subject: subject,
-    //   html: bodyEmail,
-    // });
+  
     sendEmail(familyEmail.data.email, subject, bodyEmail);
     console.log(":white_check_mark: המייל נשלח בהצלחה");
     return { success: true, message: "Email sent successfully" };

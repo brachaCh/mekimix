@@ -278,7 +278,6 @@ export const getMeetingsForTomorrowController = async (): Promise<Meeting[]> => 
 
 
 export const sendEmailMeetingController = async (req: Request, res: Response) => {
-  console.log("🔘 בקשת שליחת מייל התקבלה. מזהה פגישה:", req.params.id);
   const meetingId = req.params.id;
   try {
     await sendEmailMeeting(meetingId);

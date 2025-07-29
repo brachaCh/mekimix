@@ -17,10 +17,7 @@ const SendEmailButton: React.FC<SendEmailButtonProps> = ({ meetingID }) => {
         return;
       }
 
-      console.log("📤 מנסה לשלוח מייל לפגישה עם מזהה:", meetingID);
       const result = await sendEmail(meetingID).unwrap();
-      console.log("✅ שליחה הצליחה:", result);
-
       alert('המייל נשלח בהצלחה');
     } catch (err) {
       console.log("❌ שגיאה בשליחת המייל:", err);

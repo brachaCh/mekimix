@@ -18,7 +18,6 @@ export const emailApi = baseApi.injectEndpoints({
       },
     
       async onQueryStarted(meetingId, { queryFulfilled }) {
-        console.log("🚀 התחלת שליחה עם meetingId:", meetingId);
 
         try {
           const { data } = await queryFulfilled;
