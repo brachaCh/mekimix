@@ -314,6 +314,7 @@ const MeetingForm: React.FC<MeetingFormProps> = ({
         />
         </section>
 
+
         <section className="bg-blue-light rounded-xl p-6 shadow-inner">
           <h3 className="text-2xl font-semibold mb-4 text-text-main">סיכום פיננסי:</h3>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
