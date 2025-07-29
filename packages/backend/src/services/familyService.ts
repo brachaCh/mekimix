@@ -3,7 +3,7 @@ import { supabase } from "./supabaseClient";
 export const getFamilyById = async (id: string) => {
   const { data, error } = await supabase
     .from("families")
-    .select("email") // אפשר גם "*" אם את צריכה עוד שדות
+    .select("email")
     .eq("id", id)
     .single();
 
