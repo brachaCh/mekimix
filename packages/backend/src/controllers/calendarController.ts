@@ -50,26 +50,48 @@ export const getMeetingsByMonth = async (req: Request, res: Response) => {
 };
 
 export const createMeeting = async (req: Request, res: Response) => {
-  const {  date, location, meeting_number } = req.body;
+  const { date, location, attendees, mentor_id, family_id } = req.body;
 
-  const { data, error } = await supabase
-    .from('meetings')
-    .insert([{  date, location, meeting_number }])
-    .select();
+  try {
+    const { data: lastMeeting, error: lastError } = await supabase
+      .from('meetings')
+      .select('meeting_number')
+      .order('meeting_number', { ascending: false })
+      .limit(1);
 
-  if (error) {
-  console.error('❌ Supabase error:', error);
-  return res.status(500).json({ error: error.message || 'Failed to create meeting' });
-}
+    if (lastError) {
+      console.error('❌ Error fetching last meeting_number:', lastError);
+      return res.status(500).json({ error: 'Failed to fetch last meeting number' });
+    }
 
-  if (data && data.length > 0) {
-    const meeting = data[0];
-try {
-  console.log('Sending confirmation email for meeting:', meeting);
-  await emailService.sendMeetingConfirmation(meeting);
-} catch (emailError) {
-  console.error('Failed to send confirmation email:', emailError);
-}
+    const newMeetingNumber = (lastMeeting && lastMeeting.length > 0)
+      ? lastMeeting[0].meeting_number + 1
+      : 1; 
+
+    const { data, error } = await supabase
+      .from('meetings')
+      .insert([{ date, location, meeting_number: newMeetingNumber,attendees, mentor_id, family_id}])
+      .select();
+
+    if (error) {
+      console.error('❌ Supabase error:', error);
+      return res.status(500).json({ error: error.message || 'Failed to create meeting' });
+    }
+
+    if (data && data.length > 0) {
+      const meeting = data[0];
+      try {
+        console.log('Sending confirmation email for meeting:', meeting);
+        await emailService.sendMeetingConfirmation(meeting);
+      } catch (emailError) {
+        console.error('Failed to send confirmation email:', emailError);
+      }
+    }
+
+    res.status(201).json(data);
+
+  } catch (e) {
+    console.error('Unexpected error:', e);
+    res.status(500).json({ error: 'Unexpected error occurred' });
   }
-  res.status(201).json(data);
 };

@@ -1,7 +1,7 @@
 import { supabase } from "./supabaseClient";
 import type { Meeting } from "../../../shared/src/types/Meeting";
 import type { FinancialData } from "../../../shared/src/types/FinancialData";
-import { TaskStatus } from "@mekimix/shared/src/types/Task";
+import { TaskStatus } from "../../../shared/src/types/Task";
 
 export const getMeetingsForFamily = async (
   familyId: string,

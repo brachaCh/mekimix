@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-
 type Task = {
   id: string;
   meeting_id: string;
@@ -37,17 +36,17 @@ export default function OpenTasksCounter() {
 
   const openTasksCount = tasks.filter((task) => task.status === "בתהליך").length;
 
-  if (loading) {
-    return <div className="text-lg text-gray-600">טוען נתונים...</div>;
-  }
-
   return (
-    <div className="flex flex-col items-center text-center">
-      <h2 className="text-lg font-semibold text-text-main mt-1">משימות פתוחות</h2>
-      <div className="flex items-baseline gap-1">
-        <span className="text-2xl font-extrabold text-primary-dark">{openTasksCount}</span>
-        <span className="text-sm text-gray-650">סה״כ משימות פתוחות</span>
-      </div>
-    </div>
+    <div className="flex flex-col justify-center items-center min-h-[200px] px-4">
+  {loading ? (
+    <div className="text-lg text-gray-600">טוען נתונים...</div>
+  ) : (
+    <>
+      <h2 className="text-2xl font-bold text-primary mb-2">משימות פתוחות</h2>
+      <p className="text-5xl font-extrabold text-primary-dark">{openTasksCount}</p>
+      <p className="text-sm text-gray-600 mt-2">סה״כ משימות במצב פעיל</p>
+    </>
+  )}
+</div>
   );
 }

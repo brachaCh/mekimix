@@ -5,7 +5,7 @@ import express from 'express';
 import cors from 'cors';
 import { databaseService } from './services/database';
 import dashboardRoutes from './routes/dashboardRoutes';
-import admindashboardRoutes from './routes/authRoutes';
+import admindashboardRoutes from './routes/adminRoutes';
 import taskRouter from './routes/taskRouter';
 import calendarRoutes from './routes/calendarRoutes';
 import userRoutes from './routes/userRoute';
@@ -39,12 +39,13 @@ app.use('/api/user', userRoutes);
 app.use('/api/notifications', notificationsRoutes);
 app.use('/api/meetings', meetingRoutes);
 app.use('/api/auth' ,authRoutes);
-app.use('/api/dashboard',admindashboardRoutes);
+app.use('/api/admin',admindashboardRoutes);
 app.use('/api/families', familyRoutes);
 app.use('/api/admin',admindashboardRoutes);
 app.use('/api/pdf', pdfRoutes);
 app.use('/api/families',familyRoutes);
 app.use('/api/mentor', mentorRoutes);
+
 
 app.listen(PORT, async () => {
   console.log(`🚀 Server running on port ${PORT}`);
