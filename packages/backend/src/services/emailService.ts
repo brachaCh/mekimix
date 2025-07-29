@@ -48,4 +48,4 @@ Body: מספר הפגישה: ${meeting.meeting_number}
     `;
     await sendEmail(to, "שחזור סיסמה", html);
   }
-};
+}

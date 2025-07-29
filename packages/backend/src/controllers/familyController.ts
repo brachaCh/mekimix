@@ -223,6 +223,28 @@ export const getNewFamiliesThisMonth = async (req: Request, res: Response) => {
     const firstDayOfMonth = new Date(new Date().getFullYear(), new Date().getMonth(), 1).toISOString();
     const now = new Date().toISOString();
 
+    const { data, error } = await supabase
+      .from('families')
+      .select('*')
+      .gte('created_at', firstDayOfMonth)
+      .lte('created_at', now);
+
+    if (error) {
+      console.error('❌ Supabase fetch error:', error);
+      return res.status(500).json({ error: 'שגיאה בשליפת משפחות חדשות' });
+    }
+
+    return res.json(data);
+  } catch (err) {
+    console.error('❌ Unexpected error in getNewFamiliesThisMonth:', err);
+    return res.status(500).json({ error: 'שגיאה בלתי צפויה' });
+  }
+};  
+export const getFamiliesMetThisMonth = async (req: Request, res: Response) => {
+  try {
+    const firstDayOfMonth = new Date(new Date().getFullYear(), new Date().getMonth(), 1).toISOString();
+    const now = new Date().toISOString();
+
     const { data: meetings, error: meetingsError } = await supabase
       .from('meetings')
       .select('family_id')
@@ -253,7 +275,7 @@ export const getNewFamiliesThisMonth = async (req: Request, res: Response) => {
 
     return res.json(families);
   } catch (err) {
-    console.error('❌ Unexpected error in getNewFamiliesThisMonth:', err);
+    console.error('❌ Unexpected error in getFamiliesMetThisMonth:', err);
     return res.status(500).json({ error: 'שגיאה בלתי צפויה' });
   }
 };
