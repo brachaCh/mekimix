@@ -1,12 +1,6 @@
 import { BaseEntity } from "./BaseEntity";
 import { FamilyStatus } from '@mekimix/shared/dist/types/Family';
 
-// export enum FamilyStatus {
-//   NEEDS_ATTENTION = "needs_attention",
-//   OK = "ok",
-//   NO_MEETING_MONTH = "no_meeting_month",
-// }
-
 export interface Family extends BaseEntity{
   family: string;
   num_of_children:number;
