@@ -4,7 +4,7 @@ import React, { useState, useEffect } from "react";
 import { useSelector } from "react-redux";
 import Button from "../components/UI/Button";
 import { selectCurrentUser } from "../store/slices/authSlice";
-import { useGetAllFamiliesQuery } from "../api/familyAPI";
+import { useGetAllFamiliesQuery, useGetFamiliesAddedThisYearQuery } from "../api/familyAPI";
 import FamilySearch from "../components/FamilySearch";
 import FamilyTable from "./FamilyTable";
 import { Family } from "../../../shared/src/types/Family";
@@ -12,11 +12,14 @@ import { Link } from "react-router-dom";
 import FamiliesMetThisMonth from "../components/FamiliesMetThisMonth";
 import { CardSimple } from "../components/UI/Card";
 import AddMentorButton from "../components/AddMentorButton";
+
 const AdminDashboard = () => {
   const user = useSelector(selectCurrentUser);
   const { data: families = [], isLoading } = useGetAllFamiliesQuery();
   const [filteredFamilies, setFilteredFamilies] = useState<Family[]>(families);
   const [showPopup, setShowPopup] = useState(false);
+  const { data: addedThisYearData, isLoading: loadingAddedThisYear } = useGetFamiliesAddedThisYearQuery();
+    
   useEffect(() => {
     setFilteredFamilies(families);
   }, [families]);
@@ -36,8 +39,15 @@ const AdminDashboard = () => {
         </div>
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 mb-10 text-center">
-        <div className="h-32 bg-background border border-border shadow-card rounded-xl flex items-center justify-center font-semibold text-center">
-          מספר המשפחות שהתווספו<br />מתחילת שנה
+          <div className="h-32 bg-background border border-border shadow-card rounded-xl flex flex-col items-center justify-center font-semibold text-center p-6">
+          {loadingAddedThisYear ? (
+            <span>טוען...</span>
+          ) : (
+            <>
+              <div className="text-2xl font-bold mb-2">{addedThisYearData?.count ?? 0}</div>
+              משפחות חדשות השנה
+            </>
+          )}
         </div>
         <div className="h-32 bg-background border border-border shadow-card rounded-xl flex items-center justify-center font-semibold text-center">
           כמה משפחות היו בלווי מתחילת שנה
