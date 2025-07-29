@@ -4,7 +4,7 @@ import { AuthenticatedRequest } from '../middlewares/authMiddleware';
 import { format, subMonths, startOfMonth } from 'date-fns';
 
 export const getFamilyProfile = async (req: Request, res: Response) => {
-    console.log("getFamilyProfile called with id:", req.params.id);
+  console.log("getFamilyProfile called with id:", req.params.id);
   try {
     const familyId = req.params.id;
 
@@ -91,7 +91,7 @@ export const deleteFamily = async (req: AuthenticatedRequest, res: Response) => 
     console.error(error);
     return res.status(500).json({ message: 'Server error' });
   }
-}; // <- This closing brace was missing
+};
 
 export const updateFamilyStatus = async (req: Request, res: Response) => {
   const { id } = req.params;
@@ -165,8 +165,8 @@ export const getFinancialSummary = async (req: Request, res: Response) => {
   }
 };
 
-export const createFamilyProfile = async (req:AuthenticatedRequest, res: Response) => {
-  const user=req.user!;
+export const createFamilyProfile = async (req: AuthenticatedRequest, res: Response) => {
+  const user = req.user!;
 
   const {
     family,
@@ -179,7 +179,7 @@ export const createFamilyProfile = async (req:AuthenticatedRequest, res: Respons
     num_of_children
   } = req.body;
 
-  if (!family || !name_a || !name_b || !residence_location || !phone || !email ||!status || !num_of_children)
+  if (!family || !name_a || !name_b || !residence_location || !phone || !email || !status || !num_of_children)
     return res.status(400).json({ message: "שדות חובה חסרים" });
 
   const insertObject = {
@@ -191,7 +191,7 @@ export const createFamilyProfile = async (req:AuthenticatedRequest, res: Respons
     email,
     status,
     num_of_children,
-    mentor_id:user.id
+    mentor_id: user.id
   };
 
   try {
@@ -215,5 +215,67 @@ export const createFamilyProfile = async (req:AuthenticatedRequest, res: Respons
       message: 'שגיאה בשמירת המשפחה',
       error: error
     });
+  }
+};
+
+export const getNewFamiliesThisMonth = async (req: Request, res: Response) => {
+  try {
+    const firstDayOfMonth = new Date(new Date().getFullYear(), new Date().getMonth(), 1).toISOString();
+    const now = new Date().toISOString();
+
+    const { data, error } = await supabase
+      .from('families')
+      .select('*')
+      .gte('created_at', firstDayOfMonth)
+      .lte('created_at', now);
+
+    if (error) {
+      console.error('❌ Supabase fetch error:', error);
+      return res.status(500).json({ error: 'שגיאה בשליפת משפחות חדשות' });
+    }
+
+    return res.json(data);
+  } catch (err) {
+    console.error('❌ Unexpected error in getNewFamiliesThisMonth:', err);
+    return res.status(500).json({ error: 'שגיאה בלתי צפויה' });
+  }
+};  
+export const getFamiliesMetThisMonth = async (req: Request, res: Response) => {
+  try {
+    const firstDayOfMonth = new Date(new Date().getFullYear(), new Date().getMonth(), 1).toISOString();
+    const now = new Date().toISOString();
+
+    const { data: meetings, error: meetingsError } = await supabase
+      .from('meetings')
+      .select('family_id')
+      .eq('meeting_number', 1)
+      .gte('date', firstDayOfMonth)
+      .lte('date', now);
+
+    if (meetingsError) {
+      console.error('❌ Supabase fetch error:', meetingsError);
+      return res.status(500).json({ error: 'שגיאה בשליפת פגישות' });
+    }
+
+    const uniqueFamilyIds = [...new Set(meetings.map(m => m.family_id))];
+
+    if (uniqueFamilyIds.length === 0) {
+      return res.json([]);
+    }
+
+    const { data: families, error: familiesError } = await supabase
+      .from('families')
+      .select('id, family, name_a, name_b, residence_location, phone, email')
+      .in('id', uniqueFamilyIds);
+
+    if (familiesError) {
+      console.error('❌ Supabase families error:', familiesError);
+      return res.status(500).json({ error: 'שגיאה בשליפת משפחות' });
+    }
+
+    return res.json(families);
+  } catch (err) {
+    console.error('❌ Unexpected error in getFamiliesMetThisMonth:', err);
+    return res.status(500).json({ error: 'שגיאה בלתי צפויה' });
   }
 };
