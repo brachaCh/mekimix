@@ -6,7 +6,7 @@ import {
   MeetingFormValues,
 } from "../schemas/newMeetingSchema";
 import Button from "../../../components/UI/Button";
-import { useAddNewMeetingMutation } from "../../../api/calendarAPI";
+import { useAddNewMeetingMutation } from "../../../api/calendarApi";
 import { useDispatch, useSelector } from "react-redux";
 import { addMeeting } from "../../../store/slices/calendarSlice";
 import { useGetAllFamiliesQuery } from "../../../api/familyAPI";
