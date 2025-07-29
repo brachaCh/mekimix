@@ -4,6 +4,7 @@ import storage from 'redux-persist/lib/storage';
 import { setupListeners } from '@reduxjs/toolkit/query';
 import rootReducer from '../store/rootReducer';
 import { baseApi } from './baseApi';
+import { notificationApi } from '../features/notifications/notificationsAPI';
 
 const persistConfig = {
   key: 'root',
@@ -23,6 +24,8 @@ export const store = configureStore({
       serializableCheck: false,
     })
       .concat(baseApi.middleware)
+      .concat(notificationApi.middleware)
+
 });
 
 setupListeners(store.dispatch);
