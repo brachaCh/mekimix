@@ -6,6 +6,7 @@ import PopupModal from "./PopupModal";
 import TaskTable from "./TaskTable";
 import OpenTasksList from "./OpenTasksList";
 import PdfDownloader from "../utils/generatePdf";
+import SendEmailButton from "../utils/SendEmailButtun";
 
 const financialFieldKeys: (keyof FinancialData)[] = [
   "total_income",
@@ -28,6 +29,7 @@ const MeetingForm: React.FC<MeetingFormProps> = ({
 }) => {
   const [createMeeting, { isLoading: saving, error: saveError }] = useCreateMeetingMutation();
   const [showPopup, setShowPopup] = useState(false);
+  const [meetingID, setMeetingID] = useState<string>("");
   const [formData, setFormData] = useState({
     newDate: '',
     newMeetingNumber: 0,
@@ -124,7 +126,6 @@ const MeetingForm: React.FC<MeetingFormProps> = ({
 
   const handleSaveMeeting = async () => {
     setSaveSuccess(false);
-
     try {
       if (!formData.newDate || !formData.newFamilyId || !formData.newMentorId) {
         throw new Error('נא למלא את כל השדות הנדרשים: תאריך, מזהה משפחה ומזהה מנטור');
@@ -144,13 +145,15 @@ const MeetingForm: React.FC<MeetingFormProps> = ({
         id: undefined,
       };
 
-      await createMeeting({
+      const result = await createMeeting({
         meetingData,
         financialData: financialDataToSend,
       }).unwrap();
 
-      console.log('✅ Meeting saved successfully');
-      setSaveSuccess(true);
+    
+        result && setSaveSuccess(true);
+        setMeetingID(result.id);
+       console.log("✅ פגישה נשמרה בהצלחה:", result);
 
       setTimeout(() => {
         setFormData({
@@ -340,16 +343,17 @@ const MeetingForm: React.FC<MeetingFormProps> = ({
           </section>
         )}
 
-        {saveError && (
+        {/* {saveError && (
           <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded">
             ❌ {saveError.toString()}
           </div>
-        )}
-
+        )} */}
+       <SendEmailButton meetingID={meetingID} />
         {saveSuccess && (
           <div className="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded">
             ✅ הפגישה נשמרה בהצלחה!
-            <PdfDownloader/>
+            <PdfDownloader />
+
           </div>
         )}
 

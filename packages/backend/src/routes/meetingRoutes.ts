@@ -11,12 +11,13 @@ import {
   createNewMeeting,
   getLatestMeetingController,
   createMeetingController,
+  sendEmailMeetingController,
   
 } from "../controllers/meetingController";
 import { createMeeting } from "../controllers/calendarController";
 import router from './dashboardRoutes';
 
-
+router.post('/sendEmailMeeting/:id', sendEmailMeetingController);
 router.get("/", getPreviousMeetings);
 router.get("/all", getAllMeetingsController);
 router.get("/:id", getMeetingByIdController);
@@ -30,5 +31,4 @@ router.post("/createNewMeeting", createNewMeeting);
 router.patch("/:id", updateMeetingController);
 router.get("/:id", getMeetingByIdHandler);
 router.delete("/:id", deleteMeetingController);
-router.post('/sendEmailMeeting/:id', sendEmailMeetingController);
 export default router;
