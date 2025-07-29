@@ -171,11 +171,10 @@ const MeetingForm: React.FC<MeetingFormProps> = ({
         financialData: financialDataToSend,
       }).unwrap();
 
-    
-        result && setSaveSuccess(true);
-        setMeetingID(result.id);
-       console.log("✅ פגישה נשמרה בהצלחה:", result);
 
+      await setSaveSuccess(true);
+      await setMeetingID((result as any).data?.id);
+     
       setTimeout(() => {
         setFormData({
           newDate: '',
@@ -199,7 +198,8 @@ const MeetingForm: React.FC<MeetingFormProps> = ({
           long_term_savings: 0,
         });
         setSaveSuccess(false);
-      }, 2000);
+        setMeetingID('');
+      }, 20000);
     } catch (error) {
       console.error('❌ Error saving meeting:', error);
     }
@@ -372,16 +372,12 @@ const MeetingForm: React.FC<MeetingFormProps> = ({
           </section>
         )}
 
-        {/* {saveError && (
-          <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded">
-            ❌ {saveError.toString()}
-          </div>
-        )} */}
-       <SendEmailButton meetingID={meetingID} />
+
         {saveSuccess && (
           <div className="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded">
             ✅ הפגישה נשמרה בהצלחה!
-            <PdfDownloader/>
+            <PdfDownloader />
+            <SendEmailButton meetingID={meetingID} />
           </div>
         )}
 

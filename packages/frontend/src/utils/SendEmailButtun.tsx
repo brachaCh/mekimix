@@ -1,14 +1,11 @@
 import React from 'react';
-import { useSelector } from 'react-redux';
 import { useSendEmailMutation } from '../api/sendEmailAPI';
-import { selectCurrentMeeting } from '../store/slices/meetingsSlice';
 interface SendEmailButtonProps {
   meetingID: string;
 }
 
 const SendEmailButton: React.FC<SendEmailButtonProps> = ({ meetingID }) => {
-  // const currentMeeting = useSelector(selectCurrentMeeting);
-  // const meetingId = currentMeeting?.id;
+ 
   const [sendEmail, { isLoading, error, data, isSuccess }] = useSendEmailMutation();
 
   const handleClick = async () => {
