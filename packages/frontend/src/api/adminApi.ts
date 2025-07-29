@@ -1,8 +1,7 @@
 import { baseApi } from '../app/baseApi';
 import { Mentor } from '../../../shared/src/types/Mentor';
-import { BaseFamily } from '../../../shared/src/types/Family'
-
-
+import { BaseFamily } from '../../../shared/src/types/Family';
+import { NewUser, User } from '@mekimix/shared/src/types/User';
 export const adminApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
     getMentors: builder.query<Mentor[], void>({
@@ -21,7 +20,15 @@ export const adminApi = baseApi.injectEndpoints({
       }),
       invalidatesTags: ['Mentor'],
     }),
+    addMentor: builder.mutation<User, NewUser>({
+      query: (newUser) => ({
+        url: "/admin/addMentor",
+        method: "POST",
+        body: newUser,
+      }),
+      invalidatesTags: ['Mentor'],
+    }),
   }),
 });
 
-export const { useGetMentorsQuery, useGetFamiliesQuery,useUpdateMentorStatusMutation } = adminApi;
+export const {useGetMentorsQuery, useGetFamiliesQuery,useUpdateMentorStatusMutation,useAddMentorMutation,} = adminApi;
