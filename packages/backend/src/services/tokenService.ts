@@ -45,7 +45,7 @@ export const setAuthCookies = (res: Response, accessToken: string, refreshToken:
   res.cookie('refreshToken', refreshToken, {
     httpOnly: true,
     secure: process.env.NODE_ENV === 'production',
-    sameSite: 'strict',
+    sameSite: process.env.NODE_ENV === 'production' ? 'lax' : 'strict',
     maxAge: 7 * 24 * 60 * 60 * 1000,
     path: '/',
   });
@@ -53,7 +53,7 @@ export const setAuthCookies = (res: Response, accessToken: string, refreshToken:
   res.cookie('jwt', accessToken, {
     httpOnly: true,
     secure: process.env.NODE_ENV === 'production',
-    sameSite: 'strict',
+    sameSite: process.env.NODE_ENV === 'production' ? 'lax' : 'strict',
     maxAge: 15 * 60 * 1000,
     path: '/',
   });
