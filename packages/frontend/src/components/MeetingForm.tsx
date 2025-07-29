@@ -6,7 +6,6 @@ import PopupModal from "./PopupModal";
 import TaskTable from "./TaskTable";
 import OpenTasksList from "./OpenTasksList";
 import PdfDownloader from "../utils/generatePdf";
-import { de } from "zod/v4/locales";
 
 const financialFieldKeys: (keyof FinancialData)[] = [
   "total_income",
