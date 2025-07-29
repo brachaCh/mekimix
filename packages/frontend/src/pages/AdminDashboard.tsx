@@ -27,25 +27,36 @@ const AdminDashboard = () => {
       </header>
       <div className="flex justify-end gap-4 mb-10">
         <Link to={`/profile/${user?.id}`}>
-          <CardSimple className="w-40 h-16 flex items-center justify-center font-semibold hover:bg-muted transition">
-            אזור אישי
+          <CardSimple className="w-full md:w-64 h-31.5 px-4 flex flex-col items-center justify-center gap-3 rounded-2xl shadow-card bg-white text-green-700 hover:bg-green-50 transition cursor-pointer text-center">
+            <svg
+            xmlns="http://www.w3.org/2000/svg"
+            className="h-8 w-8"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            strokeWidth={2}
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              d="M5.121 17.804A13.937 13.937 0 0112 15c2.5 0 4.847.655 6.879 1.804M15 11a3 3 0 11-6 0 3 3 0 016 0zm6 1a9 9 0 11-18 0 9 9 0 0118 0z"
+            />
+          </svg>
+          <span className="font-semibold text-lg">אזור אישי</span>
           </CardSimple>
         </Link>
-        <div className="w-40 h-16 bg-background border border-border shadow-card rounded-xl flex items-center justify-center font-semibold">
-          הגדרות מערכת
-        </div>
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 mb-10 text-center">
-        <div className="h-32 bg-background border border-border shadow-card rounded-xl flex items-center justify-center font-semibold text-center">
+        <div className="bg-white border border-border shadow-card rounded-xl h-80 flex flex-col items-center justify-center hover:bg-muted transition gap-3 p-4 text-text-main text-base font-semibold cursor-pointer">
           מספר המשפחות שהתווספו<br />מתחילת שנה
         </div>
-        <div className="h-32 bg-background border border-border shadow-card rounded-xl flex items-center justify-center font-semibold text-center">
+        <div className="bg-white border border-border shadow-card rounded-xl h-80 flex flex-col items-center justify-center hover:bg-muted transition gap-3 p-4 text-text-main text-base font-semibold cursor-pointer">
           כמה משפחות היו בלווי מתחילת שנה
         </div>
-        <div className="h-32 bg-background border border-border shadow-card rounded-xl flex items-center justify-center font-semibold text-center">
+        <div className="bg-white border border-border shadow-card rounded-xl h-80 flex flex-col items-center justify-center hover:bg-muted transition gap-3 p-4 text-text-main text-base font-semibold cursor-pointer">
           רשימת משפחות שהתחילו החודש
         </div>
-        <div className="h-32 bg-background border border-border shadow-card rounded-xl flex items-center justify-center font-semibold text-center p-6">
+        <div className="bg-white border border-border shadow-card rounded-xl h-80 flex flex-col items-center justify-center hover:bg-muted transition gap-3 p-4 text-text-main text-base font-semibold cursor-pointer">
           <FamiliesMetThisMonth />
         </div>
       </div>
