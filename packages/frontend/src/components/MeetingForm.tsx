@@ -329,7 +329,6 @@ const MeetingForm: React.FC<MeetingFormProps> = ({
           </div>
         </section>
 
-        {/* הערות נוספות הועברו לכאן */}
         <section>
           <h2 className="text-3xl font-semibold text-text-main mb-6">
             הערות נוספות:
