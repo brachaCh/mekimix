@@ -1,23 +1,25 @@
-import React, { useEffect, useState } from "react";
-import { Family } from "../../../shared/src/types/Family";
-import { CardSimple } from "../components/UI/Card";
+import { useEffect, useState } from "react";
 
-const NewFamiliesThisMonth = () => {
+type Family = {
+  id: string;
+  family: string;
+  name_a: string;
+  name_b: string;
+};
+
+export default function NewFamiliesThisMonth() {
   const [families, setFamilies] = useState<Family[]>([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     const fetchNewFamilies = async () => {
       try {
         const response = await fetch("/api/families/new-this-month");
-        if (!response.ok) {
-          throw new Error("Failed to fetch families");
-        }
+        if (!response.ok) throw new Error("שגיאה בטעינת משפחות");
         const data = await response.json();
         setFamilies(data);
-      } catch (err: any) {
-        setError(err.message || "Unknown error");
+      } catch (err) {
+        console.error("❌ שגיאת רשת:", err);
       } finally {
         setLoading(false);
       }
@@ -26,27 +28,27 @@ const NewFamiliesThisMonth = () => {
     fetchNewFamilies();
   }, []);
 
-  if (loading) return <p className="text-center">טוען נתונים...</p>;
-  if (error) return <p className="text-center text-red-500">שגיאה: {error}</p>;
-
-  if (families.length === 0) {
-    return <p className="text-center text-gray-500">לא נמצאו משפחות חדשות החודש</p>;
-  }
-
   return (
-    <div className="space-y-4">
-      <h2 className="text-xl font-semibold text-primary text-center">משפחות חדשות שנפגשו החודש</h2>
-      <CardSimple className="p-4 rounded-xl shadow-md border border-border bg-white max-h-64 overflow-y-auto">
-        <ul className="list-disc pr-4 space-y-1 text-right">
-          {families.map((family) => (
-            <li key={family.id}>
-              {family.name_a} &nbsp;|&nbsp; {family.name_b}
-            </li>
-          ))}
-        </ul>
-      </CardSimple>
+    <div className="flex flex-col h-full w-full text-sm text-right leading-tight">
+      {/* כותרת */}
+      <div className="text-green-800 font-bold text-center mb-1 whitespace-nowrap">
+        משפחות חדשות שניפגשו החודש
+      </div>
+
+      {/* אזור התוכן עם גלילה */}
+      <div className="flex-1 overflow-y-auto pr-1 space-y-1">
+        {loading ? (
+          <div className="text-gray-600 text-center">טוען...</div>
+        ) : families.length === 0 ? (
+          <div className="text-gray-600 text-center">אין משפחות חדשות</div>
+        ) : (
+          families.map((f) => (
+            <div key={f.id} className="truncate">
+              <strong>{f.family}</strong>: {f.name_a} & {f.name_b}
+            </div>
+          ))
+        )}
+      </div>
     </div>
   );
-};
-
-export default NewFamiliesThisMonth;
+}
