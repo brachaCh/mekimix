@@ -3,7 +3,7 @@ import { format, getDate } from "date-fns";
 import { he } from "date-fns/locale";
 import { ChevronLeft, ChevronRight, CalendarClock } from "lucide-react";
 import { useCalendar } from "../hook/useCalendar";
-import { useGetMeetingsByMonthQuery } from "../calendarAPI";
+import { useGetMeetingsByMonthQuery } from "../../../api/calendarAPI";
 import DailyMeetingsSidebar from "./DailyMeetingsSidebar";
 import { useSelector } from "react-redux";
 import { selectCurrentUser } from "../../../store/slices/authSlice";

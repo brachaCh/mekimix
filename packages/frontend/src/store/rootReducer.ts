@@ -4,7 +4,7 @@ import dashboardSliceReducer from './slices/dashboardSlice';
 import calendarFiltersReducer from './slices/calendarFiltersSlice';
 import calendarReducer from './slices/calendarSlice';
 import { baseApi } from '../app/baseApi';
-import { calendarApi } from '../features/calendar/calendarAPI';
+import { calendarApi } from '../api/calendarAPI';
 import { notificationApi } from '../features/notifications/notificationsAPI';
 import notificationsReducer from './slices/notificationsSlice';
 import mentorsFiltersReducer from './slices/mentorsFiltersSlice'

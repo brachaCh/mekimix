@@ -3,7 +3,7 @@
 import { format, isAfter, parseISO, startOfDay } from "date-fns";
 import { he } from "date-fns/locale";
 import { CalendarClock, MapPin, User } from "lucide-react";
-import { useGetMeetingsByMonthQuery } from "../calendarAPI";
+import { useGetMeetingsByMonthQuery } from "../../../api/calendarAPI";
 
 interface Props {
   mentorId: string;
