@@ -1,7 +1,7 @@
 import FormInput from "./FormInput";
 import Button from "./UI/Button";
 import { CardSimple } from "./UI/Card";
-import { Paragraph } from "./UI/Typography";
+import { Heading2, Paragraph } from "./UI/Typography";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { updateFamilyInput, updateFamilySchema } from "../features/families/familySchema";
 import { useForm } from "react-hook-form";
@@ -15,7 +15,6 @@ interface Props {
 }
 
 const UpdateFamilyForm = ({ onSubmit, isLoading, message, error, defaultValues }: Props) => {
-
   const {
     register,
     handleSubmit,
@@ -111,6 +110,6 @@ const UpdateFamilyForm = ({ onSubmit, isLoading, message, error, defaultValues }
       </form>
     </CardSimple>
   );
-};
+}
 
 export default UpdateFamilyForm;
