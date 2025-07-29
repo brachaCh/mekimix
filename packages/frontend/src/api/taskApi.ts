@@ -33,7 +33,7 @@ export const tasksApi = baseApi.injectEndpoints({
       query: ({ familyId }) => `tasks/getOpenTasksByFamily?family_id=${familyId}`,
       transformResponse: (response: Task[]): TransformedTask[] =>
         response
-      .filter((item) => item.status === 'הושלם') 
+      .filter((item) => item.status !== 'הושלם') 
       .map((item) => ({
           id: item.id,
           name: item.description,
