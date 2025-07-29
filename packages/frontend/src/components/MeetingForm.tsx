@@ -29,7 +29,7 @@ function toNumber(value: string) {
 
 const MeetingForm: React.FC<MeetingFormProps> = ({ userId, autoFamilyId }) => {
   console.log("🧠 MeetingForm loaded with userId:", userId, "autoFamilyId:", autoFamilyId);
-  const [createMeeting, { isLoading: saving, error: saveError }] = useCreateMeetingMutation();
+  const [createMeeting, { isLoading: saving }] = useCreateMeetingMutation();
   const [showPopup, setShowPopup] = useState(false);
   const [formData, setFormData] = useState({
     newDate: "",
@@ -40,7 +40,7 @@ const MeetingForm: React.FC<MeetingFormProps> = ({ userId, autoFamilyId }) => {
     newMentorId: "",
   });
 
-  const { data: family, isLoading: familyLoading } = useGetFamilyByIdQuery(userId || "", { skip: !userId });
+  const { data: family } = useGetFamilyByIdQuery(userId || "", { skip: !userId });
 
   useEffect(() => {
     console.log("📦 useEffect - setting formData:", {
@@ -190,6 +190,7 @@ const MeetingForm: React.FC<MeetingFormProps> = ({ userId, autoFamilyId }) => {
   const difference_after_repayment_num = income_expense_difference_num - toNumber(financialData.one_time_debt_repayment) - toNumber(financialData.monthly_debt_repayment);
 
   return (
+    
     <div className="min-h-screen bg-background py-8 px-4">
       <div className="max-w-5xl mx-auto bg-secondary rounded-2xl shadow-card p-8 space-y-12">
         <section>
@@ -235,15 +236,16 @@ const MeetingForm: React.FC<MeetingFormProps> = ({ userId, autoFamilyId }) => {
             </div>
           </div>
         </section>
-
+        
         {formData.newFamilyId && <OpenTasksList familyId={formData.newFamilyId} />}
-
+        
         {saveSuccess && (
           <div className="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded">
             ✅ הפגישה נשמרה בהצלחה!
             <PdfDownloader />
           </div>
         )}
+
 
         <div className="flex justify-center">
 
