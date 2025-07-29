@@ -1,4 +1,5 @@
 import { Routes, Route, Navigate } from 'react-router-dom';
+import { MeetingFormWrapper } from '../components/MeetingFormWrapper';
 import IncomeVsExpenses from '../charts/IncomeVsExpenses';
 import MeetingsPage from '../pages/MeetingsPage';
 import UserProfile from '../pages/UserProfile';
@@ -7,7 +8,6 @@ import FamilyProfile from '../pages/FamilyProfile';
 import MentorDashboard from '../pages/MentorDashboard';
 import AdminDashboard from '../pages/AdminDashboard';
 import MeetingHistoryPage from '../pages/MeetingHistoryPage';
-import MeetingForm from '../components/MeetingForm';
 import Login from '../pages/Login';
 import NewMeetingButton from '../components/NewMeetingButton';
 import NotificationList from '../components/NotificationList';
@@ -33,18 +33,17 @@ const Router = () => {
       <Route path="/admin-dashboard" element={<AdminDashboard />} />
       <Route path="/mentor-dashboard" element={<MentorDashboard />} />
       <Route path="/calendar" element={<Dashboard />} />
-      <Route path="*" element={<Navigate to="/login" />} />
       <Route path="/income-vs-expenses" element={<IncomeVsExpenses />} />
       <Route path="/meetings" element={<MeetingsPage />} />
-      <Route
-        path="/meeting-history/:familyId"
-        element={<MeetingHistoryPage />}
-      />
-      <Route path="/meeting-form/:familyId" element={<MeetingForm />} />
+      <Route path="/meeting-history/:familyId" element={<MeetingHistoryPage />} />
+      <Route path="/meeting-form/:familyId" element={<MeetingFormWrapper />} />
       <Route path="/new-meeting" element={<NewMeetingButton />} />
       <Route path="/notification" element={<NotificationList />} />
       <Route path="/forgot-password" element={<ForgotPasswordForm />} />
       <Route path="/reset-password" element={<ResetPasswordForm />} />
+      <Route path="/add-family" element={<AddFamilySection />} />
+      <Route path="/task-history" element={<CompletedTasksTable />} />
+      <Route path="*" element={<Navigate to="/login" />} />
       <Route path='/add-family' element={<AddFamilySection/>} />
       <Route path="/search" element={<MentorSearch />} />
       <Route path="/task-history" element={<CompletedTasksTable />} />
