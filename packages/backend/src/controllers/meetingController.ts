@@ -1,5 +1,5 @@
 import { Request, Response } from "express";
-import { getMeetingsForFamily,getAllMeetings,updateMeetingAndFinancialData,getMeetingById,getMeetingWithFinancialData,createMeeting,deleteMeetingById, getMeetingsForTomorrow} from "../services/meetingService";
+import { getMeetingsForFamily,getAllMeetings,updateMeetingAndFinancialData,getMeetingById,getMeetingWithFinancialData,createMeeting,deleteMeetingById, getMeetingsForTomorrow,sendEmailMeeting} from "../services/meetingService";
 import { Meeting } from "@mekimix/shared/src/types/Meeting";
 export const createNewMeeting = async (req: Request, res: Response) => {
   try {
@@ -275,3 +275,15 @@ export const getMeetingsForTomorrowController = async (): Promise<Meeting[]> => 
   }
 };
 
+
+
+export const sendEmailMeetingController = async (req: Request, res: Response) => {
+  const meetingId = req.params.id;
+  try {
+    await sendEmailMeeting(meetingId);
+    res.status(200).json({ success: true, message: "Email sent successfully" });
+  } catch (error) {
+    console.error("Error sending email:", error);
+    res.status(500).json({ success: false, error});
+  }
+};
