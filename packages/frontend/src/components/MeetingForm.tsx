@@ -34,7 +34,27 @@ const MeetingForm: React.FC<MeetingFormProps> = ({ userId, autoFamilyId }) => {
   const [createMeeting, { isLoading: saving }] = useCreateMeetingMutation();
   const [showPopup, setShowPopup] = useState(false);
   const [meetingID, setMeetingID] = useState<string>("");
-  const [currentMeeting, setCurrentMeeting] = useState({});
+  const [currentMeeting, setCurrentMeeting] = useState<any>({
+    id: '',
+    family_id: '',
+    mentor_id: '',
+    location: '',
+    attendees: [],
+    meeting_number: 1,
+    financialData: {
+      id: '',
+      total_income: 0,
+      total_expenses: 0,
+      current_debt_amount: 0,
+      income_expense_difference: 0,
+      one_time_debt_repayment: 0,
+      monthly_debt_repayment: 0,
+      difference_after_repayment: 0,
+      short_term_savings: 0,
+      long_term_savings: 0,
+    },
+  });
+  
   const [formData, setFormData] = useState({
     newDate: "",
     newMeetingNumber: 0,
@@ -157,15 +177,16 @@ const MeetingForm: React.FC<MeetingFormProps> = ({ userId, autoFamilyId }) => {
       };
 
 
-       const result = await createMeeting({
+      const result = await createMeeting({
         meetingData,
         financialData: financialDataToSend,
       }).unwrap();
       console.log(result);
-      
+
       await setSaveSuccess(true);
       await setMeetingID((result as any).data?.id);
       await setCurrentMeeting((result as any).data);
+
       setTimeout(() => {
         setFormData({
           newDate: "",
@@ -187,7 +208,7 @@ const MeetingForm: React.FC<MeetingFormProps> = ({ userId, autoFamilyId }) => {
         });
         setSaveSuccess(false);
         setMeetingID('');
-      }, 20000);
+      }, 2000000000);
     } catch (error) {
       console.error("❌ Error saving meeting:", error);
     }
@@ -202,7 +223,7 @@ const MeetingForm: React.FC<MeetingFormProps> = ({ userId, autoFamilyId }) => {
   const difference_after_repayment_num = income_expense_difference_num - toNumber(financialData.one_time_debt_repayment) - toNumber(financialData.monthly_debt_repayment);
 
   return (
-    
+
     <div className="min-h-screen bg-background py-8 px-4">
       <div className="max-w-5xl mx-auto bg-secondary rounded-2xl shadow-card p-8 space-y-12">
         <section>
@@ -248,14 +269,14 @@ const MeetingForm: React.FC<MeetingFormProps> = ({ userId, autoFamilyId }) => {
             </div>
           </div>
         </section>
-        
+
         {formData.newFamilyId && <OpenTasksList familyId={formData.newFamilyId} />}
-        
+
         {saveSuccess && (
           <div className="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded">
             ✅ הפגישה נשמרה בהצלחה!
             <PdfDownloader />
-            <NextMeetingForm currentMeeting={currentMeeting}/>
+            <NextMeetingForm currentMeeting={currentMeeting} />
             <SendEmailButton meetingID={meetingID} />
           </div>
         )}
