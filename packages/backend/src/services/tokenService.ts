@@ -42,6 +42,11 @@ export const createResetPasswordToken = (userId: string) => {
 };
 
 export const setAuthCookies = (res: Response, accessToken: string, refreshToken: string) => {
+  console.log("************env check*************:", process.env.NODE_ENV);
+  console.log("process.env.NODE_ENV:", process.env.NODE_ENV);
+  console.log("Access Token:", accessToken);
+  console.log("process.env.NODE_ENV === 'production'", process.env.NODE_ENV === 'production');
+
   res.cookie('refreshToken', refreshToken, {
     httpOnly: true,
     secure: process.env.NODE_ENV === 'production',
