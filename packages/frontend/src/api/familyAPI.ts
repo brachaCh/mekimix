@@ -42,8 +42,10 @@ export const familyAPI = baseApi.injectEndpoints({
         method: 'POST',
         body: familyData,
       })
+    }),getFamiliesAddedThisYear: builder.query<{ count: number }, void>({
+      query: () => '/families/added-this-year',
     }),
   }),
 });
 
-export const { useGetFamilyByIdQuery,  useUpdateFamilyMutation, useUpdateFamilyStatusMutation ,useGetAllFamiliesQuery, useRemoveFamilyMutation, useAddFamilyMutation } = familyAPI;
+export const { useGetFamilyByIdQuery,  useUpdateFamilyMutation, useUpdateFamilyStatusMutation ,useGetAllFamiliesQuery, useRemoveFamilyMutation, useAddFamilyMutation,useGetFamiliesAddedThisYearQuery } = familyAPI;
