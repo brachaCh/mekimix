@@ -176,12 +176,10 @@ const MeetingForm: React.FC<MeetingFormProps> = ({ userId, autoFamilyId }) => {
         difference_after_repayment,
       };
 
-
       const result = await createMeeting({
         meetingData,
         financialData: financialDataToSend,
       }).unwrap();
-      console.log(result);
 
       await setSaveSuccess(true);
       await setMeetingID((result as any).data?.id);
@@ -274,10 +272,10 @@ const MeetingForm: React.FC<MeetingFormProps> = ({ userId, autoFamilyId }) => {
 
         {saveSuccess && (
           <div className="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded">
-            ✅ הפגישה נשמרה בהצלחה!
+           <label> ✅ הפגישה נשמרה בהצלחה! </label> 
             <PdfDownloader />
-            <NextMeetingForm currentMeeting={currentMeeting} />
             <SendEmailButton meetingID={meetingID} />
+            <NextMeetingForm currentMeeting={currentMeeting} />
           </div>
         )}
 
