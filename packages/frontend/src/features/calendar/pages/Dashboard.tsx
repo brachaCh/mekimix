@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import Calendar from "../components/Calendar";
-import CalendarFilters from "../../../components/CalendarFilters";
 import NewMeetingForm from "../components/NewMeetingForm";
 import UpcomingMeetingsList from "../components/UpcomingMeetingsList";
 import { selectCurrentUser } from "../../../store/slices/authSlice";
