@@ -42,18 +42,6 @@ const NextMeetingForm: React.FC<NextMeetingFormProps> = ({ currentMeeting }) => 
     difference_after_repayment: data.differenceAfterRepayment,
   });
   console.log("convertFinancialDataToSnakeCase:", convertFinancialDataToSnakeCase);
-  // const financialData = {
-  //   id: undefined as any,
-  //   total_income: currentMeeting.financialData?.totalIncome,
-  //   total_expenses: currentMeeting.financialData.total_expenses,
-  //   current_debt_amount: currentMeeting.financialData.current_debt_amount,
-  //   one_time_debt_repayment: currentMeeting.financialData.one_time_debt_repayment,
-  //   monthly_debt_repayment: currentMeeting.financialData.monthly_debt_repayment,
-  //   short_term_savings: currentMeeting.financialData.short_term_savings,
-  //   long_term_savings: currentMeeting.financialData.long_term_savings,
-  //   income_expense_difference: currentMeeting.financialData.income_expense_difference,
-  //   difference_after_repayment: currentMeeting.financialData.difference_after_repayment,
-  // }
 
   const handleSubmit = useCallback(
     async (e: React.FormEvent) => {
@@ -76,40 +64,9 @@ const NextMeetingForm: React.FC<NextMeetingFormProps> = ({ currentMeeting }) => 
           meeting_number: currentMeeting.meeting_number + 1,
         };
 
-        // let cleanFinancialData: FinancialData | undefined = undefined;
         const cleanFinancialData = currentMeeting.financialData
           ? convertFinancialDataToSnakeCase(currentMeeting.financialData)
           : undefined;
-
-
-        // if (currentMeeting.financialData) {
-        //   const {
-        //     total_income = 0,
-        //     total_expenses = 0,
-        //     current_debt_amount = 0,
-        //     one_time_debt_repayment = 0,
-        //     monthly_debt_repayment = 0,
-        //     short_term_savings = 0,
-        //     long_term_savings = 0,
-        //   } = currentMeeting.financialData;
-
-        // const income_expense_difference = total_income - total_expenses;
-        // const difference_after_repayment =
-        //   income_expense_difference - one_time_debt_repayment - monthly_debt_repayment;
-        // if (currentMeeting.financialData) {
-
-        // cleanFinancialData = {
-        //   id: undefined as any,
-        //   total_income: currentMeeting.financialData.total_income,
-        //   total_expenses: currentMeeting.financialData.total_expenses,
-        //   current_debt_amount: currentMeeting.financialData.current_debt_amount,
-        //   one_time_debt_repayment: currentMeeting.financialData.one_time_debt_repayment,
-        //   monthly_debt_repayment: currentMeeting.financialData.monthly_debt_repayment,
-        //   short_term_savings: currentMeeting.financialData.short_term_savings,
-        //   long_term_savings: currentMeeting.financialData.long_term_savings,
-        //   income_expense_difference: currentMeeting.financialData.income_expense_difference,
-        //   difference_after_repayment: currentMeeting.financialData.difference_after_repayment,
-        // };
 
         console.log(" לפני השליחה ל-DB : ", cleanFinancialData);
         const createMeetingToSend = {
@@ -125,7 +82,6 @@ const NextMeetingForm: React.FC<NextMeetingFormProps> = ({ currentMeeting }) => 
             next_meeting_date: date,
           },
         });
-        // }
         setSuccessMessage(true);
         setDate("");
         setLocation("");
