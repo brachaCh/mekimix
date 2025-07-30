@@ -133,9 +133,7 @@ const MeetingForm: React.FC<MeetingFormProps> = ({ userId, autoFamilyId }) => {
     }
 
     try {
-      if (!formData.newDate) {
-        throw new Error("נא להזין תאריך פגישה.");
-      }
+      if (!formData.newDate) throw new Error("נא להזין תאריך פגישה.");
 
       const meetingData = {
         date: formData.newDate,
@@ -175,32 +173,10 @@ const MeetingForm: React.FC<MeetingFormProps> = ({ userId, autoFamilyId }) => {
         financialData: financialDataToSend,
       }).unwrap();
 
-      await setSaveSuccess(true);
-      await setMeetingID((result as any).data?.id);
-      await setCurrentMeeting((result as any).data);
-      setTimeout(() => {
-        setFormData({
-          newDate: "",
-          newMeetingNumber: 0,
-          newLocation: "",
-          newAttendees: [],
-          newFamilyId: autoFamilyId || family?.id || '',
-          newMentorId: '',
-          details: '',
-        });
-        setAttendeesInput("");
-        setFinancialData({
-          total_income: "0",
-          total_expenses: "0",
-          current_debt_amount: "0",
-          one_time_debt_repayment: "0",
-          monthly_debt_repayment: "0",
-          short_term_savings: "0",
-          long_term_savings: "0",
-        });
-        setSaveSuccess(false);
-        setMeetingID('');
-      }, 2000000000);
+     await setSaveSuccess(true);
+     await setMeetingID((result as any).data?.id);
+    await setCurrentMeeting((result as any).data);
+
     } catch (error) {
       console.error("❌ Error saving meeting:", error);
     }
@@ -218,19 +194,23 @@ const MeetingForm: React.FC<MeetingFormProps> = ({ userId, autoFamilyId }) => {
 
     <div className="min-h-screen bg-background py-8 px-4">
       <div className="max-w-5xl mx-auto bg-secondary rounded-2xl shadow-card p-8 space-y-12">
+        {/* Basic Info */}
         <section>
           <h2 className="text-3xl font-semibold text-text-main mb-6">נתונים על הפגישה:</h2>
           <div className="grid md:grid-cols-2 gap-6">
-            <input type="date" value={formData.newDate} onChange={(e) => handleBasicChange("newDate", e.target.value)} className="input" placeholder="תאריך פגישה" required />
+            <input type="date" value={formData.newDate} onChange={(e) => handleBasicChange("newDate", e.target.value)} className="input" required />
+            <input type="number" value={formData.newMeetingNumber === 0 ? "" : formData.newMeetingNumber.toString()} onChange={(e) => handleBasicChange("newMeetingNumber", Number(e.target.value))} className="input" min={1} />
+<input type="date" value={formData.newDate} onChange={(e) => handleBasicChange("newDate", e.target.value)} className="input" placeholder="תאריך פגישה" required />
             <input type="text" value={formData.newLocation} onChange={(e) => handleBasicChange("newLocation", e.target.value)} className="input" placeholder="מיקום פגישה" />
             <input type="text" value={attendeesInput} onChange={(e) => { const raw = e.target.value; setAttendeesInput(raw); if (raw.includes(",")) tryUpdateAttendees(raw); }} onBlur={() => tryUpdateAttendees(attendeesInput)} className="input" placeholder="משתתפים (מופרדים בפסיקים)" />
           </div>
         </section>
 
+        {/* Financial Info */}
         <section>
           <h2 className="text-3xl font-semibold text-text-main mb-6">נתונים פיננסיים:</h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {financialFieldKeys.map((field: keyof FinancialData) => (
+            {financialFieldKeys.map((field) => (
               <div key={field}>
                 <label className="block text-sm font-medium text-gray-700 mb-1">{translateField(field)}</label>
                 <input type="number" name={field} value={financialData[field] ?? "0"} onChange={handleFinancialChange} onFocus={handleFinancialFocus} onBlur={handleFinancialBlur} min={0} className="input" />
@@ -285,17 +265,47 @@ const MeetingForm: React.FC<MeetingFormProps> = ({ userId, autoFamilyId }) => {
         )}
 
         <div className="flex justify-center">
-          <button
-            onClick={handleSaveMeeting}
-            disabled={!isFormValid || saving}
-            className={`px-8 py-3 rounded-lg font-semibold text-lg transition-all ${
-              isFormValid && !saving
-                ? "bg-primary text-white hover:bg-primary-dark shadow-lg hover:shadow-xl"
-                : "bg-gray-300 text-gray-500 cursor-not-allowed"
-            }`}
-          >
-            {saving ? "💾 שומר..." : "💾 שמור פגישה"}
-          </button>
+          {saveSuccess ? (
+            <button
+              onClick={() => {
+                setFormData({
+                  newDate: "",
+                  newMeetingNumber: 0,
+                  newLocation: "",
+                  newAttendees: [],
+                  newFamilyId: autoFamilyId || family?.id || "",
+                  newMentorId: userId || "",
+                  details: "",
+                });
+                setAttendeesInput("");
+                setFinancialData({
+                  total_income: "0",
+                  total_expenses: "0",
+                  current_debt_amount: "0",
+                  one_time_debt_repayment: "0",
+                  monthly_debt_repayment: "0",
+                  short_term_savings: "0",
+                  long_term_savings: "0",
+                });
+                setSaveSuccess(false);
+                setMeetingID('');
+              }}
+              className="px-8 py-3 rounded-lg font-semibold text-lg bg-green-600 text-white hover:bg-green-700 shadow-lg hover:shadow-xl transition-all"
+            >
+              🆕 צור פגישה חדשה
+            </button>
+          ) : (
+            <button
+              onClick={handleSaveMeeting}
+              disabled={!isFormValid || saving}
+              className={`px-8 py-3 rounded-lg font-semibold text-lg transition-all ${isFormValid && !saving
+                  ? "bg-primary text-white hover:bg-primary-dark shadow-lg hover:shadow-xl"
+                  : "bg-gray-300 text-gray-500 cursor-not-allowed"
+                }`}
+            >
+              {saving ? "💾 שומר..." : "💾 שמור פגישה"}
+            </button>
+          )}
         </div>
 
         {!isFormValid && (
