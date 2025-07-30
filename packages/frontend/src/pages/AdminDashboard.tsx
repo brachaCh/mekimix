@@ -4,7 +4,7 @@ import React, { useState, useEffect } from "react";
 import { useSelector } from "react-redux";
 import Button from "../components/UI/Button";
 import { selectCurrentUser } from "../store/slices/authSlice";
-import { useGetAllFamiliesQuery, useGetFamiliesAddedThisYearQuery } from "../api/familyAPI";
+import { useGetAllFamiliesQuery } from "../api/familyAPI";
 import FamilySearch from "../components/FamilySearch";
 import FamilyTable from "./FamilyTable";
 import { Family } from "../../../shared/src/types/Family";
@@ -12,13 +12,15 @@ import { Link } from "react-router-dom";
 import FamiliesMetThisMonth from "../components/FamiliesMetThisMonth";
 import { CardSimple } from "../components/UI/Card";
 import AddMentorButton from "../components/AddMentorButton";
+import { useGetFamiliesAddedThisYearQuery } from "../api/familyAPI";
 
 const AdminDashboard = () => {
   const user = useSelector(selectCurrentUser);
   const { data: families = [], isLoading } = useGetAllFamiliesQuery();
   const [filteredFamilies, setFilteredFamilies] = useState<Family[]>(families);
   const [showPopup, setShowPopup] = useState(false);
-  const { data: addedThisYearData, isLoading: loadingAddedThisYear } = useGetFamiliesAddedThisYearQuery();
+const { data: addedThisYearData, isLoading: loadingAddedThisYear } =
+  useGetFamiliesAddedThisYearQuery();
     
   useEffect(() => {
     setFilteredFamilies(families);
