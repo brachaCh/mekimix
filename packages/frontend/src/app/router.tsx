@@ -33,7 +33,6 @@ const Router = () => {
       <Route path="/admin-dashboard" element={<AdminDashboard />} />
       <Route path="/mentor-dashboard" element={<MentorDashboard />} />
       <Route path="/calendar" element={<Dashboard />} />
-      <Route path="/income-vs-expenses" element={<IncomeVsExpenses />} />
       <Route path="/meetings" element={<MeetingsPage />} />
       <Route path="/meeting-history/:familyId" element={<MeetingHistoryPage />} />
       <Route path="/meeting-form/:familyId" element={<MeetingFormWrapper />} />
