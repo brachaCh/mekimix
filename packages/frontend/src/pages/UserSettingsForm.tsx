@@ -8,6 +8,8 @@ const schema = z.object({
   name: z.string().min(5, 'השם חייב להיות לפחות 5 תווים'),
   email: z.string().email('כתובת אימייל לא תקינה'),
   phone: z.string().min(10, 'מספר טלפון חייב לכלול לפחות 10 ספרות'),
+  address: z.string().optional(),
+  notifications: z.boolean(),
 });
 
 type FormData = z.infer<typeof schema>;

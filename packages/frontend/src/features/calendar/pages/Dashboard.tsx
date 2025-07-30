@@ -15,9 +15,6 @@ const Dashboard: React.FC = () => {
   const mentorId = currentUser?.id || "";
   return (
     <div className="  w-[1200px] mx-auto">
-      <div className="mt-[10px] mb-6 flex justify-center">
-        <CalendarFilters />
-      </div>
       <div className="w-full max-w-[1440px] mx-auto flex gap-6 px-6 mt-6">
         <div className="w-[400px] shrink-0">
           <UpcomingMeetingsList mentorId={mentorId} />

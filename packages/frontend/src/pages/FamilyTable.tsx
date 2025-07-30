@@ -30,7 +30,7 @@ const FamilyTable: React.FC<FamilyTableProps> = ({ families }) => {
     }
   };
   const openFamilyCard = (id: string) => {
-    navigate(`/FamilyCard/${id}`);
+    navigate(`/family-dashboard/${id}`);
   };
 
 const openMeetingForm = (familyId: string) => {

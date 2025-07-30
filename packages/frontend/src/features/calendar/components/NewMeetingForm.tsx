@@ -127,7 +127,7 @@ const NewMeetingForm: React.FC<NewMeetingFormProps> = ({ onClose }) => {
         )}
 
         <input
-          type="date"
+          type="datetime-local"
           {...register("date")}
           className="w-full border p-2 rounded"
         />

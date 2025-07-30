@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { format, getDate } from "date-fns";
 import { he } from "date-fns/locale";
 import { ChevronLeft, ChevronRight, CalendarClock } from "lucide-react";
@@ -20,7 +20,7 @@ const Calendar = () => {
   const [selectedMeetings, setSelectedMeetings] = useState<any[]>([]);
 
   const monthStr = format(currentDate, "yyyy-MM");
-  const { data: monthMeetings = [] } = useGetMeetingsByMonthQuery({
+  const { data: monthMeetings = [] ,refetch} = useGetMeetingsByMonthQuery({
     mentorId,
     month: monthStr,
   });
@@ -37,6 +37,15 @@ const Calendar = () => {
     setSelectedDate(null);
     setSelectedMeetings([]);
   };
+
+  useEffect(() => {
+    if (selectedDate) {
+      const meetingsForDay = monthMeetings.filter((meeting) =>
+        meeting.date.startsWith(format(selectedDate, "yyyy-MM-dd"))
+      );
+      setSelectedMeetings(meetingsForDay);
+    }
+  }, [monthMeetings, selectedDate]);
 
   return (
     <div className="w-full max-w-[850px] flex flex-col mx-auto gap-6">
@@ -145,18 +154,12 @@ const Calendar = () => {
         </div>
       </div>
 
-      {/* <div className="w-96">
-          <UpcomingMeetingsList mentorId={mentorId} />
-        </div> */}
-
       {selectedDate && (
         <DailyMeetingsSidebar
           date={selectedDate}
           meetings={selectedMeetings}
           onClose={closeSidebar}
-          refreshMeetings={function (): Promise<void> {
-            throw new Error("Function not implemented.");
-          }}
+          refreshMeetings={refetch} 
         />
       )}
     </div>
