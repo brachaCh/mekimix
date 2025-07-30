@@ -9,7 +9,7 @@ export const familyAPI = baseApi.injectEndpoints({
       query: (id) => `/families/${id}`,
       providesTags: ['Family'],
     }),
-      updateFamily: builder.mutation<{massage: string},{ id:string; familyData: updateFamilyInput }>({
+    updateFamily: builder.mutation<{ massage: string }, { id: string; familyData: updateFamilyInput }>({
       query: ({ id, familyData }) => ({
         url: `/families/${id}`,
         method: "PATCH",
@@ -17,7 +17,11 @@ export const familyAPI = baseApi.injectEndpoints({
       }),
       invalidatesTags: ["Family"],
     }),
-     updateFamilyStatus: builder.mutation<void, { id: string; status: string }>({
+    getFinancialSummary: builder.query<
+      { summary: { month: string; income: number; expenses: number; debts: number }[] },string>({
+      query: (familyId) => `/families/${familyId}/financial-summary`,
+    }),
+    updateFamilyStatus: builder.mutation<void, { id: string; status: string }>({
       query: ({ id, status }) => ({
         url: `/families/${id}/status`,
         method: "PATCH",
@@ -25,7 +29,7 @@ export const familyAPI = baseApi.injectEndpoints({
       }),
       invalidatesTags: ["Family"],
     }),
-     getAllFamilies: builder.query<any[], void>({
+    getAllFamilies: builder.query<any[], void>({
       query: () => "/families",
       providesTags: ["Family"],
     }),
@@ -36,7 +40,7 @@ export const familyAPI = baseApi.injectEndpoints({
       }),
       invalidatesTags: ["Family"],
     }),
-     addFamily: builder.mutation<{ message: string }, addFamilyInput>({
+    addFamily: builder.mutation<{ message: string }, addFamilyInput>({
       query: (familyData) => ({
         url: 'families',
         method: 'POST',
@@ -46,4 +50,11 @@ export const familyAPI = baseApi.injectEndpoints({
   }),
 });
 
-export const { useGetFamilyByIdQuery,  useUpdateFamilyMutation, useUpdateFamilyStatusMutation ,useGetAllFamiliesQuery, useRemoveFamilyMutation, useAddFamilyMutation } = familyAPI;
+export const { useGetFamilyByIdQuery,
+  useUpdateFamilyMutation,
+  useUpdateFamilyStatusMutation,
+  useGetAllFamiliesQuery,
+  useRemoveFamilyMutation,
+  useAddFamilyMutation,
+  useGetFinancialSummaryQuery
+} = familyAPI;

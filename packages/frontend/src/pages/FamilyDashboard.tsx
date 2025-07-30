@@ -34,14 +34,15 @@ const FamilyDashboard = () => {
           <p className="text-sm">מצב משפחתי</p>
           <NewMeetingButton />
         </CardSimple>
-        <div className="lg:col-span-2">
-          <CardSimple className="p-4 h-full">
-            <IncomeVsExpenses />
-          </CardSimple>
-        </div>
+        <CardSimple className="lg:col-span-2 p-4 w-full max-h-[420px]">
+          {familyId && <IncomeVsExpenses familyId={familyId} />}
+        </CardSimple>
       </div>
+
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <CompletedTasksTable />
+        <CardSimple className="p-4">
+          <CompletedTasksTable />
+        </CardSimple>
         <CardSimple className="p-4">
           <MeetingHistory familyId={familyId!} />
         </CardSimple>
