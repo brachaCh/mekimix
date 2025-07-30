@@ -1,16 +1,17 @@
 import React, { useState } from "react";
-import { Meeting } from '../../../shared/src/types/Meeting';
+import type { Meeting } from '../../../shared/src/types/Meeting';
 
 interface PreviousMeetingsProps {
   meetings: Meeting[];
-  refreshMeetings: () => Promise<void>;
   onUpdateMeeting: (id: string, updatedData: Partial<Meeting>) => Promise<void>;
+    refreshMeetings: () => Promise<void>;
+
 }
 
 const PreviousMeetings: React.FC<PreviousMeetingsProps> = ({
   meetings,
+  onUpdateMeeting,
   refreshMeetings,
-  onUpdateMeeting
 }) => {
   const [editingMeetingId, setEditingMeetingId] = useState<string | null>(null);
   const [formData, setFormData] = useState<Partial<Meeting>>({});
@@ -29,7 +30,6 @@ const PreviousMeetings: React.FC<PreviousMeetingsProps> = ({
     try {
       await onUpdateMeeting(editingMeetingId, formData);
       setEditingMeetingId(null);
-      await refreshMeetings();
     } catch {
       alert("שגיאה בעדכון הפגישה");
     }
@@ -38,12 +38,11 @@ const PreviousMeetings: React.FC<PreviousMeetingsProps> = ({
   const handleChange = (field: keyof Meeting, value: any) => {
     setFormData((prev) => ({
       ...prev,
-      [field]: value
+      [field]: value,
     }));
   };
 
   return (
-
     <table>
       <thead>
         <tr>
@@ -59,11 +58,8 @@ const PreviousMeetings: React.FC<PreviousMeetingsProps> = ({
           const isEditing = editingMeetingId === meeting.id;
 
           return (
-
             <tr key={meeting.id}>
-
               <td>{meeting.meeting_number}</td>
-
               <td>
                 {isEditing ? (
                   <input
@@ -75,7 +71,6 @@ const PreviousMeetings: React.FC<PreviousMeetingsProps> = ({
                   new Date(meeting.date).toLocaleString()
                 )}
               </td>
-
               <td>
                 {isEditing ? (
                   <input
@@ -87,21 +82,22 @@ const PreviousMeetings: React.FC<PreviousMeetingsProps> = ({
                   meeting.location
                 )}
               </td>
-
               <td>
                 {isEditing ? (
                   <input
                     type="text"
                     value={formData.attendees?.join(", ") || ""}
                     onChange={(e) =>
-                      handleChange("attendees", e.target.value.split(",").map(p => p.trim()))
+                      handleChange(
+                        "attendees",
+                        e.target.value.split(",").map((p) => p.trim())
+                      )
                     }
                   />
                 ) : (
                   meeting.attendees.join(", ")
                 )}
               </td>
-
               <td>
                 {isEditing ? (
                   <>
@@ -109,9 +105,7 @@ const PreviousMeetings: React.FC<PreviousMeetingsProps> = ({
                     <button onClick={() => setEditingMeetingId(null)}>ביטול</button>
                   </>
                 ) : (
-                  <>
-                    <button onClick={() => handleEditClick(meeting)}>ערוך</button>
-                  </>
+                  <button onClick={() => handleEditClick(meeting)}>ערוך</button>
                 )}
               </td>
             </tr>

@@ -1,5 +1,5 @@
 import { Request, Response } from "express";
-import { getMeetingsForFamily,getAllMeetings,updateMeetingAndFinancialData,getMeetingById,getMeetingWithFinancialData,createMeeting,deleteMeetingById, getMeetingsForTomorrow,sendEmailMeeting} from "../services/meetingService";
+import { getMeetingsForFamily, getAllMeetings, updateMeetingAndFinancialData, getMeetingById, getMeetingWithFinancialData, createMeeting, deleteMeetingById, getMeetingsForTomorrow, sendEmailMeeting } from "../services/meetingService";
 import { Meeting } from "@mekimix/shared/src/types/Meeting";
 export const createNewMeeting = async (req: Request, res: Response) => {
   try {
@@ -108,26 +108,19 @@ export const getMeetingByIdHandler = async (req: Request, res: Response) => {
 };
 
 export const updateMeetingController = async (req: Request, res: Response) => {
-  const meetingId = req.params.id;
-  const { recommendations, financialData } = req.body;
-
-  if (!meetingId) {
-    return res.status(400).json({ success: false, error: "Missing meeting ID" });
-  }
+  const { id } = req.params;
+  const updatedData = req.body;
 
   try {
-    const updated = await updateMeetingAndFinancialData(meetingId, recommendations, financialData);
-
-    if (!updated) {
-      return res.status(404).json({ success: false, error: "Meeting not found" });
-    }
-
-    res.status(200).json({ success: true, data: updated });
+    const updatedMeeting = await updateMeetingAndFinancialData(id, updatedData);
+    res.status(200).json(updatedMeeting);
   } catch (error) {
-    console.error("Error updating meeting and financial data:", error);
-    res.status(500).json({ success: false, error: "Failed to update meeting" });
+    console.error("Error updating meeting:", error);
+    res.status(500).json({ message: "Failed to update meeting" });
   }
 };
+
+
 
 export const createMeetingController = async (req: Request, res: Response) => {
   const { meetingData, financialData } = req.body;
@@ -187,7 +180,7 @@ export const createMeetingController = async (req: Request, res: Response) => {
       return res.status(201).json({
         success: true,
         data: fullMeetingDetails || newMeeting,
-        message: "Meeting created successfully" // הודעה לכפתור
+        message: "Meeting created successfully"
       });
     } catch (fetchError) {
       console.warn("⚠️ Failed to fetch full details, returning basic meeting");
@@ -201,14 +194,14 @@ export const createMeetingController = async (req: Request, res: Response) => {
   } catch (error: any) {
     console.error("❗ Error in createMeetingController:", error);
 
-    if (error.code === '23505') { 
+    if (error.code === '23505') {
       return res.status(409).json({
         success: false,
         error: "פגישה עם הנתונים האלה כבר קיימת"
       });
     }
 
-    if (error.code === '23503') { 
+    if (error.code === '23503') {
       return res.status(400).json({
         success: false,
         error: "מזהה משפחה או מנטור לא תקין"
@@ -246,22 +239,22 @@ export const getLatestMeetingController = async (req: Request, res: Response) =>
 
 export const deleteMeetingController = async (req: Request, res: Response) => {
   const meetingId = req.params.id;
-    console.log("🔍 בקשת מחיקה התקבלה. מזהה פגישה:", meetingId);
-if (!meetingId) {
+  console.log("🔍 בקשת מחיקה התקבלה. מזהה פגישה:", meetingId);
+  if (!meetingId) {
     console.error("❌ מחיקה נכשלה: מזהה פגישה חסר");
     return res.status(400).json({ success: false, error: "Missing meeting ID" });
-}
+  }
 
-try {
+  try {
     console.log("🛠️ מנסה למחוק פגישה עם מזהה:", meetingId);
     await deleteMeetingById(meetingId);
     console.log("✅ הפגישה נמחקה בהצלחה:", meetingId);
     res.status(200).json({ success: true, message: "Meeting deleted successfully" });
-} catch (error) {
+  } catch (error) {
     console.error("❗ שגיאה בעת ניסיון למחוק את הפגישה:", meetingId);
     console.error("📋 פרטי שגיאה:", error);
     res.status(500).json({ success: false, error: "Failed to delete meeting" });
-}
+  }
 };
 
 export const getMeetingsForTomorrowController = async (): Promise<Meeting[]> => {
@@ -276,7 +269,6 @@ export const getMeetingsForTomorrowController = async (): Promise<Meeting[]> => 
 };
 
 
-
 export const sendEmailMeetingController = async (req: Request, res: Response) => {
   const meetingId = req.params.id;
   try {
@@ -284,6 +276,6 @@ export const sendEmailMeetingController = async (req: Request, res: Response) =>
     res.status(200).json({ success: true, message: "Email sent successfully" });
   } catch (error) {
     console.error("Error sending email:", error);
-    res.status(500).json({ success: false, error});
+    res.status(500).json({ success: false, error });
   }
 };
