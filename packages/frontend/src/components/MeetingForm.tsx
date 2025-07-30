@@ -200,7 +200,6 @@ const MeetingForm: React.FC<MeetingFormProps> = ({ userId, autoFamilyId }) => {
           <h2 className="text-3xl font-semibold text-text-main mb-6">נתונים על הפגישה:</h2>
           <div className="grid md:grid-cols-2 gap-6">
             <input type="date" value={formData.newDate} onChange={(e) => handleBasicChange("newDate", e.target.value)} className="input" placeholder="תאריך פגישה" required />
-            <input type="number" value={formData.newMeetingNumber === 0 ? "" : formData.newMeetingNumber.toString()} onChange={(e) => handleBasicChange("newMeetingNumber", Number(e.target.value))} className="input" placeholder="מספר פגישה" min={1} />
             <input type="text" value={formData.newLocation} onChange={(e) => handleBasicChange("newLocation", e.target.value)} className="input" placeholder="מיקום פגישה" />
             <input type="text" value={attendeesInput} onChange={(e) => { const raw = e.target.value; setAttendeesInput(raw); if (raw.includes(",")) tryUpdateAttendees(raw); }} onBlur={() => tryUpdateAttendees(attendeesInput)} className="input" placeholder="משתתפים (מופרדים בפסיקים)" />
           </div>
