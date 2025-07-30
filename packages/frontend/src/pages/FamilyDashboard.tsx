@@ -1,10 +1,11 @@
 import { CardSimple } from "../components/UI/Card";
-import { UserIcon, MailIcon, PhoneIcon, MapPinIcon } from "lucide-react";
+import { UserIcon } from "lucide-react";
 import NewMeetingButton from "../components/NewMeetingButton";
 import MeetingHistory from "../components/MeetingHistory";
 import { useParams } from "react-router-dom";
 import IncomeVsExpenses from "../charts/IncomeVsExpenses";
 import CompletedTasksTable from "../components/CompletedTasksTable";
+import FamilyProfile from "./FamilyProfile";
 
 const FamilyDashboard = () => {
   const { id: familyId } = useParams<{ id: string }>();
@@ -20,18 +21,8 @@ const FamilyDashboard = () => {
           <div className="mb-4">
             <UserIcon className="w-8 h-8 text-gray-600" />
           </div>
-          <h2 className="text-lg font-semibold mb-2">משפחת כהן</h2>
-          <p className="text-sm flex items-center gap-2 mb-1">
-            <PhoneIcon className="w-4 h-4" /> 050-1234567
-          </p>
-          <p className="text-sm flex items-center gap-2 mb-1">
-            <MailIcon className="w-4 h-4" /> cohen@gmail.com
-          </p>
-          <p className="text-sm flex items-center gap-2 mb-1">
-            <MapPinIcon className="w-4 h-4" /> ירושלים
-          </p>
-          <p className="text-sm">מספר ילדים: 5</p>
-          <p className="text-sm">מצב משפחתי</p>
+
+          <FamilyProfile />
           <NewMeetingButton />
         </CardSimple>
         <CardSimple className="lg:col-span-2 p-4 w-full max-h-[420px]">
