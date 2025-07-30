@@ -1,21 +1,21 @@
-import { createSlice, PayloadAction, Slice } from "@reduxjs/toolkit";
 
- export interface FamiliesState<T> {
-  items: T[];
-  selectedItem?: T;
-  loading: boolean;
-  error?: string;
-}
+import { createSlice } from '@reduxjs/toolkit';
 
-export const createFamiliesSlice = <T>(name: string): Slice<FamiliesState<T>> => {
-  const initialState: FamiliesState<T> = {
-    items: [],
-    loading: false,
-  };
+const familiesSlice = createSlice({
+  name: 'families',
+  initialState: {
+    familyList: [],
+    currentFamily: null, 
+  },
+  reducers: {
+    setFamilies(state, action) {
+      state.familyList = action.payload;
+    },
+    setCurrentFamily(state, action) {
+      state.currentFamily = action.payload;
+    },
+  },
+});
 
-  return createSlice({
-    name,
-    initialState,
-    reducers: {},
-  });
-};
+export const { setFamilies, setCurrentFamily } = familiesSlice.actions;
+export default familiesSlice.reducer;

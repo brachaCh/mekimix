@@ -18,7 +18,8 @@ const MentorDashboard = () => {
   const { data: families = [], isLoading } = useGetAllFamiliesQuery();
   const [filteredFamilies, setFilteredFamilies] = useState<Family[]>(families);
   useEffect(() => {
-    setFilteredFamilies(families);
+    const filteredFamilies = families.filter(family => family.mentor_id === user?.id);
+    setFilteredFamilies(filteredFamilies);
   }, [families]);
 
   return (
