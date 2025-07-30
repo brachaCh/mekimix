@@ -1,7 +1,7 @@
 import FormInput from "./FormInput";
 import Button from "./UI/Button";
 import { CardSimple } from "./UI/Card";
-import { Heading2, Paragraph } from "./UI/Typography";
+import { Paragraph } from "./UI/Typography";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { updateFamilyInput, updateFamilySchema } from "../features/families/familySchema";
 import { useForm } from "react-hook-form";

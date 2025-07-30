@@ -20,7 +20,7 @@ const MentorDashboard = () => {
   useEffect(() => {
     const filteredFamilies = families.filter(family => family.mentor_id === user?.id);
     setFilteredFamilies(filteredFamilies);
-  }, [families]);
+  }, [families, user]);
 
   return (
     <div className="p-6 min-h-screen text-right font-sans bg-background text-text-main">
