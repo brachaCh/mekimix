@@ -121,7 +121,7 @@ const DailyMeetingsSidebar: React.FC<Props> = ({
                       פגישה #{meeting.meeting_number}
                     </h4>
                     <span className="bg-primary/10 text-primary px-3 py-1 rounded-full text-sm font-medium">
-                      {format(new Date(meeting.date), "HH:mm")}
+                     {format(new Date(new Date(meeting.date).getTime() - 3 * 60 * 60 * 1000), "HH:mm")}
                     </span>
                   </div>
 
@@ -173,9 +173,9 @@ const DailyMeetingsSidebar: React.FC<Props> = ({
     <div>
       <label className="block text-sm font-medium">תאריך:</label>
       <input
-        type="date"
+        type="datetime-local"
         name="date"
-        value={(formData.date || "").slice(0, 10)}
+        value={formData.date || ""}
         onChange={handleInputChange}
         className="w-full border p-1 rounded"
       />
