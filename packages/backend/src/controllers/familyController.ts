@@ -2,7 +2,26 @@ import { Request, Response } from 'express';
 import { supabase } from '../services/supabaseClient';
 import { AuthenticatedRequest } from '../middlewares/authMiddleware';
 import { format, subMonths, startOfMonth } from 'date-fns';
+import { startOfYear } from 'date-fns';
 
+export const getFamiliesAddedThisYear = async (req: Request, res: Response) => {
+  try {
+    const startOfCurrentYear = startOfYear(new Date()).toISOString();
+
+    const { data, error } = await supabase
+      .from('families')
+      .select('id')
+      .gte('created_at', startOfCurrentYear); // סינון לפי תאריך
+
+    if (error) {
+      return res.status(500).json({ error: error.message });
+    }
+
+    return res.status(200).json({ count: data.length });
+  } catch (err) {
+    return res.status(500).json({ error: 'שגיאה בשרת' });
+  }
+};
 export const getFamilyProfile = async (req: Request, res: Response) => {
   console.log("getFamilyProfile called with id:", req.params.id);
   try {
