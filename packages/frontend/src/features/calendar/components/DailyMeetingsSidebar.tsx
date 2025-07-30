@@ -2,14 +2,17 @@ import React, { useState } from "react";
 import { format } from "date-fns";
 import { he } from "date-fns/locale";
 import { X, CalendarClock, User, MapPin } from "lucide-react";
-import axios from "axios";
 import { Meeting } from "../../../../../shared/src/types/Meeting";
+import {
+  useEditMeetingMutation,
+  useDeleteMeetingMutation,
+} from "../../../api/calendarApi";
 
 interface Props {
   date: Date;
   meetings: Meeting[];
   onClose: () => void;
-  refreshMeetings: () => Promise<void>;
+  refreshMeetings: () => void; 
 }
 
 const DailyMeetingsSidebar: React.FC<Props> = ({
@@ -20,8 +23,11 @@ const DailyMeetingsSidebar: React.FC<Props> = ({
 }) => {
   const [editingMeetingId, setEditingMeetingId] = useState<string | null>(null);
   const [formData, setFormData] = useState<Partial<Meeting>>({});
+  const [editMeeting] = useEditMeetingMutation();
+  const [deleteMeeting] = useDeleteMeetingMutation();
 
   const handleEditClick = (meeting: Meeting) => {
+    console.log(meeting);
     setEditingMeetingId(meeting.id);
     setFormData(meeting);
   };
@@ -37,14 +43,20 @@ const DailyMeetingsSidebar: React.FC<Props> = ({
   };
 
   const handleSave = async () => {
+      if (!editingMeetingId) return;
     try {
-      if (editingMeetingId) {
-        await axios.put(`/api/meetings/${editingMeetingId}`, formData);
-        alert("הפגישה עודכנה");
-        setEditingMeetingId(null);
-        setFormData({});
-        await refreshMeetings();
-      }
+      await editMeeting({
+      id: editingMeetingId,
+      data: {
+        date: formData.date,
+        location: formData.location,
+        attendees: formData.attendees,
+      },
+    }).unwrap();
+     alert("הפגישה עודכנה");
+    setEditingMeetingId(null);
+    setFormData({});
+    await refreshMeetings(); 
     } catch {
       alert("שגיאה בעדכון הפגישה");
     }
@@ -60,9 +72,9 @@ const DailyMeetingsSidebar: React.FC<Props> = ({
     if (!confirmed) return;
 
     try {
-      await axios.delete(`/api/meetings/${id}`);
+      await deleteMeeting(id).unwrap();
       alert("הפגישה נמחקה");
-      await refreshMeetings();
+      await refreshMeetings(); 
     } catch {
       alert("שגיאה במחיקת הפגישה");
     }
@@ -147,43 +159,69 @@ const DailyMeetingsSidebar: React.FC<Props> = ({
                   </div>
 
                   {editingMeetingId === meeting.id && (
-                    <div className="mt-4 space-y-2 border-t pt-3">
-                      <div>
-                        <label className="block text-sm font-medium">מספר פגישה:</label>
-                        <input
-                          type="number"
-                          name="meetingNumber"
-                          value={formData.meeting_number || ""}
-                          onChange={handleInputChange}
-                          className="w-full border p-1 rounded"
-                        />
-                      </div>
-                      <div>
-                        <label className="block text-sm font-medium">תאריך:</label>
-                        <input
-                          type="date"
-                          name="date"
-                          value={(formData.date || "").slice(0, 10)}
-                          onChange={handleInputChange}
-                          className="w-full border p-1 rounded"
-                        />
-                      </div>
-                      <div className="flex gap-2 mt-2">
-                        <button
-                          onClick={handleSave}
-                          className="bg-green-600 text-white px-3 py-1 rounded"
-                        >
-                          שמור
-                        </button>
-                        <button
-                          onClick={handleCancelEdit}
-                          className="bg-gray-300 px-3 py-1 rounded"
-                        >
-                          ביטול
-                        </button>
-                      </div>
-                    </div>
-                  )}
+  <div className="mt-4 space-y-2 border-t pt-3">
+    <div>
+      <label className="block text-sm font-medium">מספר פגישה:</label>
+      <input
+        type="number"
+        name="meeting_number"
+        value={formData.meeting_number || ""}
+        disabled
+        className="w-full border p-1 rounded bg-gray-100 text-gray-500"
+      />
+    </div>
+    <div>
+      <label className="block text-sm font-medium">תאריך:</label>
+      <input
+        type="date"
+        name="date"
+        value={(formData.date || "").slice(0, 10)}
+        onChange={handleInputChange}
+        className="w-full border p-1 rounded"
+      />
+    </div>
+    <div>
+      <label className="block text-sm font-medium">מיקום:</label>
+      <input
+        type="text"
+        name="location"
+        value={formData.location || ""}
+        onChange={handleInputChange}
+        className="w-full border p-1 rounded"
+      />
+    </div>
+    <div>
+      <label className="block text-sm font-medium">משתתפים (מופרדים בפסיקים):</label>
+      <input
+        type="text"
+        name="attendees"
+        value={formData.attendees?.join(", ") || ""}
+        onChange={(e) =>
+          setFormData((prev) => ({
+            ...prev,
+            attendees: e.target.value.split(",").map((s) => s.trim()),
+          }))
+        }
+        className="w-full border p-1 rounded"
+      />
+    </div>
+    <div className="flex gap-2 mt-2">
+      <button
+        onClick={handleSave}
+        className="bg-green-600 text-white px-3 py-1 rounded"
+      >
+        שמור
+      </button>
+      <button
+        onClick={handleCancelEdit}
+        className="bg-gray-300 px-3 py-1 rounded"
+      >
+        ביטול
+      </button>
+    </div>
+  </div>
+)}
+
                 </div>
               ))}
             </div>

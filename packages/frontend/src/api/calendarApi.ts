@@ -29,13 +29,20 @@ export const calendarApi = baseApi.injectEndpoints({
            }),
            invalidatesTags: ['Calendar'],
         }),
-        updateMeeting: builder.mutation<void, { id: string; data: MeetingFormValues }>({
-            query: ({ id, data }) => ({
-                url: `calendar/${id}`,
-                method: 'PUT',
-                body: data,
-            }),
-            invalidatesTags: ['Calendar'],
+       editMeeting: builder.mutation<void, { id: string; data: Partial<Meeting> }>({
+           query: ({ id, data }) => ({
+           url: `calendar/${id}`,
+           method: 'PATCH',
+           body: data,
+         }),
+         invalidatesTags: ['Calendar'],
+        }),
+       deleteMeeting: builder.mutation<void, string>({
+          query: (id) => ({
+          url: `calendar/${id}`,
+           method: 'DELETE',
+         }),
+         invalidatesTags: ['Calendar'],
         }),
     }),
 })
@@ -43,5 +50,6 @@ export const {
     useGetMeetingsByDayQuery,
     useGetMeetingsByMonthQuery,
     useAddNewMeetingMutation,
-    useUpdateMeetingMutation
+    useEditMeetingMutation,
+    useDeleteMeetingMutation,
 } = calendarApi;
