@@ -1,6 +1,5 @@
 import { Routes, Route, Navigate } from 'react-router-dom';
 import { MeetingFormWrapper } from '../components/MeetingFormWrapper';
-import IncomeVsExpenses from '../charts/IncomeVsExpenses';
 import MeetingsPage from '../pages/MeetingsPage';
 import UserProfile from '../pages/UserProfile';
 import { MentorsTable } from '../components/MentorsTable';
