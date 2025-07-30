@@ -1,6 +1,6 @@
-import React, { FC } from 'react'; // ייבוא React וטיפוס FC
-import { ResponsiveBar } from '@nivo/bar'; // ייבוא קומפוננטת הגרף
-import { useGetFinancialSummaryQuery } from '../api/familyAPI'; // ייבוא השאילתא (עדכן לפי הנתיב האמיתי שלך)
+import React, { FC } from 'react'; 
+import { ResponsiveBar } from '@nivo/bar'; 
+import { useGetFinancialSummaryQuery } from '../api/familyAPI'; 
 
 
 interface IncomeVsExpensesProps {
