@@ -8,24 +8,45 @@ export interface CreateMeetingRequest {
 
 export const meetingsApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
+    getMeetings: builder.query<Meeting[], { familyId: string; dateFilter?: string }>({
+      query: ({ familyId, dateFilter }) => ({
+        url: '/meetings',
+        params: {
+          familyId,
+          sort: 'dateDesc',
+          ...(dateFilter ? { date: dateFilter } : {}),
+        },
+      }),
+      transformResponse: (response: { success: boolean; data: Meeting[] }) => {
+        return response.data; 
+      },
+      providesTags: (result) =>
+        result
+          ? [
+              ...result.map(({ id }) => ({ type: 'Meeting' as const, id })),
+              { type: 'Meeting', id: 'LIST' },
+            ]
+          : [{ type: 'Meeting', id: 'LIST' }],
+    }),
+
+    updateMeeting: builder.mutation<Meeting, { id: string; updatedData: Partial<Meeting> }>({
+      query: ({ id, updatedData }) => ({
+        url: `/meetings/${id}`,
+        method: 'PATCH',
+        body: updatedData,
+      }),
+      invalidatesTags: (result, error, { id }) => [
+        { type: 'Meeting', id },
+        { type: 'Meeting', id: 'LIST' },
+      ],
+    }),
+
     deleteMeeting: builder.mutation<void, string>({
       query: (id) => ({
         url: `/meetings/${id}`,
         method: 'DELETE',
       }),
-      invalidatesTags: ['Meeting'],
-    }),
-
-    updateMeeting: builder.mutation<Meeting, { id: string; updatedData: any }>({
-      query: ({ id, updatedData }) => ({
-        url: `/meetings/${id}`,
-        method: 'PUT',
-        body: updatedData,
-      }),
-      invalidatesTags: (result, error, { id }) => [
-        { type: 'Meeting', id },
-        'Meeting',
-      ],
+      invalidatesTags: [{ type: 'Meeting', id: 'LIST' }],
     }),
 
     createMeeting: builder.mutation<Meeting, CreateMeetingRequest>({
@@ -37,14 +58,15 @@ export const meetingsApi = baseApi.injectEndpoints({
           financialData,
         },
       }),
-      invalidatesTags: ['Meeting'],
+      invalidatesTags: [{ type: 'Meeting', id: 'LIST' }],
     }),
   }),
   overrideExisting: false,
 });
 
 export const {
-  useDeleteMeetingMutation,
+  useGetMeetingsQuery,
   useUpdateMeetingMutation,
+  useDeleteMeetingMutation,
   useCreateMeetingMutation,
 } = meetingsApi;

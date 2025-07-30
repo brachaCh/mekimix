@@ -73,49 +73,59 @@ function toSnakeCaseFinancialData(data: Partial<FinancialData>) {
 
 export const updateMeetingAndFinancialData = async (
   meetingId: string,
-  recommendations?: string,
-  financialData?: Partial<FinancialData>
-): Promise<{ meeting: Meeting; financialData?: FinancialData } | null> => {
-  const { data: rawMeeting, error: meetingFetchError } = await supabase
+  updatedFields: Partial<Meeting> & { financialData?: Partial<FinancialData> }
+) => {
+  const { financialData, ...meetingFields } = updatedFields;
+
+  const { error: meetingError } = await supabase
+    .from("meetings")
+    .update(meetingFields)
+    .eq("id", meetingId);
+
+  if (meetingError) {
+    console.error("Error updating meeting:", meetingError);
+    throw meetingError;
+  }
+
+  if (financialData) {
+    const { data: meetingData, error: fetchError } = await supabase
+      .from("meetings")
+      .select("financial_data_id")
+      .eq("id", meetingId)
+      .single();
+
+    if (fetchError) {
+      console.error("Error fetching meeting for financial data update:", fetchError);
+      throw fetchError;
+    }
+
+    const financialDataId = meetingData?.financial_data_id;
+    if (!financialDataId) {
+      console.warn("No financial data ID found for meeting", meetingId);
+    } else {
+      const mappedFinancialData = toSnakeCaseFinancialData(financialData);
+
+      const { error: financialError } = await supabase
+        .from("financial_data")
+        .update(mappedFinancialData)
+        .eq("id", financialDataId);
+
+      if (financialError) {
+        console.error("Error updating financial data:", financialError);
+        throw financialError;
+      }
+    }
+  }
+
+  const { data } = await supabase
     .from("meetings")
     .select("*")
     .eq("id", meetingId)
     .single();
 
-  if (meetingFetchError || !rawMeeting) {
-    return null;
-  }
+  return { meeting: data };
+};
 
-  const meeting = mapMeetingToCamelCase(rawMeeting);
-  let updatedFinancialData = undefined;
-  if (financialData && meeting.financial_data_id) {
-    const mappedData = toSnakeCaseFinancialData(financialData);
-    console.log("Updating financial_data with:", mappedData);
-
-    const { data, error } = await supabase
-      .from("financial_data")
-      .update(mappedData)
-      .eq("id", meeting.financial_data_id)
-      .select()
-      .single();
-
-    if (error) {
-      console.error("Error updating financial_data:", error);
-      throw error;
-    }
-
-    updatedFinancialData = data;
-  } else if (financialData) {
-    console.warn("financialData provided but financialDataId is missing. Skipping financial data update.");
-  }
-
-  return {
-    meeting: {
-      ...meeting,
-    },
-    financialData: updatedFinancialData,
-  };
-}
 
 export const deleteMeetingById = async (meetingId: string): Promise<boolean> => {
   const { error } = await supabase
@@ -357,7 +367,7 @@ export const sendEmailMeeting = async (meetingId: string) => {
       console.error("❌ לא נמצאה כתובת אימייל למשפחה עם מזהה:", meeting.family_id);
       throw { success: false, error: "Family email not found" };
     }
-    const subject = "פגישה בעמותת מקימי";//לבדוק מה הטקסט שאמור להיות
+    const subject = "פגישה בעמותת מקימי";
     const bodyEmail = createEmailHtml(meeting);
 
   

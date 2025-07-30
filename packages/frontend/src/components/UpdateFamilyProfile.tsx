@@ -15,7 +15,6 @@ interface Props {
 }
 
 const UpdateFamilyForm = ({ onSubmit, isLoading, message, error, defaultValues }: Props) => {
-
   const {
     register,
     handleSubmit,
@@ -111,6 +110,6 @@ const UpdateFamilyForm = ({ onSubmit, isLoading, message, error, defaultValues }
       </form>
     </CardSimple>
   );
-};
+}
 
 export default UpdateFamilyForm;
