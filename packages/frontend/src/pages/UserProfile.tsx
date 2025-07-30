@@ -208,42 +208,6 @@ const UserProfile = () => {
               )
             }
           />
-
-          {/* <ProfileRow
-            label="הגדרות התראות"
-            value={
-              editMode ? (
-                <div className="flex gap-4">
-                  <label className="flex items-center gap-2">
-                    <input
-                      type="checkbox"
-                      name="email"
-                      checked={form.notifications}
-                      onChange={()=>setForm({...form,notifications:true})}
-                      disabled={saving}
-                    />
-                    מייל
-                  </label>
-                  <label className="flex items-center gap-2">
-                    <input
-                      type="checkbox"
-                      name="inApp"
-                      checked={form.notifications}
-                      onChange={()=>setForm({...form,notifications:true})}
-                      disabled={saving}
-                    />
-                    מערכת
-                  </label>
-                </div>
-              ) : (
-                <span className="text-base text-gray-900">
-                  {!form.notifications && 'מייל '}
-                  {form.notifications && 'מערכת'}
-                  {!form.notifications && '-'}
-                </span>
-              )
-            }
-          /> */}
           <ProfileRow
             label="התחברות אחרונה"
             value={
@@ -329,9 +293,7 @@ const ProfileInput = ({
       name={name}
       value={value}
       onChange={onChange}
-      // error={error}
       className="py-2 px-3 border rounded-md"
-    // disabled={false}
     />
     {error && <p className="text-danger mt-1 text-sm">{error}</p>}
   </div>
