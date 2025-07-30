@@ -95,3 +95,54 @@ export const createMeeting = async (req: Request, res: Response) => {
     res.status(500).json({ error: 'Unexpected error occurred' });
   }
 };
+
+export const deleteMeeting = async (req: Request, res: Response) => {
+  const { id } = req.params;  
+  try {
+    const { error } = await supabase
+      .from('meetings')
+      .delete()
+      .eq('id', id);
+
+    if (error) {
+      console.error('❌ Supabase error:', error);
+      return res.status(500).json({ error: error.message || 'Failed to delete meeting' });
+    }
+
+    res.status(200).json({ message: 'Meeting deleted successfully' });
+
+  } catch (e) {
+    console.error('Unexpected error:', e);
+    res.status(500).json({ error: 'Unexpected error occurred' });
+  }
+};
+
+export const updateMeeting = async (req: Request, res: Response) => {
+  const { id } = req.params; 
+  const { date, location, attendees } = req.body;
+
+  try {
+    const { data, error } = await supabase
+      .from('meetings')
+      .update({ date, location, attendees })
+      .eq('id', id)
+      .select();
+
+    if (error) {
+      console.error('❌ Supabase error:', error);
+      return res.status(500).json({ error: error.message || 'Failed to update meeting' });
+    }
+
+    if (!data || data.length === 0) {
+      return res.status(404).json({ error: 'Meeting not found' });
+    }
+
+    res.status(200).json(data[0]); // מחזירים את האובייקט המעודכן
+
+  } catch (e) {
+    console.error('Unexpected error:', e);
+    res.status(500).json({ error: 'Unexpected error occurred' });
+  }
+};
+
+

@@ -31,14 +31,18 @@ function toNumber(value: string) {
 const MeetingForm: React.FC<MeetingFormProps> = ({ userId, autoFamilyId }) => {
   const [createMeeting, { isLoading: saving }] = useCreateMeetingMutation();
   const [showPopup, setShowPopup] = useState(false);
+  const [saveSuccess, setSaveSuccess] = useState(false);
+  const [attendeesInput, setAttendeesInput] = useState("");
+
   const [meetingID, setMeetingID] = useState<string>("");
   const [formData, setFormData] = useState({
     newDate: "",
     newMeetingNumber: 0,
     newLocation: "",
     newAttendees: [] as string[],
-    newFamilyId: "",
-    newMentorId: "",
+    newFamilyId: '',
+    newMentorId: '',
+    details: '',
   });
 
   const { data: family } = useGetFamilyByIdQuery(userId || "", { skip: !userId });
@@ -49,9 +53,6 @@ const MeetingForm: React.FC<MeetingFormProps> = ({ userId, autoFamilyId }) => {
       newFamilyId: autoFamilyId || family?.id || "",
     }));
   }, [autoFamilyId, family?.id, userId]);
-
-  const [attendeesInput, setAttendeesInput] = useState("");
-  const [saveSuccess, setSaveSuccess] = useState(false);
 
   const [financialData, setFinancialData] = useState<Record<string, string>>({
     total_income: "0",
@@ -119,6 +120,7 @@ const MeetingForm: React.FC<MeetingFormProps> = ({ userId, autoFamilyId }) => {
         attendees: formData.newAttendees,
         family_id: autoFamilyId,
         mentor_id: userId,
+        details: formData.details, // ✅ שדה הערות נוסף כאן
       };
 
       const total_income = toNumber(financialData.total_income);
@@ -149,8 +151,8 @@ const MeetingForm: React.FC<MeetingFormProps> = ({ userId, autoFamilyId }) => {
         financialData: financialDataToSend,
       }).unwrap();
 
-      setSaveSuccess(true);
-      setMeetingID((result as any).data?.id);
+     await setSaveSuccess(true);
+     await setMeetingID((result as any).data?.id);
     } catch (error) {
       console.error("❌ Error saving meeting:", error);
     }
@@ -171,8 +173,8 @@ const MeetingForm: React.FC<MeetingFormProps> = ({ userId, autoFamilyId }) => {
         <section>
           <h2 className="text-3xl font-semibold text-text-main mb-6">נתונים על הפגישה:</h2>
           <div className="grid md:grid-cols-2 gap-6">
-            <input type="date" value={formData.newDate} onChange={(e) => handleBasicChange("newDate", e.target.value)} className="input" required />
-            <input type="number" value={formData.newMeetingNumber === 0 ? "" : formData.newMeetingNumber.toString()} onChange={(e) => handleBasicChange("newMeetingNumber", Number(e.target.value))} className="input" min={1} />
+            <input type="date" value={formData.newDate} onChange={(e) => handleBasicChange("newDate", e.target.value)} className="input" placeholder="תאריך פגישה" required />
+            <input type="number" value={formData.newMeetingNumber === 0 ? "" : formData.newMeetingNumber.toString()} onChange={(e) => handleBasicChange("newMeetingNumber", Number(e.target.value))} className="input" placeholder="מספר פגישה" min={1} />
             <input type="text" value={formData.newLocation} onChange={(e) => handleBasicChange("newLocation", e.target.value)} className="input" placeholder="מיקום פגישה" />
             <input type="text" value={attendeesInput} onChange={(e) => { const raw = e.target.value; setAttendeesInput(raw); if (raw.includes(",")) tryUpdateAttendees(raw); }} onBlur={() => tryUpdateAttendees(attendeesInput)} className="input" placeholder="משתתפים (מופרדים בפסיקים)" />
           </div>
@@ -191,7 +193,16 @@ const MeetingForm: React.FC<MeetingFormProps> = ({ userId, autoFamilyId }) => {
           </div>
         </section>
 
-        {/* Financial Summary */}
+        <section>
+          <h2 className="text-3xl font-semibold text-text-main mb-6">הערות נוספות:</h2>
+          <textarea
+            value={formData.details}
+            onChange={(e) => handleBasicChange("details", e.target.value)}
+            className="input h-32 w-full resize-none border border-black rounded-lg p-3"
+            placeholder="הערות על הפגישה"
+          />
+        </section>
+
         <section className="bg-blue-light rounded-xl p-6 shadow-inner">
           <h3 className="text-2xl font-semibold mb-4 text-text-main">סיכום פיננסי:</h3>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
@@ -209,7 +220,9 @@ const MeetingForm: React.FC<MeetingFormProps> = ({ userId, autoFamilyId }) => {
             </div>
             <div>
               <div className="text-sm text-gray-500">יתרה נטו</div>
-              <div className={`text-lg font-bold ${difference_after_repayment_num >= 0 ? "text-success" : "text-danger"}`}>{formatCurrency(difference_after_repayment_num)}</div>
+              <div className={`text-lg font-bold ${difference_after_repayment_num >= 0 ? "text-success" : "text-danger"}`}>
+                {formatCurrency(difference_after_repayment_num)}
+              </div>
             </div>
           </div>
         </section>
@@ -225,49 +238,22 @@ const MeetingForm: React.FC<MeetingFormProps> = ({ userId, autoFamilyId }) => {
         )}
 
         <div className="flex justify-center">
-          {saveSuccess ? (
-            <button
-              onClick={() => {
-                setFormData({
-                  newDate: "",
-                  newMeetingNumber: 0,
-                  newLocation: "",
-                  newAttendees: [],
-                  newFamilyId: autoFamilyId || family?.id || "",
-                  newMentorId: userId || "",
-                });
-                setAttendeesInput("");
-                setFinancialData({
-                  total_income: "0",
-                  total_expenses: "0",
-                  current_debt_amount: "0",
-                  one_time_debt_repayment: "0",
-                  monthly_debt_repayment: "0",
-                  short_term_savings: "0",
-                  long_term_savings: "0",
-                });
-                setSaveSuccess(false);
-                setMeetingID('');
-              }}
-              className="px-8 py-3 rounded-lg font-semibold text-lg bg-green-600 text-white hover:bg-green-700 shadow-lg hover:shadow-xl transition-all"
-            >
-              🆕 צור פגישה חדשה
-            </button>
-          ) : (
-            <button
-              onClick={handleSaveMeeting}
-              disabled={!isFormValid || saving}
-              className={`px-8 py-3 rounded-lg font-semibold text-lg transition-all ${isFormValid && !saving
-                  ? "bg-primary text-white hover:bg-primary-dark shadow-lg hover:shadow-xl"
-                  : "bg-gray-300 text-gray-500 cursor-not-allowed"
-                }`}
-            >
-              {saving ? "💾 שומר..." : "💾 שמור פגישה"}
-            </button>
-          )}
+          <button
+            onClick={handleSaveMeeting}
+            disabled={!isFormValid || saving}
+            className={`px-8 py-3 rounded-lg font-semibold text-lg transition-all ${
+              isFormValid && !saving
+                ? "bg-primary text-white hover:bg-primary-dark shadow-lg hover:shadow-xl"
+                : "bg-gray-300 text-gray-500 cursor-not-allowed"
+            }`}
+          >
+            {saving ? "💾 שומר..." : "💾 שמור פגישה"}
+          </button>
         </div>
 
-        {!isFormValid && <div className="text-center text-gray-600 text-sm">*נדרש להזין תאריך פגישה</div>}
+        {!isFormValid && (
+          <div className="text-center text-gray-600 text-sm">*נדרש להזין תאריך פגישה</div>
+        )}
 
         {showPopup && (
           <PopupModal onClose={() => setShowPopup(false)}>
@@ -276,7 +262,10 @@ const MeetingForm: React.FC<MeetingFormProps> = ({ userId, autoFamilyId }) => {
         )}
 
         <div className="flex justify-center">
-          <button onClick={() => setShowPopup(true)} className="px-4 py-2 bg-secondary hover:bg-secondary-dark rounded-lg text-text-main font-semibold">
+          <button
+            onClick={() => setShowPopup(true)}
+            className="px-4 py-2 bg-secondary hover:bg-secondary-dark rounded-lg text-text-main font-semibold"
+          >
             לניהול והוספת משימות
           </button>
         </div>
