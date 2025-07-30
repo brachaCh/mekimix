@@ -6,7 +6,7 @@ export const usersApi = baseApi.injectEndpoints({
     getUserById: builder.query<User, string>({
       query: (id) => `/user/${id}`,
     }),
-    updateUser: builder.mutation<void, { name: string; email: string; phone: string }>({
+    updateUser: builder.mutation<void, { name: string; email: string; phone: string; address?: string; notifications: boolean; }>({
       query: (user) => ({
         url: 'user/update-user',
         method: 'PUT',
